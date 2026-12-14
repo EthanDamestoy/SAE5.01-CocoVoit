@@ -21,9 +21,9 @@ class SignalementSeeder extends Seeder
         $faker = Factory::create('fr_FR');
         $faker->seed(2032);
 
-        $resas = $this->db->table('Reservation r')
+        $resas = $this->db->table('reservation r')
             ->select('r.id_passager, t.id_conducteur, t.id_trajet, t.date_heure_arrivee_estime')
-            ->join('Trajet t', 't.id_trajet = r.id_trajet')
+            ->join('trajet t', 't.id_trajet = r.id_trajet')
             ->where('t.statut_trajet', 'termine')
             ->where('r.statut_reservation', 'acceptee')
             ->get()->getResultArray();
@@ -37,7 +37,7 @@ class SignalementSeeder extends Seeder
 
             $arrivee = new DateTime($r['date_heure_arrivee_estime']);
 
-            $this->db->table('Signalement')->insert([
+            $this->db->table('signalement')->insert([
                 'motif'            => $motif,
                 'description'      => self::MOTIFS[$motif],
                 'date_signalement' => $faker->dateTimeBetween($arrivee, (clone $arrivee)->modify('+2 days'))->format('Y-m-d H:i:s'),
@@ -48,10 +48,10 @@ class SignalementSeeder extends Seeder
         }
 
         // Un signalement hors trajet (id_trajet NULL) sur le compte bloqué
-        $bloque = $this->db->table('Utilisateur')->select('id_user')->where('email_univ', 'bloque@etu.univ.fr')->get()->getRowArray();
-        $admin  = $this->db->table('Utilisateur')->select('id_user')->where('email_univ', 'admin@etu.univ.fr')->get()->getRowArray();
+        $bloque = $this->db->table('utilisateur')->select('id_user')->where('email_univ', 'bloque@etu.univ.fr')->get()->getRowArray();
+        $admin  = $this->db->table('utilisateur')->select('id_user')->where('email_univ', 'admin@etu.univ.fr')->get()->getRowArray();
         if ($bloque && $admin) {
-            $this->db->table('Signalement')->insert([
+            $this->db->table('signalement')->insert([
                 'motif'           => 'Faux profil',
                 'description'     => 'Profil signalé par plusieurs utilisateurs, compte bloqué.',
                 'id_auteur'       => $admin['id_user'],

@@ -28,14 +28,14 @@ class CreateTrajetTable extends Migration
             'id_pref'                   => ['type' => 'INT', 'unsigned' => true, 'null' => false],
         ]);
         $this->forge->addPrimaryKey('id_trajet');
-        $this->forge->addForeignKey('id_conducteur', 'Utilisateur', 'id_user', '', '', 'fk_trajet_conducteur');
-        $this->forge->addForeignKey('id_vehicule', 'Vehicule', 'id_vehicule', '', '', 'fk_trajet_vehicule');
-        $this->forge->addForeignKey('id_pref', 'Preference', 'id_pref', '', '', 'fk_trajet_pref');
-        $this->forge->createTable('Trajet', true);
+        $this->forge->addForeignKey('id_conducteur', 'utilisateur', 'id_user', '', '', 'fk_trajet_conducteur');
+        $this->forge->addForeignKey('id_vehicule', 'vehicule', 'id_vehicule', '', '', 'fk_trajet_vehicule');
+        $this->forge->addForeignKey('id_pref', 'preference', 'id_pref', '', '', 'fk_trajet_pref');
+        $this->forge->createTable('trajet', true);
     }
 
     public function down(): void
     {
-        $this->forge->dropTable('Trajet', true, true);
+        $this->forge->dropTable('trajet', true, true);
     }
 }

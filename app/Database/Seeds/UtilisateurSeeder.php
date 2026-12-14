@@ -26,7 +26,7 @@ class UtilisateurSeeder extends Seeder
         ];
 
         foreach ($fixes as $u) {
-            $this->db->table('Utilisateur')->insert($u + [
+            $this->db->table('utilisateur')->insert($u + [
                 'mot_de_passe'     => $hash,
                 'est_anonyme'      => false,
                 'est_bloque'       => false,
@@ -43,7 +43,7 @@ class UtilisateurSeeder extends Seeder
             $slug   = strtolower(iconv('UTF-8', 'ASCII//TRANSLIT', $prenom . '.' . $nom));
             $slug   = preg_replace('/[^a-z.]/', '', $slug);
 
-            $this->db->table('Utilisateur')->insert([
+            $this->db->table('utilisateur')->insert([
                 'nom'               => $nom,
                 'prenom'            => $prenom,
                 'email_univ'        => $faker->unique()->numerify($slug . '##@etu.univ.fr'),

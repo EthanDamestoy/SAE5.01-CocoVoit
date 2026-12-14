@@ -14,7 +14,7 @@ class ReservationSeeder extends Seeder
         $faker->seed(2029);
 
         $passagers = array_column(
-            $this->db->table('Utilisateur')
+            $this->db->table('utilisateur')
                 ->select('id_user')
                 ->where('est_admin', false)
                 ->where('est_bloque', false)
@@ -22,7 +22,7 @@ class ReservationSeeder extends Seeder
             'id_user',
         );
 
-        $trajets = $this->db->table('Trajet')->orderBy('id_trajet')->get()->getResultArray();
+        $trajets = $this->db->table('trajet')->orderBy('id_trajet')->get()->getResultArray();
 
         foreach ($trajets as $t) {
             $placesRestantes = (int) $t['nb_places_proposees'];
@@ -55,7 +55,7 @@ class ReservationSeeder extends Seeder
                     }
                 }
 
-                $this->db->table('Reservation')->insert([
+                $this->db->table('reservation')->insert([
                     'nb_places_reservees' => $nbPlaces,
                     'statut_reservation'  => $statut,
                     'date_reservation'    => $dateResa->format('Y-m-d H:i:s'),

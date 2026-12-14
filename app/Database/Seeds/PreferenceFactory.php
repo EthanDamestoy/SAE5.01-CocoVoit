@@ -12,7 +12,7 @@ final class PreferenceFactory
 {
     public static function create(BaseConnection $db, Generator $faker): int
     {
-        $db->table('Preference')->insert([
+        $db->table('preference')->insert([
             'prise_elec'      => $faker->boolean(30),
             'pmr'             => $faker->boolean(10),
             'fumeur'          => $faker->boolean(15),

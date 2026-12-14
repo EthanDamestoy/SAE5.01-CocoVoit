@@ -22,11 +22,11 @@ class CreatePreferenceTable extends Migration
             'velo'            => $bool,
         ]);
         $this->forge->addPrimaryKey('id_pref');
-        $this->forge->createTable('Preference', true);
+        $this->forge->createTable('preference', true);
     }
 
     public function down(): void
     {
-        $this->forge->dropTable('Preference', true, true);
+        $this->forge->dropTable('preference', true, true);
     }
 }

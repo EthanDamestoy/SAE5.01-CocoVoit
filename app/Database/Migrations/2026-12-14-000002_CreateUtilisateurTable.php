@@ -29,12 +29,12 @@ class CreateUtilisateurTable extends Migration
             'id_pref'           => ['type' => 'INT', 'unsigned' => true, 'null' => false],
         ]);
         $this->forge->addPrimaryKey('id_user');
-        $this->forge->addForeignKey('id_pref', 'Preference', 'id_pref', '', '', 'fk_utilisateur_pref');
-        $this->forge->createTable('Utilisateur', true);
+        $this->forge->addForeignKey('id_pref', 'preference', 'id_pref', '', '', 'fk_utilisateur_pref');
+        $this->forge->createTable('utilisateur', true);
     }
 
     public function down(): void
     {
-        $this->forge->dropTable('Utilisateur', true, true);
+        $this->forge->dropTable('utilisateur', true, true);
     }
 }

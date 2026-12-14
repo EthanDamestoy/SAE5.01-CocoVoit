@@ -31,11 +31,11 @@ class MessageSeeder extends Seeder
         $faker = Factory::create('fr_FR');
         $faker->seed(2031);
 
-        $trajets = $this->db->table('Trajet')->orderBy('id_trajet')->get()->getResultArray();
+        $trajets = $this->db->table('trajet')->orderBy('id_trajet')->get()->getResultArray();
 
         foreach ($trajets as $t) {
             $passagers = array_column(
-                $this->db->table('Reservation')->select('id_passager')
+                $this->db->table('reservation')->select('id_passager')
                     ->where('id_trajet', $t['id_trajet'])->get()->getResultArray(),
                 'id_passager',
             );
@@ -51,7 +51,7 @@ class MessageSeeder extends Seeder
                 $idx = $faker->numberBetween(0, count(self::QUESTIONS) - 1);
 
                 // Question du passager
-                $this->db->table('Message')->insert([
+                $this->db->table('message')->insert([
                     'contenu'       => self::QUESTIONS[$idx],
                     'date_envoi'    => $date->format('Y-m-d H:i:s'),
                     'est_censure'   => false,
@@ -63,7 +63,7 @@ class MessageSeeder extends Seeder
 
                 // Réponse du conducteur (70%)
                 if ($faker->boolean(70)) {
-                    $this->db->table('Message')->insert([
+                    $this->db->table('message')->insert([
                         'contenu'           => self::REPONSES[$idx],
                         'date_envoi'        => $date->format('Y-m-d H:i:s'),
                         'est_censure'       => false,
@@ -77,7 +77,7 @@ class MessageSeeder extends Seeder
 
             // Quelques messages censurés
             if ($faker->boolean(10)) {
-                $this->db->table('Message')->insert([
+                $this->db->table('message')->insert([
                     'contenu'       => 'Message supprimé par la modération.',
                     'date_envoi'    => $date->format('Y-m-d H:i:s'),
                     'est_censure'   => true,
