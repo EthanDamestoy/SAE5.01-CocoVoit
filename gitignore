@@ -1,0 +1,22 @@
+# Dépendances Composer
+/vendor/
+
+# Caches PHPStan / PHP CS Fixer / PHPUnit
+/build/
+
+# Config locale
+.env
+
+# Fichiers générés par CodeIgniter (on ne garde que les index.html / .htaccess)
+/writable/cache/*
+!/writable/cache/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+/writable/debugbar/*
+
+# Photos de profil envoyées par les utilisateurs
+/public/assets/images/profil/
