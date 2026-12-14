@@ -28,7 +28,7 @@ class TrajetSeeder extends Seeder
         $faker = Factory::create('fr_FR');
         $faker->seed(2028);
 
-        $vehicules = $this->db->table('Vehicule')
+        $vehicules = $this->db->table('vehicule')
             ->select('id_vehicule, id_user, nb_places')
             ->orderBy('id_vehicule')
             ->get()->getResultArray();
@@ -58,7 +58,7 @@ class TrajetSeeder extends Seeder
                 $statut = $faker->boolean(92) ? 'a_venir' : 'annule';
             }
 
-            $this->db->table('Trajet')->insert([
+            $this->db->table('trajet')->insert([
                 'lieu_depart'               => $dep[0],
                 'lieu_arrivee'              => $arr[0],
                 'lat_depart'                => $dep[1],

@@ -24,7 +24,7 @@ class VehiculeSeeder extends Seeder
         $couleurs = ['Blanc', 'Noir', 'Gris', 'Bleu', 'Rouge', 'Vert', 'Argent'];
 
         // Conducteurs : le compte "conducteur" fixe + ~40% des utilisateurs non admin / non bloqués
-        $users = $this->db->table('Utilisateur')
+        $users = $this->db->table('utilisateur')
             ->select('id_user, email_univ')
             ->where('est_admin', false)
             ->where('est_bloque', false)
@@ -40,7 +40,7 @@ class VehiculeSeeder extends Seeder
             $nbVehicules = $faker->boolean(15) ? 2 : 1;
             for ($i = 0; $i < $nbVehicules; $i++) {
                 $marque = $faker->randomKey($modeles);
-                $this->db->table('Vehicule')->insert([
+                $this->db->table('vehicule')->insert([
                     'marque'    => $marque,
                     'modele'    => $faker->randomElement($modeles[$marque]),
                     'couleur'   => $faker->randomElement($couleurs),

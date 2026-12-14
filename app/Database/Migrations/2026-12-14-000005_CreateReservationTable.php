@@ -21,13 +21,13 @@ class CreateReservationTable extends Migration
             'id_trajet'           => ['type' => 'INT', 'unsigned' => true, 'null' => false],
         ]);
         $this->forge->addPrimaryKey('id_reservation');
-        $this->forge->addForeignKey('id_passager', 'Utilisateur', 'id_user', '', '', 'fk_reservation_passager');
-        $this->forge->addForeignKey('id_trajet', 'Trajet', 'id_trajet', '', '', 'fk_reservation_trajet');
-        $this->forge->createTable('Reservation', true);
+        $this->forge->addForeignKey('id_passager', 'utilisateur', 'id_user', '', '', 'fk_reservation_passager');
+        $this->forge->addForeignKey('id_trajet', 'trajet', 'id_trajet', '', '', 'fk_reservation_trajet');
+        $this->forge->createTable('reservation', true);
     }
 
     public function down(): void
     {
-        $this->forge->dropTable('Reservation', true, true);
+        $this->forge->dropTable('reservation', true, true);
     }
 }

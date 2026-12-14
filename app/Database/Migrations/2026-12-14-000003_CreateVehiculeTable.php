@@ -17,12 +17,12 @@ class CreateVehiculeTable extends Migration
             'id_user'     => ['type' => 'INT', 'unsigned' => true, 'null' => false],
         ]);
         $this->forge->addPrimaryKey('id_vehicule');
-        $this->forge->addForeignKey('id_user', 'Utilisateur', 'id_user', '', '', 'fk_vehicule_user');
-        $this->forge->createTable('Vehicule', true);
+        $this->forge->addForeignKey('id_user', 'utilisateur', 'id_user', '', '', 'fk_vehicule_user');
+        $this->forge->createTable('vehicule', true);
     }
 
     public function down(): void
     {
-        $this->forge->dropTable('Vehicule', true, true);
+        $this->forge->dropTable('vehicule', true, true);
     }
 }

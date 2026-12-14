@@ -22,9 +22,9 @@ class AvisSeeder extends Seeder
         $faker->seed(2030);
 
         // Avis uniquement sur les réservations acceptées de trajets terminés
-        $resas = $this->db->table('Reservation r')
+        $resas = $this->db->table('reservation r')
             ->select('r.id_reservation, r.id_passager, t.id_conducteur, t.date_heure_arrivee_estime')
-            ->join('Trajet t', 't.id_trajet = r.id_trajet')
+            ->join('trajet t', 't.id_trajet = r.id_trajet')
             ->where('r.statut_reservation', 'acceptee')
             ->where('t.statut_trajet', 'termine')
             ->get()->getResultArray();
@@ -47,7 +47,7 @@ class AvisSeeder extends Seeder
     {
         $note = $faker->randomElement([5, 5, 5, 4, 4, 4, 3, 2, 1]);
 
-        $this->db->table('Avis')->insert([
+        $this->db->table('avis')->insert([
             'note'            => $note,
             'commentaire'     => $faker->optional(0.8)->randomElement(self::COMMENTAIRES[$note]),
             'date_avis'       => $faker->dateTimeBetween($arrivee, (clone $arrivee)->modify('+3 days'))->format('Y-m-d H:i:s'),

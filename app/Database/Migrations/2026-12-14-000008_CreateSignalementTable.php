@@ -19,14 +19,14 @@ class CreateSignalementTable extends Migration
             'id_trajet'        => ['type' => 'INT', 'unsigned' => true, 'null' => true],
         ]);
         $this->forge->addPrimaryKey('id_signalement');
-        $this->forge->addForeignKey('id_auteur', 'Utilisateur', 'id_user', '', '', 'fk_signalement_auteur');
-        $this->forge->addForeignKey('id_destinataire', 'Utilisateur', 'id_user', '', '', 'fk_signalement_destinataire');
-        $this->forge->addForeignKey('id_trajet', 'Trajet', 'id_trajet', '', '', 'fk_signalement_trajet');
-        $this->forge->createTable('Signalement', true);
+        $this->forge->addForeignKey('id_auteur', 'utilisateur', 'id_user', '', '', 'fk_signalement_auteur');
+        $this->forge->addForeignKey('id_destinataire', 'utilisateur', 'id_user', '', '', 'fk_signalement_destinataire');
+        $this->forge->addForeignKey('id_trajet', 'trajet', 'id_trajet', '', '', 'fk_signalement_trajet');
+        $this->forge->createTable('signalement', true);
     }
 
     public function down(): void
     {
-        $this->forge->dropTable('Signalement', true, true);
+        $this->forge->dropTable('signalement', true, true);
     }
 }
