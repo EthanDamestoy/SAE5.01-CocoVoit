@@ -1,0 +1,20 @@
+parameters:
+    level: 6
+    paths:
+        - app
+        - tests
+    excludePaths:
+        # Vues d'erreur fournies par le framework (utilisent static:: hors classe)
+        - app/Views/errors/*
+    bootstrapFiles:
+        # Définit APPPATH, ROOTPATH, HOMEPATH... comme pour PHPUnit
+        - vendor/codeigniter4/framework/system/Test/bootstrap.php
+    scanFiles:
+        # Fonctions globales de CodeIgniter : view(), esc(), service(), lang(), is_cli()...
+        - vendor/codeigniter4/framework/system/Common.php
+    scanDirectories:
+        # Helpers chargés avec helper('url'), helper('form')...
+        - vendor/codeigniter4/framework/system/Helpers
+    codeigniter:
+        additionalConfigNamespaces:
+            - Config\
