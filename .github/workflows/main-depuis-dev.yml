@@ -1,0 +1,14 @@
+name: main-depuis-dev
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  source-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier que la PR vient de dev
+        run: |
+          if [ "${{ github.head_ref }}" != "develop" ]; then
+            echo "Les PR vers main doivent venir de develop (ici : ${{ github.head_ref }})"
+            exit 1
+          fi
