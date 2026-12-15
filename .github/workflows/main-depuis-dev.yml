@@ -8,7 +8,7 @@ jobs:
     steps:
       - name: Vérifier que la PR vient de dev
         run: |
-          if [ "${{ github.head_ref }}" != "dev" ]; then
-            echo "Les PR vers main doivent venir de dev (ici : ${{ github.head_ref }})"
+          if [ "${{ github.head_ref }}" != "develop" ]; then
+            echo "Les PR vers main doivent venir de develop (ici : ${{ github.head_ref }})"
             exit 1
           fi
