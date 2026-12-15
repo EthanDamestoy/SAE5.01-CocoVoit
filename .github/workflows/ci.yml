@@ -84,6 +84,14 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Envoi à Codecov
+        if: ${{ !cancelled() && hashFiles('build/logs/clover.xml') != '' }}
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: build/logs/clover.xml
+          disable_search: true
+
       - name: Rapport de couverture
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
