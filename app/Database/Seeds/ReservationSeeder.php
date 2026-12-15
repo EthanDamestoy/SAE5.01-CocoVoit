@@ -15,18 +15,25 @@ class ReservationSeeder extends Seeder
 
         $passagers = array_column(
             $this->db->table('utilisateur')
-                ->select('id_user')
+                ->select('id_user, sexe')
                 ->where('est_admin', false)
                 ->where('est_bloque', false)
                 ->get()->getResultArray(),
+            'sexe',
             'id_user',
         );
 
-        $trajets = $this->db->table('trajet')->orderBy('id_trajet')->get()->getResultArray();
+        $trajets = $this->db->table('trajet t')
+            ->select('t.*, p.femme_only')
+            ->join('preference p', 'p.id_pref = t.id_pref')
+            ->orderBy('t.id_trajet')
+            ->get()->getResultArray();
 
         foreach ($trajets as $t) {
             $placesRestantes = (int) $t['nb_places_proposees'];
-            $candidats       = array_values(array_diff($passagers, [$t['id_conducteur']]));
+            // Un trajet « femmes uniquement » n'accepte que des passagères
+            $autorises       = $t['femme_only'] === 't' ? array_keys($passagers, 'F', true) : array_keys($passagers);
+            $candidats       = array_values(array_diff($autorises, [$t['id_conducteur']]));
             $nbDemandes      = $faker->numberBetween(0, min(4, count($candidats)));
             $depart          = new DateTime($t['date_heure_depart_estime']);
 
