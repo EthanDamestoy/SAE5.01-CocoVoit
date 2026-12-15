@@ -21,7 +21,7 @@ class CodeVerificationModel extends Model
         'code_hash',
         'nb_essais',
         'date_expiration',
-        'date_utilisation', 
+        'date_utilisation',
         'id_user',
     ];
 
