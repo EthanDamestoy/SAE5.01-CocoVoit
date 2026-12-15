@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualite:
+    name: PHPStan et PHP CS Fixer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, pgsql
+          coverage: none
+
+      - run: composer validate --no-check-publish
+      - run: composer install --no-interaction --no-progress
+
+      - name: PHP CS Fixer
+        run: composer cs:check
+
+      - name: PHPStan
+        if: ${{ !cancelled() }}
+        run: composer stan -- --no-progress
+
+  tests:
+    name: Tests et couverture
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      database_tests_hostname: 127.0.0.1
+      database_tests_username: cocovoit
+      database_tests_password: cocovoit
+      database_tests_database: cocovoit_test
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, pgsql
+          coverage: pcov
+
+      - run: composer install --no-interaction --no-progress
+
+      - name: Démarrage de PostgreSQL (préinstallé sur le runner)
+        run: |
+          sudo systemctl start postgresql.service
+          sudo -u postgres psql -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE cocovoit LOGIN PASSWORD 'cocovoit'" \
+            -c 'CREATE DATABASE cocovoit_test OWNER cocovoit'
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -d cocovoit_test \
+            -c 'CREATE SCHEMA sae_test AUTHORIZATION cocovoit'
+
+      - name: PHPUnit avec couverture
+        run: >-
+          vendor/bin/phpunit
+          --coverage-text=build/logs/coverage.txt
+          --coverage-clover=build/logs/clover.xml
+          --coverage-html=build/logs/html
+
+      - name: Résumé de la couverture
+        if: ${{ !cancelled() && hashFiles('build/logs/coverage.txt') != '' }}
+        run: |
+          {
+            echo '## Couverture de code'
+            echo '```'
+            cat build/logs/coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Rapport de couverture
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: couverture
+          path: build/logs/
+          if-no-files-found: ignore

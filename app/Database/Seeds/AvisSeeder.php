@@ -43,7 +43,7 @@ class AvisSeeder extends Seeder
         }
     }
 
-    private function insertAvis(\Faker\Generator $faker, $auteur, $destinataire, $idResa, DateTime $arrivee): void
+    private function insertAvis(\Faker\Generator $faker, int $auteur, int $destinataire, int $idResa, DateTime $arrivee): void
     {
         $note = $faker->randomElement([5, 5, 5, 4, 4, 4, 3, 2, 1]);
 

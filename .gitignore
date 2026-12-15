@@ -111,3 +111,7 @@ vendor/
 
 # Visual Studio Code
 .vscode/
+
+# PHP CS Fixer
+/.php-cs-fixer.cache
+/.php-cs-fixer.php

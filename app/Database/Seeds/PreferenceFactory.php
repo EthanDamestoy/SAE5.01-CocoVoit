@@ -10,6 +10,9 @@ use Faker\Generator;
  */
 final class PreferenceFactory
 {
+    /**
+     * @param BaseConnection<mixed, mixed> $db
+     */
     public static function create(BaseConnection $db, Generator $faker): int
     {
         $db->table('preference')->insert([
