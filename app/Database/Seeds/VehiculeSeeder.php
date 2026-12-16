@@ -23,7 +23,6 @@ class VehiculeSeeder extends Seeder
         ];
         $couleurs = ['Blanc', 'Noir', 'Gris', 'Bleu', 'Rouge', 'Vert', 'Argent'];
 
-        // Conducteurs : le compte "conducteur" fixe + ~40% des utilisateurs non admin / non bloqués
         $users = $this->db->table('utilisateur')
             ->select('id_user, email_univ')
             ->where('est_admin', false)

@@ -9,7 +9,6 @@ use CodeIgniter\HTTP\ResponseInterface;
 
 /**
  * Réserve une route aux utilisateurs connectés (id_user en session) qui ont accepté les CGU.
- * « connecte:sans-cgu » n'exige pas l'acceptation : seulement pour la page d'acceptation et la déconnexion.
  */
 class ConnecteFilter implements FilterInterface
 {

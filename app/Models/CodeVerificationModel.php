@@ -9,7 +9,6 @@ use CodeIgniter\Model;
  */
 class CodeVerificationModel extends Model
 {
-    /** Durée de validité d'un code, en secondes. */
     public const DUREE = 15 * MINUTE;
 
     public const ESSAIS_MAX = 5;
@@ -34,7 +33,7 @@ class CodeVerificationModel extends Model
     /**
      * Crée un code à 6 chiffres et supprime les précédents de l'utilisateur.
      *
-     * @return array{id: int, code: string} le code en clair n'est disponible qu'ici
+     * @return array{id: int, code: string}
      */
     public function creer(int $idUser): array
     {
@@ -53,7 +52,7 @@ class CodeVerificationModel extends Model
     /**
      * Vérifie un code et le supprime s'il est bon.
      *
-     * @return int|null l'id de l'utilisateur, ou null si le code est faux, expiré, déjà utilisé ou bloqué
+     * @return int|null l'id de l'utilisateur.
      */
     public function verifier(int $idCode, string $code): ?int
     {
