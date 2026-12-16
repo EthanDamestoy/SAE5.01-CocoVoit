@@ -22,7 +22,7 @@ class EmailUniversitaire
         $nom                      = (string) ($donnees[$champNom] ?? '');
 
         if (trim($prenom) === '' || trim($nom) === '') {
-            return true; 
+            return true;
         }
 
         $parties = explode('.', explode('@', $adresse)[0], 2);

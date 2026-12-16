@@ -33,7 +33,7 @@ class CodeVerificationModel extends Model
     /**
      * Crée un code à 6 chiffres et supprime les précédents de l'utilisateur.
      *
-     * @return array{id: int, code: string} 
+     * @return array{id: int, code: string}
      */
     public function creer(int $idUser): array
     {

@@ -17,7 +17,7 @@ class Inscription extends BaseController
     private const REGLES = [
         'nom'          => 'required|max_length[50]',
         'prenom'       => 'required|max_length[50]',
-        'sexe'         => 'required|in_list[F,M,N]', 
+        'sexe'         => 'required|in_list[F,M,N]',
         'email_univ'   => 'required|max_length[100]|valid_email|regex_match[/@etu\.univ-lehavre\.fr\z/]|correspond_identite[prenom,nom]',
         'mot_de_passe' => 'required|min_length[10]|max_length[72]|regex_match[/\A(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)/su]',
         'confirmation' => 'required|matches[mot_de_passe]',

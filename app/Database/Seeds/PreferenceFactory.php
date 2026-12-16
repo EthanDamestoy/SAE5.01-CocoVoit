@@ -12,7 +12,7 @@ final class PreferenceFactory
 {
     /**
      * @param BaseConnection<mixed, mixed> $db
-     * @param string                       $sexe 
+     * @param string                       $sexe
      */
     public static function create(BaseConnection $db, Generator $faker, string $sexe): int
     {
