@@ -3,6 +3,7 @@
 namespace Config;
 
 use CodeIgniter\Config\BaseService;
+use App\Services\ProfilService;
 
 /**
  * Services Configuration file.
@@ -19,6 +20,14 @@ use CodeIgniter\Config\BaseService;
  */
 class Services extends BaseService
 {
+    public static function profilService(bool $getShared = true): ProfilService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('profilService');
+        }
+
+        return new ProfilService();
+    }
     /*
      * public static function example($getShared = true)
      * {
