@@ -33,9 +33,9 @@ class ConnecteFilter implements FilterInterface
         }
 
         session()->set('utilisateur', [
-            'prenom' => (string) ($utilisateur['prenom'] ?? ''),
-            'nom'    => (string) ($utilisateur['nom'] ?? ''),
-            'photo'  => $utilisateur['photo'] ?? null,
+            'prenom' => (string) $utilisateur['prenom'],
+            'nom'    => (string) $utilisateur['nom'],
+            'photo'  => $utilisateur['photo'],
         ]);
 
         if (! in_array('sans-cgu', $arguments ?? [], true) && ! $this->cguAcceptees($utilisateur)) {

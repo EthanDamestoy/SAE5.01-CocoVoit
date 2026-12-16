@@ -8,13 +8,33 @@ use CodeIgniter\Database\BaseConnection;
 
 final class ProfilService
 {
+    /** @var BaseConnection<mixed, mixed> */
     private readonly BaseConnection $db;
 
+    /**
+     * @param BaseConnection<mixed, mixed>|null $db
+     */
     public function __construct(?BaseConnection $db = null)
     {
         $this->db = $db ?? db_connect();
     }
 
+    /**
+     * @return array{
+     *     utilisateur: array<string, mixed>,
+     *     preferences: array{
+     *         prise_elec: bool,
+     *         pmr: bool,
+     *         fumeur: bool,
+     *         animaux: bool,
+     *         trajet_regulier: bool,
+     *         place_arr: bool,
+     *         femme_only: bool,
+     *         velo: bool
+     *     },
+     *     vehicules: array<int, array<string, mixed>>
+     * }|null
+     */
     public function findById(int $idUser): ?array
     {
         $utilisateur = $this->db->table('utilisateur')
@@ -50,6 +70,9 @@ final class ProfilService
         ];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(int $idUser, array $data): bool
     {
         $utilisateur = [

@@ -1,5 +1,5 @@
 <?php
-$taille  = $taille ?? 64;
+$taille ??= 64;
 $anonyme = ! empty($personne['est_anonyme']);
 $photo   = $anonyme ? null : ($personne['photo'] ?? null);
 $initiales = $anonyme ? '?' : mb_strtoupper(mb_substr($personne['prenom'] ?? '', 0, 1) . mb_substr($personne['nom'] ?? '', 0, 1));
