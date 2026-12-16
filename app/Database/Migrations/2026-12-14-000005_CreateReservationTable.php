@@ -10,7 +10,6 @@ class CreateReservationTable extends Migration
     public function up(): void
     {
         $this->forge->addField([
-            'id_reservation'      => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
             'nb_places_reservees' => ['type' => 'INT', 'null' => false],
             'statut_reservation'  => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => false, 'default' => 'en_attente'],
             'date_reservation'    => ['type' => 'TIMESTAMP', 'null' => false, 'default' => new RawSql('CURRENT_TIMESTAMP')],
@@ -20,7 +19,7 @@ class CreateReservationTable extends Migration
             'id_passager'         => ['type' => 'INT', 'unsigned' => true, 'null' => false],
             'id_trajet'           => ['type' => 'INT', 'unsigned' => true, 'null' => false],
         ]);
-        $this->forge->addPrimaryKey('id_reservation');
+        $this->forge->addPrimaryKey(['id_passager', 'id_trajet']);
         $this->forge->addForeignKey('id_passager', 'utilisateur', 'id_user', '', '', 'fk_reservation_passager');
         $this->forge->addForeignKey('id_trajet', 'trajet', 'id_trajet', '', '', 'fk_reservation_trajet');
         $this->forge->createTable('reservation', true);
