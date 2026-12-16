@@ -50,6 +50,21 @@
 # database.tests.port = 3306
 
 #--------------------------------------------------------------------
+# EMAIL (codes de vérification)
+#--------------------------------------------------------------------
+
+# En dev, avec Mailpit (les mails se lisent sur http://localhost:8025) :
+#   mailpit --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025
+# email.protocol = smtp
+# email.SMTPHost = 127.0.0.1
+# email.SMTPPort = 1025
+# email.SMTPUser =
+# email.SMTPPass =
+# email.SMTPCrypto = ''
+# email.fromEmail = no-reply@cocovoit.test
+# email.fromName = CocoVoit
+
+#--------------------------------------------------------------------
 # ENCRYPTION
 #--------------------------------------------------------------------
 

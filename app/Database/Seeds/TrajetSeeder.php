@@ -28,9 +28,10 @@ class TrajetSeeder extends Seeder
         $faker = Factory::create('fr_FR');
         $faker->seed(2028);
 
-        $vehicules = $this->db->table('vehicule')
-            ->select('id_vehicule, id_user, nb_places')
-            ->orderBy('id_vehicule')
+        $vehicules = $this->db->table('vehicule v')
+            ->select('v.id_vehicule, v.id_user, v.nb_places, u.sexe')
+            ->join('utilisateur u', 'u.id_user = v.id_user')
+            ->orderBy('v.id_vehicule')
             ->get()->getResultArray();
 
         if ($vehicules === []) {
@@ -72,7 +73,7 @@ class TrajetSeeder extends Seeder
                 'statut_trajet'             => $statut,
                 'id_conducteur'             => $v['id_user'],
                 'id_vehicule'               => $v['id_vehicule'],
-                'id_pref'                   => PreferenceFactory::create($this->db, $faker),
+                'id_pref'                   => PreferenceFactory::create($this->db, $faker, $v['sexe']),
             ]);
         }
     }
