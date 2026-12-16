@@ -23,7 +23,7 @@ class AvisSeeder extends Seeder
 
         // Avis uniquement sur les réservations acceptées de trajets terminés
         $resas = $this->db->table('reservation r')
-            ->select('r.id_passager, r.id_trajet, t.id_conducteur, t.date_heure_arrivee_estime')
+            ->select('r.id_reservation, r.id_passager, t.id_conducteur, t.date_heure_arrivee_estime')
             ->join('trajet t', 't.id_trajet = r.id_trajet')
             ->where('r.statut_reservation', 'acceptee')
             ->where('t.statut_trajet', 'termine')
@@ -34,16 +34,16 @@ class AvisSeeder extends Seeder
 
             // Passager -> conducteur (80%)
             if ($faker->boolean(80)) {
-                $this->insertAvis($faker, $r['id_passager'], $r['id_conducteur'], $r['id_passager'], $r['id_trajet'], $arrivee);
+                $this->insertAvis($faker, $r['id_passager'], $r['id_conducteur'], $r['id_reservation'], $arrivee);
             }
             // Conducteur -> passager (50%)
             if ($faker->boolean(50)) {
-                $this->insertAvis($faker, $r['id_conducteur'], $r['id_passager'], $r['id_passager'], $r['id_trajet'], $arrivee);
+                $this->insertAvis($faker, $r['id_conducteur'], $r['id_passager'], $r['id_reservation'], $arrivee);
             }
         }
     }
 
-    private function insertAvis(\Faker\Generator $faker, int $auteur, int $destinataire, int $idPassager, int $idTrajet, DateTime $arrivee): void
+    private function insertAvis(\Faker\Generator $faker, int $auteur, int $destinataire, int $idResa, DateTime $arrivee): void
     {
         $note = $faker->randomElement([5, 5, 5, 4, 4, 4, 3, 2, 1]);
 
@@ -53,8 +53,7 @@ class AvisSeeder extends Seeder
             'date_avis'       => $faker->dateTimeBetween($arrivee, (clone $arrivee)->modify('+3 days'))->format('Y-m-d H:i:s'),
             'id_auteur'       => $auteur,
             'id_destinataire' => $destinataire,
-            'id_passager'     => $idPassager,
-            'id_trajet'       => $idTrajet,
+            'id_reservation'  => $idResa,
         ]);
     }
 }
