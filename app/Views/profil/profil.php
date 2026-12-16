@@ -16,7 +16,7 @@
 <div class="card">
     <div class="card-body">
         <?php if ($editing): ?>
-            <?= form_open('profil/update') ?>
+            <?= form_open_multipart('profil/update') ?>
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
                         <label class="form-label" for="nom">Nom</label>
@@ -31,8 +31,15 @@
                         <input class="form-control" type="email" id="email_facultatif" name="email_facultatif" maxlength="100" value="<?= esc(old('email_facultatif', $utilisateur['email_facultatif'] ?? '')) ?>">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label" for="photo">Photo (URL)</label>
-                        <input class="form-control" type="text" id="photo" name="photo" maxlength="255" value="<?= esc(old('photo', $utilisateur['photo'] ?? '')) ?>">
+                        <label class="form-label" for="photo">Photo de profil</label>
+                        <input class="form-control" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
+                        <div class="form-text">JPEG, PNG ou WebP, 2 Mo maximum.</div>
+                        <?php if (! empty($utilisateur['photo'])): ?>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="retirer_photo" name="retirer_photo" value="1">
+                                <label class="form-check-label" for="retirer_photo">Retirer la photo actuelle</label>
+                            </div>
+                        <?php endif ?>
                     </div>
                     <div class="col-12">
                         <div class="form-check form-switch">
@@ -79,7 +86,7 @@
                     <?php endforeach ?>
                 </ul>
             <?php else: ?>
-                <p class="text-body-secondary mb-0">Aucun véhicule. <a href="<?= site_url('profil/vehicules/ajouter') ?>">Ajouter un véhicule</a></p>
+                <p class="text-body-secondary mb-0">Aucun véhicule. <a href="<?= site_url('profil/vehicules') ?>">Ajouter un véhicule</a></p>
             <?php endif ?>
         <?php endif ?>
     </div>

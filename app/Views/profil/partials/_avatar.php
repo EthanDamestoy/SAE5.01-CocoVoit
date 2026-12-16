@@ -2,6 +2,10 @@
 $taille ??= 64;
 $anonyme = ! empty($personne['est_anonyme']);
 $photo   = $anonyme ? null : ($personne['photo'] ?? null);
+// Chemin relatif à public/ (ex. uploads/photos/xxx.jpg)
+if ($photo && ! preg_match('#^https?://#i', $photo)) {
+    $photo = base_url($photo);
+}
 $initiales = $anonyme ? '?' : mb_strtoupper(mb_substr($personne['prenom'] ?? '', 0, 1) . mb_substr($personne['nom'] ?? '', 0, 1));
 ?>
 <?php if ($photo): ?>
