@@ -30,6 +30,22 @@ $routes->group('', ['filter' => 'connecte:sans-cgu'], static function (RouteColl
 $routes->group('', ['filter' => 'connecte'], static function (RouteCollection $routes): void {
     $routes->get('/', 'Accueil::index');
     $routes->get('trajets', 'Trajets::index');
+
+    // Profil
+    $routes->get('profil', 'Profil::index');
+    $routes->get('profil/edit', 'Profil::edit');
+    $routes->post('profil/update', 'Profil::update');
+    $routes->view('profil/compte', 'profil/compte', ['utilisateur' => []]);
+    $routes->view('profil/mot-de-passe', 'profil/mot_de_passe');
+    $routes->view('profil/vehicules', 'profil/vehicules', ['vehicules' => []]);
+    $routes->view('profil/vehicules/ajouter', 'profil/vehicule_form');
+    $routes->get('profil/vehicules/modifier/(:num)', static fn(string $id = '') => view('profil/vehicule_form', [
+        'vehicule' => ['id_vehicule' => $id],
+    ]));
+    $routes->view('profil/avis', 'profil/avis', ['avisRecus' => [], 'avisDonnes' => []]);
+    $routes->get('profil/public/(:num)', static fn(string $id = '') => view('profil/public', [
+        'utilisateur' => ['id_user' => $id],
+    ]));
 });
 
 // Administrateurs

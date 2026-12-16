@@ -58,6 +58,9 @@ final class FiltresConnexionTest extends CIUnitTestCase
     {
         $utilisateurs = $this->createStub(UtilisateurModel::class);
         $utilisateurs->method('find')->willReturn($compte === null ? null : $compte + [
+            'prenom'     => 'Test',
+            'nom'        => 'Utilisateur',
+            'photo'      => '',
             'id_user'     => 1,
             'est_bloque'  => false,
             'est_verifie' => true,
