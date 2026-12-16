@@ -36,3 +36,5 @@ $routes->group('', ['filter' => 'connecte'], static function (RouteCollection $r
 $routes->group('admin', ['filter' => 'admin'], static function (RouteCollection $routes): void {
     // Signalements, blocage de comptes...
 });
+
+$routes->post('trajets/validate', 'Trajets::validateTrajet');
