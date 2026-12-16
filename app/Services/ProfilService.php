@@ -54,17 +54,20 @@ final class ProfilService
 
         $vehicules = $this->findVehicules($idUser);
 
+        // PostgreSQL renvoie les booléens en 't' / 'f'
+        $utilisateur['est_anonyme'] = $this->toBool($utilisateur['est_anonyme']);
+
         return [
             'utilisateur' => $utilisateur,
             'preferences' => [
-                'prise_elec'      => (bool) $utilisateur['prise_elec'],
-                'pmr'             => (bool) $utilisateur['pmr'],
-                'fumeur'          => (bool) $utilisateur['fumeur'],
-                'animaux'         => (bool) $utilisateur['animaux'],
-                'trajet_regulier' => (bool) $utilisateur['trajet_regulier'],
-                'place_arr'       => (bool) $utilisateur['place_arr'],
-                'femme_only'      => (bool) $utilisateur['femme_only'],
-                'velo'            => (bool) $utilisateur['velo'],
+                'prise_elec'      => $this->toBool($utilisateur['prise_elec']),
+                'pmr'             => $this->toBool($utilisateur['pmr']),
+                'fumeur'          => $this->toBool($utilisateur['fumeur']),
+                'animaux'         => $this->toBool($utilisateur['animaux']),
+                'trajet_regulier' => $this->toBool($utilisateur['trajet_regulier']),
+                'place_arr'       => $this->toBool($utilisateur['place_arr']),
+                'femme_only'      => $this->toBool($utilisateur['femme_only']),
+                'velo'            => $this->toBool($utilisateur['velo']),
             ],
             'vehicules'   => $vehicules,
         ];
@@ -79,7 +82,7 @@ final class ProfilService
             'nom'              => trim((string) ($data['nom'] ?? '')),
             'prenom'           => trim((string) ($data['prenom'] ?? '')),
             'email_facultatif' => $this->nullableText($data['email_facultatif'] ?? null),
-            'est_anonyme'      => isset($data['est_anonyme']) ? 1 : 0,
+            'est_anonyme'      => isset($data['est_anonyme']),
         ];
 
         // La photo n'est modifiée que si le contrôleur l'a fournie (nouvel upload ou retrait)
@@ -88,14 +91,14 @@ final class ProfilService
         }
 
         $preferences = [
-            'prise_elec'      => isset($data['prise_elec']) ? 1 : 0,
-            'pmr'             => isset($data['pmr']) ? 1 : 0,
-            'fumeur'          => isset($data['fumeur']) ? 1 : 0,
-            'animaux'         => isset($data['animaux']) ? 1 : 0,
-            'trajet_regulier' => isset($data['trajet_regulier']) ? 1 : 0,
-            'place_arr'       => isset($data['place_arr']) ? 1 : 0,
-            'femme_only'      => isset($data['femme_only']) ? 1 : 0,
-            'velo'            => isset($data['velo']) ? 1 : 0,
+            'prise_elec'      => isset($data['prise_elec']),
+            'pmr'             => isset($data['pmr']),
+            'fumeur'          => isset($data['fumeur']),
+            'animaux'         => isset($data['animaux']),
+            'trajet_regulier' => isset($data['trajet_regulier']),
+            'place_arr'       => isset($data['place_arr']),
+            'femme_only'      => isset($data['femme_only']),
+            'velo'            => isset($data['velo']),
         ];
 
         $row = $this->db->table('utilisateur')
@@ -185,6 +188,11 @@ final class ProfilService
             ->delete();
 
         return $this->db->affectedRows() > 0;
+    }
+
+    private function toBool(mixed $valeur): bool
+    {
+        return $valeur === true || $valeur === 't' || $valeur === '1' || $valeur === 1;
     }
 
     private function nullableText(mixed $value): ?string

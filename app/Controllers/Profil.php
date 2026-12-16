@@ -9,22 +9,9 @@ use CodeIgniter\HTTP\ResponseInterface;
 use CodeIgniter\HTTP\RedirectResponse;
 use Config\Services;
 
-/**
- * Connexion vérifiée par le filtre.
- */
 final class Profil extends BaseController
 {
-    /**
-     * html : img() dans la page du profil.
-     *
-     * @var list<string>
-     */
     protected $helpers = ['form', 'html'];
-
-    /**
-     * Dossier des photos de profil, relatif à public/.
-     */
-    private const DOSSIER_PHOTOS = 'uploads/photos';
 
     private readonly ProfilService $profilService;
 
@@ -33,9 +20,6 @@ final class Profil extends BaseController
         $this->profilService = Services::profilService();
     }
 
-    /**
-     * Page « Mon profil ».
-     */
     public function index(): ResponseInterface|string
     {
         $idUser = $this->getUserId();
@@ -103,29 +87,18 @@ final class Profil extends BaseController
         $data = $this->request->getPost();
         unset($data['photo']);
 
-        $ancienProfil = $this->profilService->findById($idUser);
-        $anciennePhoto = $ancienProfil['utilisateur']['photo'] ?? null;
-
+        // La photo est stockée en base64 (data URI) dans utilisateur.photo
         $fichier = $this->request->getFile('photo');
 
-        if ($fichier !== null && $fichier->isValid() && ! $fichier->hasMoved()) {
-            $nom = $fichier->getRandomName();
-            $fichier->move(FCPATH . self::DOSSIER_PHOTOS, $nom);
-            $data['photo'] = self::DOSSIER_PHOTOS . '/' . $nom;
+        if ($fichier !== null && $fichier->isValid()) {
+            $contenu = (string) file_get_contents($fichier->getTempName());
+            $data['photo'] = 'data:' . $fichier->getMimeType() . ';base64,' . base64_encode($contenu);
         } elseif ($this->request->getPost('retirer_photo')) {
             $data['photo'] = null;
         }
 
         if (! $this->profilService->update($idUser, $data)) {
-            if (isset($data['photo'])) {
-                $this->supprimerFichierPhoto($data['photo']);
-            }
-
             return redirect()->to('/profil/edit')->with('error', 'Impossible de modifier le profil.');
-        }
-
-        if (array_key_exists('photo', $data) && $anciennePhoto !== null) {
-            $this->supprimerFichierPhoto($anciennePhoto);
         }
 
         return redirect()->to('/profil')->with('success', 'Profil mis a jour.');
@@ -248,20 +221,6 @@ final class Profil extends BaseController
     public function profilPublic(string $id): string
     {
         return view('profil/public', ['utilisateur' => ['id_user' => $id]]);
-    }
-
-    private function supprimerFichierPhoto(string $chemin): void
-    {
-        // Ne supprime que les fichiers de notre dossier d'upload
-        if (! str_starts_with($chemin, self::DOSSIER_PHOTOS . '/')) {
-            return;
-        }
-
-        $fichier = FCPATH . self::DOSSIER_PHOTOS . '/' . basename($chemin);
-
-        if (is_file($fichier)) {
-            unlink($fichier);
-        }
     }
 
     private function getUserId(): ?int

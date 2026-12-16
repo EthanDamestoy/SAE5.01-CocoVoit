@@ -19,7 +19,7 @@ class CreateUtilisateurTable extends Migration
             'email_facultatif'  => ['type' => 'VARCHAR', 'constraint' => 100, 'null' => true],
             'sexe'              => ['type' => 'CHAR', 'constraint' => 1, 'null' => false],
             'mot_de_passe'      => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => false],
-            'photo'             => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => true],
+            'photo'             => ['type' => 'TEXT', 'null' => true],
             'est_anonyme'       => $bool,
             'est_verifie'       => $bool,
             'est_pilote_campus' => $bool,
