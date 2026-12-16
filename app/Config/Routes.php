@@ -25,14 +25,10 @@ $routes->get('trajets', 'Trajets::index', ['filter' => 'connecte']);
 $routes->get('profil', 'Profil::index', ['filter' => 'connecte']);
 $routes->get('profil/edit', 'Profil::edit', ['filter' => 'connecte']);
 $routes->post('profil/update', 'Profil::update', ['filter' => 'connecte']);
-$routes->view('profil/compte', 'profil/compte', ['filter' => 'connecte', 'utilisateur' => []]);
-$routes->view('profil/mot-de-passe', 'profil/mot_de_passe', ['filter' => 'connecte']);
-$routes->view('profil/vehicules', 'profil/vehicules', ['filter' => 'connecte', 'vehicules' => []]);
-$routes->view('profil/vehicules/ajouter', 'profil/vehicule_form', ['filter' => 'connecte']);
-$routes->get('profil/vehicules/modifier/(:num)', static fn(string $id = '') => view('profil/vehicule_form', [
-    'vehicule' => ['id_vehicule' => $id],
-]), ['filter' => 'connecte']);
-$routes->view('profil/avis', 'profil/avis', ['filter' => 'connecte', 'avisRecus' => [], 'avisDonnes' => []]);
-$routes->get('profil/public/(:num)', static fn(string $id = '') => view('profil/public', [
-    'utilisateur' => ['id_user' => $id],
-]), ['filter' => 'connecte']);
+$routes->get('profil/compte', 'Profil::compte', ['filter' => 'connecte']);
+$routes->get('profil/mot-de-passe', 'Profil::motDePasse', ['filter' => 'connecte']);
+$routes->get('profil/vehicules', 'Profil::vehicules', ['filter' => 'connecte']);
+$routes->get('profil/vehicules/ajouter', 'Profil::ajouterVehicule', ['filter' => 'connecte']);
+$routes->get('profil/vehicules/modifier/(:num)', 'Profil::modifierVehicule/$1', ['filter' => 'connecte']);
+$routes->get('profil/avis', 'Profil::avis', ['filter' => 'connecte']);
+$routes->get('profil/public/(:num)', 'Profil::profilPublic/$1', ['filter' => 'connecte']);

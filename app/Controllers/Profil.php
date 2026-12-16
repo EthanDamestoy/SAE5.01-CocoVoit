@@ -101,6 +101,41 @@ final class Profil extends BaseController
         return redirect()->to('/profil')->with('success', 'Profil mis a jour.');
     }
 
+    public function compte(): string
+    {
+        return view('profil/compte', ['utilisateur' => []]);
+    }
+
+    public function motDePasse(): string
+    {
+        return view('profil/mot_de_passe');
+    }
+
+    public function vehicules(): string
+    {
+        return view('profil/vehicules', ['vehicules' => []]);
+    }
+
+    public function ajouterVehicule(): string
+    {
+        return view('profil/vehicule_form');
+    }
+
+    public function modifierVehicule(string $id): string
+    {
+        return view('profil/vehicule_form', ['vehicule' => ['id_vehicule' => $id]]);
+    }
+
+    public function avis(): string
+    {
+        return view('profil/avis', ['avisRecus' => [], 'avisDonnes' => []]);
+    }
+
+    public function profilPublic(string $id): string
+    {
+        return view('profil/public', ['utilisateur' => ['id_user' => $id]]);
+    }
+
     private function getUserId(): ?int
     {
         $session = session();
