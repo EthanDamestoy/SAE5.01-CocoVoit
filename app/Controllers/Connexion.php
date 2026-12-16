@@ -7,9 +7,6 @@ use CodeIgniter\HTTP\RedirectResponse;
 
 class Connexion extends BaseController
 {
-    /** Hash d'une valeur aléatoire oubliée : ne correspond à aucun compte. */
-    private const HASH_FACTICE = '$2y$12$hKwABpiJu7YOdv9dpTIXNOq2JWIo0kt26TC5/kXkNyUjUKWDF7aky';
-
     public function index(): string
     {
         return view('authentication/login');
@@ -22,9 +19,7 @@ class Connexion extends BaseController
 
         $utilisateur = (new UtilisateurModel())->where('email_univ', $adresse)->first();
 
-        $valide = password_verify($motDePasse, $utilisateur['mot_de_passe'] ?? self::HASH_FACTICE);
-
-        if (! is_array($utilisateur) || ! $valide) {
+        if (! is_array($utilisateur) || ! password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
             return $this->refuser('Adresse ou mot de passe incorrect.');
         }
 
@@ -63,12 +58,5 @@ class Connexion extends BaseController
     private function refuser(string $message): RedirectResponse
     {
         return redirect()->to('connexion')->with('message', $message);
-    }
-
-    private function champ(string $nom): string
-    {
-        $valeur = $this->request->getPost($nom);
-
-        return is_string($valeur) ? $valeur : '';
     }
 }
