@@ -115,3 +115,6 @@ vendor/
 # PHP CS Fixer
 /.php-cs-fixer.cache
 /.php-cs-fixer.php
+
+# Consignes locales pour les agents IA
+/CLAUDE.md

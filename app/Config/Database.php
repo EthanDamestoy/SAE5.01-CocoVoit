@@ -165,7 +165,7 @@ class Database extends Config
      */
     public array $tests = [
         // Tests sur PostgreSQL (le schéma utilise des types ENUM, des vues et des triggers) :
-        // le schéma « sae_test » est recréé par les migrations dans tests/_support/DatabaseTestCase.
+        // le schéma « sae_test » doit exister ; DatabaseTestTrait y rejoue les migrations.
         // Serveur et identifiants : database.tests.* (.env en local, variables d'environnement en CI).
         'DSN'          => '',
         'hostname'     => '127.0.0.1',

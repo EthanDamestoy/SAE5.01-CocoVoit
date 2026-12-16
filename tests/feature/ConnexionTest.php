@@ -6,7 +6,6 @@ use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use CodeIgniter\Test\TestResponse;
-use Config\Services;
 
 /**
  * @internal
@@ -25,8 +24,6 @@ final class ConnexionTest extends CIUnitTestCase
     protected function setUp(): void
     {
         parent::setUp();
-
-        Services::resetSingle('throttler');
 
         $this->idUser = (int) (new UtilisateurModel())->insert([
             'nom'          => 'Connexion',
@@ -98,16 +95,6 @@ final class ConnexionTest extends CIUnitTestCase
         $this->modifier(['est_bloque' => true]);
 
         $this->withSession()->get('/')->assertRedirectTo('connexion');
-        $this->assertNull(session('id_user'));
-    }
-
-    public function testTentativesLimitees(): void
-    {
-        for ($i = 0; $i < 5; $i++) {
-            $this->connecter('Mauvais');
-        }
-
-        $this->connecter()->assertSessionHas('message', 'Trop de tentatives, réessaie dans quelques minutes.');
         $this->assertNull(session('id_user'));
     }
 

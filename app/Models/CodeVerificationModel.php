@@ -21,7 +21,6 @@ class CodeVerificationModel extends Model
         'code_hash',
         'nb_essais',
         'date_expiration',
-        'date_utilisation',
         'id_user',
     ];
 
@@ -52,7 +51,7 @@ class CodeVerificationModel extends Model
     }
 
     /**
-     * Vérifie un code et le consomme s'il est bon.
+     * Vérifie un code et le supprime s'il est bon.
      *
      * @return int|null l'id de l'utilisateur, ou null si le code est faux, expiré, déjà utilisé ou bloqué
      */
@@ -62,7 +61,6 @@ class CodeVerificationModel extends Model
             ->set('nb_essais', 'nb_essais + 1', false)
             ->where('id_code', $idCode)
             ->where('nb_essais <', self::ESSAIS_MAX)
-            ->where('date_utilisation', null)
             ->where('date_expiration >', date('Y-m-d H:i:s'))
             ->update();
 
@@ -76,7 +74,7 @@ class CodeVerificationModel extends Model
             return null;
         }
 
-        $this->update($idCode, ['date_utilisation' => date('Y-m-d H:i:s')]);
+        $this->delete($idCode);
 
         return (int) $ligne['id_user'];
     }

@@ -132,7 +132,7 @@ class Inscription extends BaseController
     public function renvoyer(): RedirectResponse
     {
         $codes = new CodeVerificationModel();
-        $ligne = $codes->where('date_utilisation', null)->find((int) session('id_code'));
+        $ligne = $codes->find((int) session('id_code'));
 
         if ($ligne === null) {
             return redirect()->to('inscription');
@@ -158,13 +158,6 @@ class Inscription extends BaseController
     private function formulaire(array $donnees = [], array $erreurs = []): string
     {
         return view('inscription/formulaire', ['donnees' => $donnees, 'erreurs' => $erreurs]);
-    }
-
-    private function champ(string $nom): string
-    {
-        $valeur = $this->request->getPost($nom);
-
-        return is_string($valeur) ? $valeur : '';
     }
 
     private function envoiAutorise(string $adresse): bool

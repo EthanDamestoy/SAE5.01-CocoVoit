@@ -46,4 +46,14 @@ abstract class BaseController extends Controller
         // Preload any models, libraries, etc, here.
         // $this->session = service('session');
     }
+
+    /**
+     * Champ POST sous forme de texte ; '' s'il est absent ou envoyé comme tableau.
+     */
+    protected function champ(string $nom): string
+    {
+        $valeur = $this->request->getPost($nom);
+
+        return is_string($valeur) ? $valeur : '';
+    }
 }

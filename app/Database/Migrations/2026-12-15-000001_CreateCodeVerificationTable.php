@@ -10,13 +10,12 @@ class CreateCodeVerificationTable extends Migration
     public function up(): void
     {
         $this->forge->addField([
-            'id_code'          => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
-            'code_hash'        => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => false],
-            'nb_essais'        => ['type' => 'INT', 'null' => false, 'default' => 0],
-            'date_creation'    => ['type' => 'TIMESTAMP', 'null' => false, 'default' => new RawSql('CURRENT_TIMESTAMP')],
-            'date_expiration'  => ['type' => 'TIMESTAMP', 'null' => false],
-            'date_utilisation' => ['type' => 'TIMESTAMP', 'null' => true],
-            'id_user'          => ['type' => 'INT', 'unsigned' => true, 'null' => false],
+            'id_code'         => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
+            'code_hash'       => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => false],
+            'nb_essais'       => ['type' => 'INT', 'null' => false, 'default' => 0],
+            'date_creation'   => ['type' => 'TIMESTAMP', 'null' => false, 'default' => new RawSql('CURRENT_TIMESTAMP')],
+            'date_expiration' => ['type' => 'TIMESTAMP', 'null' => false],
+            'id_user'         => ['type' => 'INT', 'unsigned' => true, 'null' => false],
         ]);
         $this->forge->addPrimaryKey('id_code');
         $this->forge->addKey('id_user');
