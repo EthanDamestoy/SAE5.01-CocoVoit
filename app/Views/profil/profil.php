@@ -33,7 +33,7 @@
                     <div class="col-md-6">
                         <label class="form-label" for="photo">Photo de profil</label>
                         <input class="form-control" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
-                        <div class="form-text">JPEG, PNG ou WebP, 2 Mo maximum.</div>
+                        <div class="form-text">JPEG, PNG ou WebP, 2 Mo max.</div>
                         <?php if (! empty($utilisateur['photo'])): ?>
                             <div class="form-check mt-2">
                                 <input class="form-check-input" type="checkbox" id="retirer_photo" name="retirer_photo" value="1">
@@ -50,7 +50,7 @@
                 </div>
 
                 <h2 class="h5">Préférences</h2>
-                <?= view('profil/partials/_preferences', ['preferences' => $preferences, 'edition' => true]) ?>
+                <?= view('profil/partials/_preferences', ['preferences' => $preferences, 'sexe' => $utilisateur['sexe'] ?? null, 'edition' => true]) ?>
 
                 <div class="mt-4">
                     <button class="btn btn-primary" type="submit">Enregistrer</button>
@@ -73,10 +73,13 @@
                 <dd class="col-sm-9"><?= esc($utilisateur['email_univ']) ?></dd>
                 <dt class="col-sm-3">Email secondaire</dt>
                 <dd class="col-sm-9"><?= esc($utilisateur['email_facultatif'] ?: 'Non renseigné') ?></dd>
+
+				<dt class="col-sm-3">Sexe</dt>
+                <dd class="col-sm-9"><?= esc($utilisateur['sexe'] ?: 'Non renseigné') ?></dd>
             </dl>
 
             <h2 class="h5">Préférences</h2>
-            <?= view('profil/partials/_preferences', ['preferences' => $preferences]) ?>
+            <?= view('profil/partials/_preferences', ['preferences' => $preferences, 'sexe' => $utilisateur['sexe'] ?? null]) ?>
 
             <h2 class="h5 mt-4">Véhicules</h2>
             <?php if ($vehicules): ?>

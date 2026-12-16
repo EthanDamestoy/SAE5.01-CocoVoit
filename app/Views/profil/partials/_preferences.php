@@ -10,6 +10,12 @@ $libelles = [
     'velo'            => 'Transport de vélo',
 ];
 $preferences ??= [];
+$sexe        ??= null;
+
+// L'option « Femmes uniquement » n'est proposée qu'aux utilisatrices
+if ($sexe !== 'F') {
+    unset($libelles['femme_only']);
+}
 ?>
 <?php if (! empty($edition)): ?>
     <div class="row">
