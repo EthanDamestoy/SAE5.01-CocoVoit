@@ -1,19 +1,19 @@
 <?php
-$ongletActif = $ongletActif ?? 'apropos';
-$onglets     = [
-    'apropos' => ['libelle' => 'À propos de vous', 'icone' => 'bi-person', 'url' => $urlProfil ?? site_url('profil')],
-    'compte'  => ['libelle' => 'Compte', 'icone' => 'bi-person-vcard', 'url' => $urlCompte ?? site_url('profil/compte')],
+$onglets = [
+    'profil'    => ['profil', 'Mon profil', 'bi-person'],
+    'vehicules' => ['profil/vehicules', 'Mes véhicules', 'bi-car-front'],
+    'avis'      => ['profil/avis', 'Mes avis', 'bi-star'],
+    'compte'    => ['profil/compte', 'Compte', 'bi-gear'],
 ];
+$classes = ! empty($vertical) ? 'nav nav-pills flex-column gap-1' : 'nav nav-pills mb-4';
 ?>
-<nav aria-label="Sections du profil">
-    <ul class="nav ci-onglets">
-        <?php foreach ($onglets as $cle => $onglet): ?>
-            <li class="nav-item flex-fill flex-lg-grow-0">
-                <a class="nav-link<?= $cle === $ongletActif ? ' active' : '' ?>" href="<?= esc($onglet['url'], 'attr') ?>"
-                    <?= $cle === $ongletActif ? 'aria-current="page"' : '' ?>>
-                    <i class="bi <?= esc($onglet['icone'], 'attr') ?>" aria-hidden="true"></i><?= esc($onglet['libelle']) ?>
-                </a>
-            </li>
-        <?php endforeach ?>
-    </ul>
-</nav>
+<ul class="<?= esc($classes, 'attr') ?>">
+    <?php foreach ($onglets as $cle => [$url, $libelle, $icone]): ?>
+        <li class="nav-item">
+            <a class="nav-link d-flex align-items-center gap-2<?= ! empty($vertical) ? ' small px-2' : '' ?><?= $actif === $cle ? ' active' : ' text-body-secondary' ?>"
+               href="<?= site_url($url) ?>"<?= $actif === $cle ? ' aria-current="page"' : '' ?>>
+                <i class="bi <?= esc($icone, 'attr') ?>" aria-hidden="true"></i><?= esc($libelle) ?>
+            </a>
+        </li>
+    <?php endforeach ?>
+</ul>

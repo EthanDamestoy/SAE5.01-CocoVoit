@@ -52,6 +52,8 @@ final class ConnexionTest extends CIUnitTestCase
         foreach (['/', '/', 'trajets'] as $chemin) {
             $this->withSession()->get($chemin)->assertRedirectTo('acceptation');
         }
+        $this->assertSame('Test', session('utilisateur')['prenom']);
+        $this->assertSame('Connexion', session('utilisateur')['nom']);
 
         $this->poster('acceptation', ['cgu' => '1'])->assertRedirectTo('acceptation');
         $this->withSession()->get('/')->assertRedirectTo('acceptation');
@@ -62,6 +64,7 @@ final class ConnexionTest extends CIUnitTestCase
 
         $this->poster('deconnexion')->assertRedirectTo('connexion');
         $this->assertNull(session('id_user'));
+        $this->assertNull(session('utilisateur'));
         $this->withSession()->get('/')->assertRedirectTo('connexion');
 
         // L'acceptation est gardée à la connexion suivante
@@ -96,6 +99,7 @@ final class ConnexionTest extends CIUnitTestCase
 
         $this->withSession()->get('/')->assertRedirectTo('connexion');
         $this->assertNull(session('id_user'));
+        $this->assertNull(session('utilisateur'));
     }
 
     private function connecter(string $motDePasse = 'Motdepasse1', string $adresse = self::ADRESSE): TestResponse

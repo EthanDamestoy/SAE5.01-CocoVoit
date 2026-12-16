@@ -40,11 +40,11 @@ $routes->group('', ['filter' => 'connecte'], static function (RouteCollection $r
     $routes->view('profil/vehicules', 'profil/vehicules', ['vehicules' => []]);
     $routes->view('profil/vehicules/ajouter', 'profil/vehicule_form');
     $routes->get('profil/vehicules/modifier/(:num)', static fn (string $id) => view('profil/vehicule_form', [
-        'vehicule' => ['id' => $id],
+        'vehicule' => ['id_vehicule' => $id],
     ]));
     $routes->view('profil/avis', 'profil/avis', ['avisRecus' => [], 'avisDonnes' => []]);
     $routes->get('profil/public/(:num)', static fn (string $id) => view('profil/public', [
-        'profil' => ['id' => $id],
+        'utilisateur' => ['id_user' => $id],
     ]));
 });
 

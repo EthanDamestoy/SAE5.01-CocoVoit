@@ -27,10 +27,16 @@ class ConnecteFilter implements FilterInterface
         $utilisateur = model(UtilisateurModel::class)->find((int) $idUser);
 
         if (! is_array($utilisateur) || ! $this->compteActif($utilisateur)) {
-            session()->remove('id_user');
+            session()->remove(['id_user', 'utilisateur']);
 
             return redirect()->to('connexion')->with('message', 'Ton compte n\'est pas accessible.');
         }
+
+        session()->set('utilisateur', [
+            'prenom' => (string) ($utilisateur['prenom'] ?? ''),
+            'nom'    => (string) ($utilisateur['nom'] ?? ''),
+            'photo'  => $utilisateur['photo'] ?? null,
+        ]);
 
         if (! in_array('sans-cgu', $arguments ?? [], true) && ! $this->cguAcceptees($utilisateur)) {
             return redirect()->to('acceptation');

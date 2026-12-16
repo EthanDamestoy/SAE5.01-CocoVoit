@@ -1,73 +1,101 @@
-<?php
-$vehicules = is_array($vehicules ?? null) ? $vehicules : [];
-helper('form');
-?>
+<?php helper('form') ?>
 <?= $this->extend('layouts/base_layout') ?>
 
-<?= $this->section('titre') ?>Mes véhicules<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
-<div class="px-3 px-lg-5 py-4">
-    <a class="ci-lien-retour" href="<?= esc(site_url('profil'), 'attr') ?>"><i class="bi bi-arrow-left" aria-hidden="true"></i>Mon profil</a>
-
-    <div class="d-flex flex-wrap align-items-center gap-3 mt-3 mb-4">
-        <h1 class="h3 mb-0 me-auto">Mes véhicules</h1>
-        <a class="btn btn-primary d-inline-flex align-items-center gap-2" href="<?= esc(site_url('profil/vehicules/ajouter'), 'attr') ?>">
-            <i class="bi bi-plus-lg" aria-hidden="true"></i>Ajouter un véhicule
-        </a>
-    </div>
-
-    <?php if ($vehicules === []): ?>
-        <div class="card">
-            <div class="card-body text-center py-5">
-                <span class="ci-vehicule-icone mx-auto mb-3" aria-hidden="true"><?= view('profil/partials/_icone', ['nom' => 'voiture'], ['saveData' => false]) ?></span>
-                <p class="fw-bold mb-1">Aucun véhicule enregistré</p>
-                <p class="text-body-secondary small mb-0">Ajoute ton véhicule pour pouvoir proposer des trajets.</p>
-            </div>
-        </div>
-    <?php else: ?>
-        <ul class="row g-3 list-unstyled mb-0">
-            <?php foreach ($vehicules as $v): ?>
-                <?php
-                $v           = (array) $v;
-                $id          = (string) ($v['id'] ?? '');
-                $description = trim(($v['marque'] ?? '') . ' ' . ($v['modele'] ?? ''));
-                ?>
-                <li class="col-lg-6 col-xxl-4">
-                    <article class="card h-100">
-                        <div class="card-body d-flex flex-column gap-3">
-                            <?= view('profil/partials/_vehicule', ['vehicule' => $v, 'libelle' => 'Véhicule', 'urlModifier' => null, 'libelleModifier' => null], ['saveData' => false]) ?>
-                            <div class="d-flex gap-2 mt-auto">
-                                <a class="btn btn-outline-primary btn-sm flex-fill" href="<?= esc(site_url('profil/vehicules/modifier/' . $id), 'attr') ?>">
-                                    Modifier<span class="visually-hidden"> <?= esc($description) ?></span>
-                                </a>
-                                <button type="button" class="btn btn-outline-danger btn-sm flex-fill"
-                                        data-bs-toggle="modal" data-bs-target="#modale-suppression-vehicule"
-                                        data-ci-action="<?= esc(site_url('profil/vehicules/supprimer/' . $id), 'attr') ?>"
-                                        data-ci-nom="<?= esc($description, 'attr') ?>">
-                                    Supprimer<span class="visually-hidden"> <?= esc($description) ?></span>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                </li>
-            <?php endforeach ?>
-        </ul>
-    <?php endif ?>
+<div class="d-lg-none">
+    <?= view('profil/partials/_menu', ['actif' => 'vehicules']) ?>
 </div>
 
-<div class="modal fade" id="modale-suppression-vehicule" tabindex="-1" aria-labelledby="titre-suppression-vehicule" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content text-center">
-            <?= form_open('profil/vehicules/supprimer', ['data-ci-form-suppression' => '']) ?>
-                <div class="modal-body pb-0">
-                    <span class="ci-modale-icone mx-auto mb-3" aria-hidden="true"><i class="bi bi-trash"></i></span>
-                    <h2 class="modal-title fs-5" id="titre-suppression-vehicule">Supprimer ce véhicule ?</h2>
-                    <p class="text-body-secondary small mt-2 mb-0" data-ci-nom-cible>Il ne sera plus proposé pour tes prochains trajets.</p>
+<?= view('profil/partials/_entete', [
+    'titre' => 'Mes véhicules',
+    'description' => 'Gérez les véhicules utilisés pour vos trajets.',
+    'actionModalTarget' => empty($vehicules) ? null : '#vehicule-ajouter',
+    'actionLabel' => 'Ajouter un véhicule',
+]) ?>
+
+<?php if (empty($vehicules)): ?>
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-car-front text-primary display-5" aria-hidden="true"></i>
+            <h2 class="h5 mt-3">Aucun véhicule enregistré</h2>
+            <p class="text-body-secondary mb-4">Ajoutez votre voiture pour pouvoir la sélectionner lors de la publication d’un trajet.</p>
+            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#vehicule-ajouter">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Ajouter mon premier véhicule
+            </button>
+        </div>
+    </div>
+<?php else: ?>
+    <div class="card">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h2 class="h6 mb-0">Véhicules enregistrés</h2>
+            <span class="badge text-bg-light border"><?= count($vehicules) ?> véhicule<?= count($vehicules) > 1 ? 's' : '' ?></span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr><th>Véhicule</th><th>Couleur</th><th>Places</th><th><span class="visually-hidden">Actions</span></th></tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($vehicules as $v): ?>
+                        <tr>
+                            <td>
+                                <span class="d-flex align-items-center gap-2 fw-semibold">
+                                    <i class="bi bi-car-front text-primary" aria-hidden="true"></i>
+                                    <?= esc($v['marque'] . ' ' . $v['modele']) ?>
+                                </span>
+                            </td>
+                            <td><?= esc($v['couleur']) ?></td>
+                            <td><?= (int) $v['nb_places'] ?></td>
+                            <td class="text-end text-nowrap">
+                                <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#vehicule-modifier-<?= (int) $v['id_vehicule'] ?>" aria-label="Modifier <?= esc($v['marque'] . ' ' . $v['modele'], 'attr') ?>">Modifier</button>
+                                <?= form_open('profil/vehicules/supprimer/' . (int) $v['id_vehicule'], ['class' => 'd-inline', 'onsubmit' => "return confirm('Supprimer ce véhicule ?')"]) ?>
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                                <?= form_close() ?>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <?php foreach ($vehicules as $v): ?>
+        <?php $idVehicule = (int) $v['id_vehicule'] ?>
+        <div class="modal fade" id="vehicule-modifier-<?= $idVehicule ?>" tabindex="-1" aria-labelledby="titre-vehicule-modifier-<?= $idVehicule ?>" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <?= form_open('profil/vehicules/modifier/' . $idVehicule) ?>
+                        <div class="modal-header">
+                            <h2 class="modal-title h5" id="titre-vehicule-modifier-<?= $idVehicule ?>">Modifier le véhicule</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                        </div>
+                        <div class="modal-body">
+                            <?= view('profil/partials/_form_vehicule_champs', ['vehicule' => $v, 'prefix' => 'vehicule-' . $idVehicule]) ?>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </div>
+                    <?= form_close() ?>
                 </div>
-                <div class="modal-footer flex-nowrap gap-2 pt-4">
-                    <button type="button" class="btn btn-outline-primary w-50" data-bs-dismiss="modal">Annuler</button>
-                    <button type="submit" class="btn btn-danger w-50">Supprimer</button>
+            </div>
+        </div>
+    <?php endforeach ?>
+<?php endif ?>
+
+<div class="modal fade" id="vehicule-ajouter" tabindex="-1" aria-labelledby="titre-vehicule-ajouter" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <?= form_open('profil/vehicules/ajouter') ?>
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titre-vehicule-ajouter">Ajouter un véhicule</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <?= view('profil/partials/_form_vehicule_champs', ['vehicule' => [], 'prefix' => 'vehicule-ajout']) ?>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
                 </div>
             <?= form_close() ?>
         </div>

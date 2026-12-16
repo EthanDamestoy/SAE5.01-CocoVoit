@@ -28,7 +28,7 @@ class Connexion extends BaseController
 
     public function deconnecter(): RedirectResponse
     {
-        session()->remove(['id_user', 'id_code']);
+        session()->remove(['id_user', 'id_code', 'utilisateur']);
         session()->regenerate(true);
 
         return redirect()->to('connexion')->with('message', 'Tu es déconnecté.');
