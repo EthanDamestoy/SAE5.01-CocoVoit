@@ -8,7 +8,6 @@ namespace App\Validation;
 class EmailUniversitaire
 {
     /**
-     * Vérifie que l'adresse (prenom.nom@...) correspond au prénom et au nom saisis.
      * Usage : correspond_identite[prenom,nom]
      *
      * Accents, tirets, espaces, apostrophes et chiffres d'homonymes sont ignorés ;
@@ -23,7 +22,7 @@ class EmailUniversitaire
         $nom                      = (string) ($donnees[$champNom] ?? '');
 
         if (trim($prenom) === '' || trim($nom) === '') {
-            return true; // déjà signalé par la règle required de ces champs
+            return true; 
         }
 
         $parties = explode('.', explode('@', $adresse)[0], 2);
@@ -34,7 +33,7 @@ class EmailUniversitaire
     }
 
     /**
-     * Le nom complet, puis chacun de ses mots (sauf les particules : de, le, la...).
+     * Le nom complet, puis chacun de ses mots.
      *
      * @return list<string>
      */

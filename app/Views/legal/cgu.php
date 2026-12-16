@@ -6,7 +6,7 @@
 </head>
 <body>
     <h1>Conditions générales d'utilisation</h1>
-    <!-- TODO équipe : texte provisoire à relire et compléter -->
+    <!-- Texte provisoire à relire et compléter -->
 
     <h2>Objet</h2>
     <p>CocoVoit met en relation des étudiants de l'université Le Havre Normandie pour partager leurs trajets.</p>

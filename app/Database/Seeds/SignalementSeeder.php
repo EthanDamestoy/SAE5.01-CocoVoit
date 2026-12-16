@@ -47,7 +47,6 @@ class SignalementSeeder extends Seeder
             ]);
         }
 
-        // Un signalement hors trajet (id_trajet NULL) sur le compte bloqué
         $bloque = $this->db->table('utilisateur')->select('id_user')->where('email_univ', 'bloque@etu.univ.fr')->get()->getRowArray();
         $admin  = $this->db->table('utilisateur')->select('id_user')->where('email_univ', 'admin@etu.univ.fr')->get()->getRowArray();
         if ($bloque && $admin) {

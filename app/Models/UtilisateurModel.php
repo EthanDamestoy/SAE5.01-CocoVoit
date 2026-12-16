@@ -10,11 +10,6 @@ class UtilisateurModel extends Model
     protected $primaryKey = 'id_user';
     protected $returnType = 'array';
 
-    /**
-     * est_admin, est_bloque, est_verifie, est_pilote_campus et date_acceptation_cgu sont volontairement absents :
-     * un formulaire ne doit pas pouvoir les modifier. Pour les changer côté serveur :
-     * $model->builder()->where('id_user', $id)->update(['est_verifie' => true]);
-     */
     protected $allowedFields = [
         'nom',
         'prenom',

@@ -7,7 +7,7 @@ use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 
 /**
- * Réserve une route aux visiteurs non connectés (inscription, connexion).
+ * Réserve une route aux visiteurs non connectés.
  */
 class InviteFilter implements FilterInterface
 {

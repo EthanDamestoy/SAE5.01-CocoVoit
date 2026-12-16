@@ -1,21 +1,24 @@
 <?php
-$chemin = trim(uri_string(), '/');
-$pageAccueil = $chemin === '';
-$pageTrajets = str_starts_with($chemin, 'trajets');
-$pageProfil  = str_starts_with($chemin, 'profil');
+$pageAccueil = url_is('/');
+$pageTrajets = url_is('trajets*');
+$pageProfil  = url_is('profil*');
+
 $ongletProfil = match (true) {
-    str_starts_with($chemin, 'profil/vehicules') => 'vehicules',
-    str_starts_with($chemin, 'profil/avis') => 'avis',
-    str_starts_with($chemin, 'profil/compte'), str_starts_with($chemin, 'profil/mot-de-passe') => 'compte',
-    default => 'profil',
+    url_is('profil/vehicules*') => 'vehicules',
+    url_is('profil/avis*')      => 'avis',
+    url_is('profil/compte*'),
+    url_is('profil/mot-de-passe*') => 'compte',
+    default                     => 'profil',
 };
-$utilisateurConnecte = session('utilisateur');
-$utilisateurConnecte = is_array($utilisateurConnecte) ? $utilisateurConnecte : [];
-$prenom = trim((string) ($utilisateurConnecte['prenom'] ?? ''));
-$nom = trim((string) ($utilisateurConnecte['nom'] ?? ''));
-$nomAffiche = trim($prenom . ' ' . $nom);
-$initiales = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1));
-$photo = $utilisateurConnecte['photo'] ?? null;
+
+$utilisateur = (array) session('utilisateur');
+
+$prenom = trim($utilisateur['prenom'] ?? '');
+$nom    = trim($utilisateur['nom'] ?? '');
+$photo  = $utilisateur['photo'] ?? '';
+
+$nomAffiche = trim("$prenom $nom") ?: 'Mon profil';
+$initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?: '?';
 ?>
 <!doctype html>
 <html lang="fr">
@@ -52,15 +55,15 @@ $photo = $utilisateurConnecte['photo'] ?? null;
             <?php endif ?>
             <div class="mt-auto pt-3 border-top">
                 <a class="d-flex align-items-center gap-2 text-body text-decoration-none" href="<?= site_url('profil') ?>">
-                    <?php if (is_string($photo) && $photo !== ''): ?>
+                    <?php if ($photo): ?>
                         <img src="<?= esc($photo, 'attr') ?>" alt="" width="40" height="40" class="rounded-circle object-fit-cover border flex-shrink-0">
                     <?php else: ?>
                         <span class="rounded-circle bg-light text-primary fw-bold d-inline-flex align-items-center justify-content-center flex-shrink-0 px-2 py-2">
-                            <?= esc($initiales !== '' ? $initiales : '?') ?>
+                            <?= esc($initiales) ?>
                         </span>
                     <?php endif ?>
                     <span class="overflow-hidden">
-                        <span class="d-block fw-semibold text-truncate"><?= esc($nomAffiche !== '' ? $nomAffiche : 'Mon profil') ?></span>
+                        <span class="d-block fw-semibold text-truncate"><?= esc($nomAffiche) ?></span>
                         <small class="text-body-secondary">Mon compte</small>
                     </span>
                 </a>

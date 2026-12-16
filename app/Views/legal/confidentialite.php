@@ -6,7 +6,7 @@
 </head>
 <body>
     <h1>Politique de confidentialité</h1>
-    <!-- TODO équipe : texte provisoire à relire et compléter (responsable, durées, contact) -->
+    <!-- Texte provisoire à relire et compléter -->
 
     <h2>Responsable</h2>
     <p>[À compléter : responsable du traitement et adresse de contact]</p>

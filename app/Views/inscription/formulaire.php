@@ -38,28 +38,6 @@
         <p><label>Confirmation <input type="password" name="confirmation" minlength="10" required autocomplete="new-password"></label></p>
         <button>Recevoir mon code</button>
     </form>
-    <script>
-        // Préremplit le mail universitaire depuis prénom et nom, sans écraser une saisie manuelle
-        const { nom, prenom, email_univ: mail } = document.querySelector('form').elements;
-        let auto = mail.value === '';
-
-        const normaliser = (texte) => texte.trim().toLowerCase()
-            .replaceAll('œ', 'oe').replaceAll('æ', 'ae')
-            .normalize('NFD').replace(/\p{M}/gu, '')
-            .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-        const remplir = () => {
-            if (! auto) {
-                return;
-            }
-
-            const [p, n] = [normaliser(prenom.value), normaliser(nom.value)];
-            mail.value = p !== '' && n !== '' ? `${p}.${n}@etu.univ-lehavre.fr` : '';
-        };
-
-        nom.addEventListener('input', remplir);
-        prenom.addEventListener('input', remplir);
-        mail.addEventListener('input', () => { auto = mail.value === ''; });
-    </script>
+    <script src="<?= base_url('js/inscription.js') ?>"></script>
 </body>
 </html>

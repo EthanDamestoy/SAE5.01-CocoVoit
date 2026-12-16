@@ -17,7 +17,6 @@ class UtilisateurSeeder extends Seeder
 
         $hash = password_hash(self::PASSWORD, PASSWORD_DEFAULT);
 
-        // Comptes fixes, pratiques pour se connecter pendant les tests
         $fixes = [
             ['nom' => 'Admin',    'prenom' => 'Super',  'email_univ' => 'admin@etu.univ.fr',      'sexe' => 'M', 'est_admin' => true,  'est_verifie' => true, 'est_pilote_campus' => false],
             ['nom' => 'Martin',   'prenom' => 'Lucas',  'email_univ' => 'conducteur@etu.univ.fr', 'sexe' => 'M', 'est_admin' => false, 'est_verifie' => true, 'est_pilote_campus' => true],
