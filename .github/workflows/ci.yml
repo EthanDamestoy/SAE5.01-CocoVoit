@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop] # develop : couverture de référence des PR pour Codecov
   pull_request:
 
 permissions:
@@ -68,7 +68,10 @@ jobs:
             -c 'CREATE SCHEMA sae_test AUTHORIZATION cocovoit'
 
       - name: PHPUnit avec couverture
-        run: vendor/bin/phpunit --coverage-text=build/logs/coverage.txt
+        run: >-
+          vendor/bin/phpunit
+          --coverage-text=build/logs/coverage.txt
+          --coverage-clover=build/logs/clover.xml
 
       - name: Résumé de la couverture
         if: ${{ !cancelled() && hashFiles('build/logs/coverage.txt') != '' }}
@@ -79,3 +82,11 @@ jobs:
             cat build/logs/coverage.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Envoi à Codecov
+        if: ${{ !cancelled() && hashFiles('build/logs/clover.xml') != '' }}
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: build/logs/clover.xml
+          disable_search: true
