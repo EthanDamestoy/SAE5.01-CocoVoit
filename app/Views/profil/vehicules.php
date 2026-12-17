@@ -33,18 +33,19 @@
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
-                    <tr><th>Véhicule</th><th>Couleur</th><th>Places</th><th><span class="visually-hidden">Actions</span></th></tr>
+                    <tr><th>Véhicule</th><th>Couleur</th><th>Moteur</th><th>Places</th><th><span class="visually-hidden">Actions</span></th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($vehicules as $v): ?>
                         <tr>
                             <td>
                                 <span class="d-flex align-items-center gap-2 fw-semibold">
-                                    <i class="bi bi-car-front text-primary" aria-hidden="true"></i>
+                                    <?= view('profil/partials/_icone_vehicule', ['vehicule' => $v]) ?>
                                     <?= esc($v['marque'] . ' ' . $v['modele']) ?>
                                 </span>
                             </td>
                             <td><?= esc($v['couleur']) ?></td>
+                            <td><?= esc(App\Models\VehiculeModel::MOTEURS[$v['moteur']][0] ?? '') ?></td>
                             <td><?= (int) $v['nb_places'] ?></td>
                             <td class="text-end text-nowrap">
                                 <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#vehicule-modifier-<?= (int) $v['id_vehicule'] ?>" aria-label="Modifier <?= esc($v['marque'] . ' ' . $v['modele'], 'attr') ?>">Modifier</button>
@@ -59,46 +60,9 @@
         </div>
     </div>
     <?php foreach ($vehicules as $v): ?>
-        <?php $idVehicule = (int) $v['id_vehicule'] ?>
-        <div class="modal fade" id="vehicule-modifier-<?= $idVehicule ?>" tabindex="-1" aria-labelledby="titre-vehicule-modifier-<?= $idVehicule ?>" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <?= form_open('profil/vehicules/modifier/' . $idVehicule) ?>
-                        <div class="modal-header">
-                            <h2 class="modal-title h5" id="titre-vehicule-modifier-<?= $idVehicule ?>">Modifier le véhicule</h2>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                        </div>
-                        <div class="modal-body">
-                            <?= view('profil/partials/_form_vehicule_champs', ['vehicule' => $v, 'prefix' => 'vehicule-' . $idVehicule]) ?>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
-                            <button type="submit" class="btn btn-primary">Enregistrer</button>
-                        </div>
-                    <?= form_close() ?>
-                </div>
-            </div>
-        </div>
+        <?= view('profil/partials/_modal_vehicule', ['vehicule' => $v]) ?>
     <?php endforeach ?>
 <?php endif ?>
 
-<div class="modal fade" id="vehicule-ajouter" tabindex="-1" aria-labelledby="titre-vehicule-ajouter" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <?= form_open('profil/vehicules/ajouter') ?>
-                <div class="modal-header">
-                    <h2 class="modal-title h5" id="titre-vehicule-ajouter">Ajouter un véhicule</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                </div>
-                <div class="modal-body">
-                    <?= view('profil/partials/_form_vehicule_champs', ['vehicule' => [], 'prefix' => 'vehicule-ajout']) ?>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
-                    <button type="submit" class="btn btn-primary">Enregistrer</button>
-                </div>
-            <?= form_close() ?>
-        </div>
-    </div>
-</div>
+<?= view('profil/partials/_modal_vehicule') ?>
 <?= $this->endSection() ?>

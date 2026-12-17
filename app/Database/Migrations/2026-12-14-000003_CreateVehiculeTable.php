@@ -14,6 +14,7 @@ class CreateVehiculeTable extends Migration
             'modele'      => ['type' => 'VARCHAR', 'constraint' => 50, 'null' => false],
             'couleur'     => ['type' => 'VARCHAR', 'constraint' => 30, 'null' => false],
             'nb_places'   => ['type' => 'INT', 'null' => false],
+            'moteur'      => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => false, 'default' => 'thermique'],
             'id_user'     => ['type' => 'INT', 'unsigned' => true, 'null' => false],
         ]);
         $this->forge->addPrimaryKey('id_vehicule');

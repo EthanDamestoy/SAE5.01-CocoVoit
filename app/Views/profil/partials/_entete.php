@@ -1,5 +1,4 @@
 <?php
-$actionUrl ??= null;
 $actionLabel ??= null;
 $actionModalTarget ??= null;
 ?>
@@ -10,7 +9,5 @@ $actionModalTarget ??= null;
     </div>
     <?php if (! empty($actionModalTarget) && ! empty($actionLabel)): ?>
         <button class="btn btn-primary flex-shrink-0" type="button" data-bs-toggle="modal" data-bs-target="<?= esc($actionModalTarget, 'attr') ?>"><?= esc($actionLabel) ?></button>
-    <?php elseif (! empty($actionUrl) && ! empty($actionLabel)): ?>
-        <a class="btn btn-primary flex-shrink-0" href="<?= site_url($actionUrl) ?>"><?= esc($actionLabel) ?></a>
     <?php endif ?>
 </header>

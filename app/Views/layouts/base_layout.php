@@ -6,19 +6,12 @@ $pageProfil  = url_is('profil*');
 $ongletProfil = match (true) {
     url_is('profil/vehicules*') => 'vehicules',
     url_is('profil/avis*')      => 'avis',
-    url_is('profil/compte*'),
-    url_is('profil/mot-de-passe*') => 'compte',
     default                     => 'profil',
 };
 
 $utilisateur = (array) session('utilisateur');
 
-$prenom = trim($utilisateur['prenom'] ?? '');
-$nom    = trim($utilisateur['nom'] ?? '');
-$photo  = $utilisateur['photo'] ?? '';
-
-$nomAffiche = trim("$prenom $nom") ?: 'Mon profil';
-$initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?: '?';
+$nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?? '')) ?: 'Mon profil';
 ?>
 <!doctype html>
 <html lang="fr">
@@ -48,13 +41,7 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
             <div class="mt-auto pt-3 border-top">
                 <div class="dropup">
                     <button class="btn btn-link d-flex align-items-center gap-2 text-body text-decoration-none text-start w-100 p-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <?php if ($photo): ?>
-                            <img src="<?= esc($photo, 'attr') ?>" alt="" width="40" height="40" class="rounded-circle object-fit-cover border flex-shrink-0">
-                        <?php else: ?>
-                            <span class="rounded-circle bg-light text-primary fw-bold d-inline-flex align-items-center justify-content-center flex-shrink-0 px-2 py-2">
-                                <?= esc($initiales) ?>
-                            </span>
-                        <?php endif ?>
+                        <?= view('profil/partials/_avatar', ['personne' => $utilisateur, 'taille' => 40]) ?>
                         <span class="overflow-hidden">
                             <span class="d-block fw-semibold text-truncate"><?= esc($nomAffiche) ?></span>
                             <small class="text-body-secondary">Mon compte</small>
@@ -65,7 +52,7 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
                             'profil'    => ['profil', 'Mon profil', 'bi-person'],
                             'vehicules' => ['profil/vehicules', 'Mes véhicules', 'bi-car-front'],
                             'avis'      => ['profil/avis', 'Mes avis', 'bi-star'],
-                            'compte'    => ['profil/compte', 'Compte', 'bi-gear'],
+                            'compte'    => ['profil#compte', 'Compte', 'bi-gear'],
                         ] as $cle => [$url, $libelle, $icone]): ?>
                             <?php $actifMenu = $pageProfil && $ongletProfil === $cle ?>
                             <li>
@@ -86,7 +73,7 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
         </aside>
 
         <main class="col-12 col-lg-9 col-xl-10 px-3 px-lg-4 py-4">
-            <nav class="navbar navbar-expand-lg navbar-dark bg-primary d-lg-none mb-4" aria-label="Navigation principale">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-primary d-lg-none mb-4 px-3 rounded-3" aria-label="Navigation principale">
                 <a class="navbar-brand fw-bold" href="<?= site_url('/') ?>">Covoit IUT</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-mobile" aria-controls="nav-mobile" aria-expanded="false" aria-label="Menu">
                     <span class="navbar-toggler-icon"></span>
@@ -104,25 +91,12 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
                 </div>
             </nav>
 
-            <?php foreach (['success' => 'success', 'error' => 'danger'] as $cle => $type): ?>
-                <?php if ($message = session()->getFlashdata($cle)): ?>
-                    <div class="alert alert-<?= $type ?>"><?= esc($message) ?></div>
-                <?php endif ?>
-            <?php endforeach ?>
-            <?php if ($erreurs = session()->getFlashdata('errors')): ?>
-                <div class="alert alert-danger">
-                    <ul class="mb-0">
-                        <?php foreach ((array) $erreurs as $erreur): ?>
-                            <li><?= esc($erreur) ?></li>
-                        <?php endforeach ?>
-                    </ul>
-                </div>
-            <?php endif ?>
-
             <?= $this->renderSection('content') ?>
         </main>
     </div>
 </div>
+
+<?= view('layouts/partials/_notifications') ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <?= $this->renderSection('scripts') ?>

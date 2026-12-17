@@ -34,7 +34,8 @@ final class ProfilService
      *         trajet_regulier: bool,
      *         place_arr: bool,
      *         femme_only: bool,
-     *         velo: bool
+     *         velo: bool,
+     *         bagage: bool
      *     },
      *     vehicules: array<int, array<string, mixed>>
      * }|null
@@ -69,38 +70,27 @@ final class ProfilService
                 // Seule une utilisatrice peut proposer un trajet « femmes uniquement »
                 'femme_only'      => $utilisateur['sexe'] === 'F' && $this->toBool($utilisateur['femme_only']),
                 'velo'            => $this->toBool($utilisateur['velo']),
+                'bagage'          => $this->toBool($utilisateur['bagage']),
             ],
             'vehicules'   => $vehicules,
         ];
     }
 
     /**
+     * Photo en data URI, ou null pour la retirer.
+     */
+    public function setPhoto(int $idUser, ?string $photo): bool
+    {
+        return $this->db->table('utilisateur')
+            ->where('id_user', $idUser)
+            ->update(['photo' => $photo]);
+    }
+
+    /**
      * @param array<string, mixed> $data
      */
-    public function update(int $idUser, array $data): bool
+    public function updatePreferences(int $idUser, array $data): bool
     {
-        $utilisateur = [
-            'nom'              => trim((string) ($data['nom'] ?? '')),
-            'prenom'           => trim((string) ($data['prenom'] ?? '')),
-            'email_facultatif' => $this->nullableText($data['email_facultatif'] ?? null),
-            'est_anonyme'      => isset($data['est_anonyme']),
-        ];
-
-        // La photo n'est modifiée que si le contrôleur l'a fournie (nouvel upload ou retrait)
-        if (array_key_exists('photo', $data)) {
-            $utilisateur['photo'] = $this->nullableText($data['photo']);
-        }
-
-        $preferences = [
-            'prise_elec'      => isset($data['prise_elec']),
-            'pmr'             => isset($data['pmr']),
-            'fumeur'          => isset($data['fumeur']),
-            'animaux'         => isset($data['animaux']),
-            'trajet_regulier' => isset($data['trajet_regulier']),
-            'place_arr'       => isset($data['place_arr']),
-            'velo'            => isset($data['velo']),
-        ];
-
         $row = $this->db->table('utilisateur')
             ->select('id_pref, sexe')
             ->where('id_user', $idUser)
@@ -111,19 +101,96 @@ final class ProfilService
             return false;
         }
 
-        // Seule une utilisatrice peut proposer un trajet « femmes uniquement »
-        $preferences['femme_only'] = $row['sexe'] === 'F' && isset($data['femme_only']);
-
-        $this->db->transStart();
-        $this->db->table('utilisateur')
-            ->where('id_user', $idUser)
-            ->update($utilisateur);
-        $this->db->table('preference')
+        return $this->db->table('preference')
             ->where('id_pref', (int) $row['id_pref'])
-            ->update($preferences);
-        $this->db->transComplete();
+            ->update([
+                'prise_elec'      => isset($data['prise_elec']),
+                'pmr'             => isset($data['pmr']),
+                'fumeur'          => isset($data['fumeur']),
+                'animaux'         => isset($data['animaux']),
+                'trajet_regulier' => isset($data['trajet_regulier']),
+                'place_arr'       => isset($data['place_arr']),
+                'velo'            => isset($data['velo']),
+                'bagage'          => isset($data['bagage']),
+                // Seule une utilisatrice peut proposer un trajet « femmes uniquement »
+                'femme_only'      => $row['sexe'] === 'F' && isset($data['femme_only']),
+            ]);
+    }
 
-        return $this->db->transStatus();
+    public function setEmailFacultatif(int $idUser, string $email): bool
+    {
+        return $this->db->table('utilisateur')
+            ->where('id_user', $idUser)
+            ->update(['email_facultatif' => $this->nullableText($email)]);
+    }
+
+    /**
+     * Change le mot de passe si l'actuel est correct.
+     */
+    public function changerMotDePasse(int $idUser, string $actuel, string $nouveau): bool
+    {
+        $row = $this->db->table('utilisateur')
+            ->select('mot_de_passe')
+            ->where('id_user', $idUser)
+            ->get()
+            ->getRowArray();
+
+        if (! $row || ! password_verify($actuel, $row['mot_de_passe'])) {
+            return false;
+        }
+
+        return $this->db->table('utilisateur')
+            ->where('id_user', $idUser)
+            ->update(['mot_de_passe' => password_hash($nouveau, PASSWORD_DEFAULT)]);
+    }
+
+    public function setAnonyme(int $idUser, bool $anonyme): bool
+    {
+        return $this->db->table('utilisateur')
+            ->where('id_user', $idUser)
+            ->update(['est_anonyme' => $anonyme]);
+    }
+
+    /**
+     * Avis reçus, du plus récent au plus ancien, avec le nom de l'auteur.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function findAvisRecus(int $idUser): array
+    {
+        return $this->db->table('avis')
+            ->select('avis.note, avis.commentaire, avis.date_avis, utilisateur.prenom, utilisateur.nom')
+            ->join('utilisateur', 'utilisateur.id_user = avis.id_auteur')
+            ->where('avis.id_destinataire', $idUser)
+            ->orderBy('avis.date_avis', 'DESC')
+            ->get()
+            ->getResultArray();
+    }
+
+    /**
+     * @return array{note_moyenne: float|null, trajets_conducteur: int, trajets_passager: int}
+     */
+    public function statistiques(int $idUser): array
+    {
+        $note = $this->db->table('avis')
+            ->selectAvg('note', 'moyenne')
+            ->where('id_destinataire', $idUser)
+            ->get()
+            ->getRowArray();
+
+        return [
+            'note_moyenne'       => isset($note['moyenne']) ? round((float) $note['moyenne'], 1) : null,
+            'trajets_conducteur' => $this->db->table('trajet')
+                ->where('id_conducteur', $idUser)
+                ->where('statut_trajet', 'termine')
+                ->countAllResults(),
+            'trajets_passager'   => $this->db->table('reservation')
+                ->join('trajet', 'trajet.id_trajet = reservation.id_trajet')
+                ->where('reservation.id_passager', $idUser)
+                ->where('reservation.statut_reservation', 'acceptee')
+                ->where('trajet.statut_trajet', 'termine')
+                ->countAllResults(),
+        ];
     }
 
     /**
@@ -142,13 +209,7 @@ final class ProfilService
      */
     public function ajouterVehicule(int $idUser, array $data): bool
     {
-        return $this->vehiculeModel->insert([
-            'marque'    => trim((string) ($data['marque'] ?? '')),
-            'modele'    => trim((string) ($data['modele'] ?? '')),
-            'couleur'   => trim((string) ($data['couleur'] ?? '')),
-            'nb_places' => (int) ($data['nb_places'] ?? 0),
-            'id_user'   => $idUser,
-        ]) !== false;
+        return $this->vehiculeModel->insert($this->donneesVehicule($data) + ['id_user' => $idUser]) !== false;
     }
 
     /**
@@ -159,13 +220,24 @@ final class ProfilService
         return $this->vehiculeModel
             ->where('id_vehicule', $idVehicule)
             ->where('id_user', $idUser)
-            ->set([
-                'marque'    => trim((string) ($data['marque'] ?? '')),
-                'modele'    => trim((string) ($data['modele'] ?? '')),
-                'couleur'   => trim((string) ($data['couleur'] ?? '')),
-                'nb_places' => (int) ($data['nb_places'] ?? 0),
-            ])
+            ->set($this->donneesVehicule($data))
             ->update();
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     *
+     * @return array{marque: string, modele: string, couleur: string, nb_places: int, moteur: string}
+     */
+    private function donneesVehicule(array $data): array
+    {
+        return [
+            'marque'    => trim((string) ($data['marque'] ?? '')),
+            'modele'    => trim((string) ($data['modele'] ?? '')),
+            'couleur'   => trim((string) ($data['couleur'] ?? '')),
+            'nb_places' => (int) ($data['nb_places'] ?? 0),
+            'moteur'    => (string) ($data['moteur'] ?? 'thermique'),
+        ];
     }
 
     public function vehiculeAppartientA(int $idVehicule, int $idUser): bool

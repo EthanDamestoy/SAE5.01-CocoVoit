@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
         $this->call('VehiculeSeeder');
         $this->call('TrajetSeeder');       // crée aussi les Preference des trajets
         $this->call('ReservationSeeder');
+        $this->call('AdminSeeder');        // données du compte admin, avant les avis
         $this->call('AvisSeeder');
         $this->call('MessageSeeder');
         $this->call('SignalementSeeder');

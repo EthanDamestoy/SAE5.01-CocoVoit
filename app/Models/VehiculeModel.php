@@ -6,13 +6,30 @@ use CodeIgniter\Model;
 
 class VehiculeModel extends Model
 {
+    /** Couleurs proposées dans le formulaire : nom => code CSS */
+    public const COULEURS = [
+        'Blanc' => '#ffffff',
+        'Noir'  => '#212529',
+        'Gris'  => '#adb5bd',
+        'Bleu'  => '#0d6efd',
+        'Rouge' => '#dc3545',
+        'Vert'  => '#198754',
+    ];
+
+    /** Types de moteur : valeur en base => [libellé, icône] */
+    public const MOTEURS = [
+        'electrique' => ['Électrique', 'bi-lightning-charge'],
+        'thermique'  => ['Thermique', 'bi-fuel-pump'],
+        'hybride'    => ['Hybride', 'bi-recycle'],
+    ];
+
     protected $table            = 'vehicule';
     protected $primaryKey       = 'id_vehicule';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['marque', 'modele', 'couleur', 'nb_places', 'id_user'];
+    protected $allowedFields    = ['marque', 'modele', 'couleur', 'nb_places', 'moteur', 'id_user'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;

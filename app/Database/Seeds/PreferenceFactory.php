@@ -25,6 +25,7 @@ final class PreferenceFactory
             'place_arr'       => $faker->boolean(50),
             'femme_only'      => $faker->boolean(10) && $sexe === 'F',
             'velo'            => $faker->boolean(15),
+            'bagage'          => $faker->boolean(60),
         ]);
 
         return (int) $db->insertID();

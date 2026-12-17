@@ -23,10 +23,11 @@ $routes->get('/', 'Accueil::index', ['filter' => 'connecte']);
 $routes->get('trajets', 'Trajets::index', ['filter' => 'connecte']);
 
 $routes->get('profil', 'Profil::index', ['filter' => 'connecte']);
-$routes->get('profil/edit', 'Profil::edit', ['filter' => 'connecte']);
-$routes->post('profil/update', 'Profil::update', ['filter' => 'connecte']);
-$routes->get('profil/compte', 'Profil::compte', ['filter' => 'connecte']);
-$routes->get('profil/mot-de-passe', 'Profil::motDePasse', ['filter' => 'connecte']);
+$routes->post('profil/photo', 'Profil::modifierPhoto', ['filter' => 'connecte']);
+$routes->post('profil/preferences', 'Profil::preferences', ['filter' => 'connecte']);
+$routes->post('profil/anonyme', 'Profil::basculerAnonyme', ['filter' => 'connecte']);
+$routes->post('profil/email', 'Profil::modifierEmail', ['filter' => 'connecte']);
+$routes->post('profil/mot-de-passe', 'Profil::changerMotDePasse', ['filter' => 'connecte']);
 $routes->get('profil/vehicules', 'Profil::vehicules', ['filter' => 'connecte']);
 $routes->get('profil/vehicules/modifier/(:num)', 'Profil::modifierVehicule/$1', ['filter' => 'connecte']);
 $routes->get('profil/avis', 'Profil::avis', ['filter' => 'connecte']);

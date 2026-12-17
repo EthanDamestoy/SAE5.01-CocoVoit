@@ -40,3 +40,36 @@
     background-color: #00754a;
     border-color: #00754a;
 }
+
+/* Notifications : la voiture arrive de la droite en tirant le message */
+.notif-voiture.show
+{
+    animation: notif-voiture-arrivee 1s ease-out both;
+}
+
+.notif-voiture-roue
+{
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: notif-voiture-roue .3s linear 3;
+}
+
+@keyframes notif-voiture-arrivee
+{
+    from { transform: translateX(calc(100% + 2rem)); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes notif-voiture-roue
+{
+    to { transform: rotate(-360deg); }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .notif-voiture.show,
+    .notif-voiture-roue
+    {
+        animation: none;
+    }
+}
