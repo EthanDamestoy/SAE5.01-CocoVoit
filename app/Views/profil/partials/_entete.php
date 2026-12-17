@@ -3,7 +3,7 @@ $actionUrl ??= null;
 $actionLabel ??= null;
 $actionModalTarget ??= null;
 ?>
-<header class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4 pb-3 border-bottom">
+<header class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4 pb-3">
     <div>
         <h1 class="h3 mb-1"><?= esc($titre) ?></h1>
         <p class="text-body-secondary mb-0"><?= esc($description) ?></p>
