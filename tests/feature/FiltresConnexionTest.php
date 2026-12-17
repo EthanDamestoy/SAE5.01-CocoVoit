@@ -32,15 +32,6 @@ final class FiltresConnexionTest extends CIUnitTestCase
         $this->ouvrir('admin', ['est_admin' => true])->assertSee('page ouverte');
     }
 
-    public function testCguNonAccepteesBloquent(): void
-    {
-        $compte = ['est_admin' => true, 'date_acceptation_cgu' => null];
-
-        $this->ouvrir('connecte', $compte)->assertRedirectTo('acceptation');
-        $this->ouvrir('admin', $compte)->assertRedirectTo('acceptation');
-        $this->ouvrir('connecte:sans-cgu', $compte)->assertSee('page ouverte');
-    }
-
     public function testCompteInaccessibleDeconnecte(): void
     {
         foreach ([['est_bloque' => true], ['est_verifie' => false], null] as $compte) {
@@ -65,13 +56,11 @@ final class FiltresConnexionTest extends CIUnitTestCase
             'est_bloque'  => false,
             'est_verifie' => true,
             'est_admin'   => false,
-
-            'date_acceptation_cgu' => '2026-12-15 10:00:00',
         ]);
         Factories::injectMock('models', UtilisateurModel::class, $utilisateurs);
 
         $routes = service('routes');
-        $chemin = 'page-' . str_replace(':', '-', $filtre);
+        $chemin = 'page-' . $filtre;
         $routes->get($chemin, static fn(): string => 'page ouverte', ['filter' => $filtre]);
 
         return $this->withSession(($enSession ?? $compte !== null) ? ['id_user' => 1] : [])->get($chemin);

@@ -35,6 +35,7 @@ final class InscriptionTest extends CIUnitTestCase
         $utilisateur = $this->utilisateur();
         $this->assertFalse($utilisateur['est_verifie']);
         $this->assertTrue(password_verify('Motdepasse1', $utilisateur['mot_de_passe']));
+        $this->assertNotNull($utilisateur['date_acceptation_cgu']);
 
         $this->poster('inscription/code', ['code' => $this->codeRecu()])->assertSee('Adresse vérifiée');
         $this->assertTrue($this->utilisateur()['est_verifie']);
@@ -47,6 +48,15 @@ final class InscriptionTest extends CIUnitTestCase
                 ->assertSee('Inscription réservée aux adresses @etu.univ-lehavre.fr', 'p[role=alert]');
             $this->assertNull((new UtilisateurModel())->where('email_univ', $adresse)->first());
         }
+    }
+
+    public function testConditionsNonAccepteesRefusees(): void
+    {
+        foreach (['cgu', 'confidentialite'] as $champ) {
+            $this->inscrire([$champ => ''])->assertSee('Tu dois accepter', 'p[role=alert]');
+        }
+
+        $this->assertNull((new UtilisateurModel())->where('email_univ', self::ADRESSE)->first());
     }
 
     public function testAdresseDUneAutrePersonneRefusee(): void
@@ -131,6 +141,8 @@ final class InscriptionTest extends CIUnitTestCase
             'email_univ'   => self::ADRESSE,
             'mot_de_passe' => 'Motdepasse1',
             'confirmation' => 'Motdepasse1',
+            'cgu'             => '1',
+            'confidentialite' => '1',
         ]);
     }
 

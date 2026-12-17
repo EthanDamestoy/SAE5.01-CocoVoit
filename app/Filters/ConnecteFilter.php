@@ -8,7 +8,7 @@ use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 
 /**
- * Réserve une route aux utilisateurs connectés (id_user en session) qui ont accepté les CGU.
+ * Réserve une route aux utilisateurs connectés (id_user en session).
  */
 class ConnecteFilter implements FilterInterface
 {
@@ -37,10 +37,6 @@ class ConnecteFilter implements FilterInterface
             'photo'  => $utilisateur['photo'],
         ]);
 
-        if (! in_array('sans-cgu', $arguments ?? [], true) && ! $this->cguAcceptees($utilisateur)) {
-            return redirect()->to('acceptation');
-        }
-
         return $this->autoriser($utilisateur);
     }
 
@@ -60,14 +56,6 @@ class ConnecteFilter implements FilterInterface
     protected function autoriser(array $utilisateur): ?ResponseInterface
     {
         return null;
-    }
-
-    /**
-     * @param array<string, mixed> $utilisateur
-     */
-    private function cguAcceptees(array $utilisateur): bool
-    {
-        return $utilisateur['date_acceptation_cgu'] !== null;
     }
 
     /**

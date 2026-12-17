@@ -43,33 +43,20 @@ final class ConnexionTest extends CIUnitTestCase
         }
     }
 
-    public function testConnexionAcceptationPuisDeconnexion(): void
+    public function testConnexionPuisDeconnexion(): void
     {
         $this->connecter()->assertRedirectTo('/');
         $this->assertSame($this->idUser, session('id_user'));
 
-        // Bloqué tant que les CGU ne sont pas acceptées, même en rechargeant
-        foreach (['/', '/', 'trajets'] as $chemin) {
-            $this->withSession()->get($chemin)->assertRedirectTo('acceptation');
-        }
-        $this->assertSame('Test', session('utilisateur')['prenom']);
-        $this->assertSame('Connexion', session('utilisateur')['nom']);
-
-        $this->poster('acceptation', ['cgu' => '1'])->assertRedirectTo('acceptation');
-        $this->withSession()->get('/')->assertRedirectTo('acceptation');
-
-        $this->poster('acceptation', ['cgu' => '1', 'confidentialite' => '1'])->assertRedirectTo('/');
         $this->withSession()->get('/')->assertSee('Voir les trajets');
         $this->withSession()->get('trajets')->assertStatus(200);
+        $this->assertSame('Test', session('utilisateur')['prenom']);
+        $this->assertSame('Connexion', session('utilisateur')['nom']);
 
         $this->poster('deconnexion')->assertRedirectTo('connexion');
         $this->assertNull(session('id_user'));
         $this->assertNull(session('utilisateur'));
         $this->withSession()->get('/')->assertRedirectTo('connexion');
-
-        // L'acceptation est gardée à la connexion suivante
-        $this->connecter();
-        $this->withSession()->get('/')->assertSee('Voir les trajets');
     }
 
     public function testMauvaisIdentifiantsDonnentLeMemeMessage(): void
