@@ -59,12 +59,10 @@ final class Profil extends BaseController
             return redirect()->to('/connexion')->with('error', 'Connectez-vous pour modifier votre profil.');
         }
 
-        // Ces règles passent si aucun fichier n'est envoyé
         if (! $this->validate(['photo' => 'is_image[photo]|mime_in[photo,image/jpeg,image/png,image/webp]|max_size[photo,2048]'])) {
             return redirect()->to('/profil')->with('errors', $this->validator->getErrors())->with('modal', 'photo-modifier');
         }
 
-        // La photo est stockée en base64 (data URI) dans utilisateur.photo
         $fichier = $this->request->getFile('photo');
 
         if ($fichier !== null && $fichier->isValid()) {

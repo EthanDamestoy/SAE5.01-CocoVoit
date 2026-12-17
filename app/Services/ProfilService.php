@@ -67,7 +67,6 @@ final class ProfilService
                 'animaux'         => $this->toBool($utilisateur['animaux']),
                 'trajet_regulier' => $this->toBool($utilisateur['trajet_regulier']),
                 'place_arr'       => $this->toBool($utilisateur['place_arr']),
-                // Seule une utilisatrice peut proposer un trajet « femmes uniquement »
                 'femme_only'      => $utilisateur['sexe'] === 'F' && $this->toBool($utilisateur['femme_only']),
                 'velo'            => $this->toBool($utilisateur['velo']),
                 'bagage'          => $this->toBool($utilisateur['bagage']),
@@ -112,7 +111,6 @@ final class ProfilService
                 'place_arr'       => isset($data['place_arr']),
                 'velo'            => isset($data['velo']),
                 'bagage'          => isset($data['bagage']),
-                // Seule une utilisatrice peut proposer un trajet « femmes uniquement »
                 'femme_only'      => $row['sexe'] === 'F' && isset($data['femme_only']),
             ]);
     }

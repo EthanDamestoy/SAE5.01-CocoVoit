@@ -1,5 +1,4 @@
 <?php
-// Modal d'ajout (sans $vehicule) ou de modification d'un véhicule
 $vehicule ??= null;
 $id       = $vehicule ? 'vehicule-modifier-' . (int) $vehicule['id_vehicule'] : 'vehicule-ajouter';
 $action   = $vehicule ? 'profil/vehicules/modifier/' . (int) $vehicule['id_vehicule'] : 'profil/vehicules/ajouter';

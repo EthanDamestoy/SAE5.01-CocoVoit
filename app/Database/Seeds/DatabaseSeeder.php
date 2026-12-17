@@ -13,11 +13,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call('UtilisateurSeeder');  // crée aussi les Preference des utilisateurs
+        $this->call('UtilisateurSeeder');
         $this->call('VehiculeSeeder');
-        $this->call('TrajetSeeder');       // crée aussi les Preference des trajets
+        $this->call('TrajetSeeder');
         $this->call('ReservationSeeder');
-        $this->call('AdminSeeder');        // données du compte admin, avant les avis
+        $this->call('AdminSeeder');
         $this->call('AvisSeeder');
         $this->call('MessageSeeder');
         $this->call('SignalementSeeder');
