@@ -9,15 +9,19 @@ $routes->get('confidentialite', 'Legal::confidentialite');
 
 $routes->get('connexion', 'Connexion::index', ['filter' => 'invite']);
 $routes->post('connexion', 'Connexion::connecter', ['filter' => 'invite']);
+
+$routes->get('oublie', 'Oublie::index', ['filter' => 'invite']);
+$routes->post('oublie', 'Oublie::envoyer', ['filter' => 'invite']);
+$routes->get('oublie/(:alphanum)', 'Oublie::nouveau/$1', ['filter' => 'invite']);
+$routes->post('oublie/(:alphanum)', 'Oublie::reinitialiser/$1', ['filter' => 'invite']);
+
 $routes->get('inscription', 'Inscription::index', ['filter' => 'invite']);
 $routes->post('inscription', 'Inscription::creer', ['filter' => 'invite']);
 $routes->get('inscription/code', 'Inscription::code', ['filter' => 'invite']);
 $routes->post('inscription/code', 'Inscription::verifier', ['filter' => 'invite']);
 $routes->post('inscription/renvoyer', 'Inscription::renvoyer', ['filter' => 'invite']);
 
-$routes->get('acceptation', 'Legal::acceptation', ['filter' => 'connecte:sans-cgu']);
-$routes->post('acceptation', 'Legal::accepter', ['filter' => 'connecte:sans-cgu']);
-$routes->post('deconnexion', 'Connexion::deconnecter', ['filter' => 'connecte:sans-cgu']);
+$routes->post('deconnexion', 'Connexion::deconnecter', ['filter' => 'connecte']);
 
 $routes->get('/', 'Accueil::index', ['filter' => 'connecte']);
 $routes->get('trajets', 'Trajets::index', ['filter' => 'connecte']);

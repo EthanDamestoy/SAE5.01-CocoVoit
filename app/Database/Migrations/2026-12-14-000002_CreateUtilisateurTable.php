@@ -27,6 +27,8 @@ class CreateUtilisateurTable extends Migration
             'est_admin'         => $bool,
             'est_bloque'        => $bool,
             'id_pref'           => ['type' => 'INT', 'unsigned' => true, 'null' => false],
+            'token_reinit'      => ['type' => 'VARCHAR', 'constraint' => 64, 'null' => true],
+            'expiration_token'  => ['type' => 'TIMESTAMP', 'null' => true],
         ]);
         $this->forge->addPrimaryKey('id_user');
         $this->forge->addForeignKey('id_pref', 'preference', 'id_pref', '', '', 'fk_utilisateur_pref');

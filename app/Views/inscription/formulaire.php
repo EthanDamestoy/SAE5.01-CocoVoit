@@ -4,41 +4,72 @@
  * @var array<int|string, string> $erreurs
  */
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Inscription - CocoVoit</title>
-</head>
-<body>
-    <h1>Inscription</h1>
-    <p>Inscription réservée aux adresses @etu.univ-lehavre.fr</p>
+<?= $this->extend('layouts/auth_layout') ?>
 
-    <?php foreach ($erreurs as $erreur): ?>
-        <p role="alert"><?= esc($erreur) ?></p>
-    <?php endforeach ?>
+<?= $this->section('titre') ?>Inscription<?= $this->endSection() ?>
 
-    <form method="post" action="<?= site_url('inscription') ?>">
-        <?= csrf_field() ?>
-        <p><label>Nom <input name="nom" maxlength="50" required autofocus value="<?= esc($donnees['nom'] ?? '', 'attr') ?>"></label></p>
-        <p><label>Prénom <input name="prenom" maxlength="50" required value="<?= esc($donnees['prenom'] ?? '', 'attr') ?>"></label></p>
-        <p><label>Adresse universitaire <input type="email" name="email_univ" maxlength="100" required placeholder="prenom.nom@etu.univ-lehavre.fr" value="<?= esc($donnees['email_univ'] ?? '', 'attr') ?>"></label></p>
-        <p>
-            <label>Sexe
-                <select name="sexe" required>
+<?= $this->section('content') ?>
+<?= view('profil/partials/_entete', [
+    'titre'       => 'Inscription',
+    'description' => 'Inscription réservée aux adresses @etu.univ-lehavre.fr',
+]) ?>
+
+<?php foreach ($erreurs as $erreur): ?>
+    <p class="alert alert-danger" role="alert"><?= esc($erreur) ?></p>
+<?php endforeach ?>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="post" action="<?= site_url('inscription') ?>">
+            <?= csrf_field() ?>
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                    <label class="form-label" for="nom">Nom</label>
+                    <input class="form-control" id="nom" name="nom" maxlength="50" required autofocus value="<?= esc($donnees['nom'] ?? '', 'attr') ?>">
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label" for="prenom">Prénom</label>
+                    <input class="form-control" id="prenom" name="prenom" maxlength="50" required value="<?= esc($donnees['prenom'] ?? '', 'attr') ?>">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="email_univ">Adresse universitaire</label>
+                <input class="form-control" type="email" id="email_univ" name="email_univ" maxlength="100" required placeholder="prenom.nom@etu.univ-lehavre.fr" value="<?= esc($donnees['email_univ'] ?? '', 'attr') ?>">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="sexe">Sexe</label>
+                <select class="form-select" id="sexe" name="sexe" required>
                     <option value="">Choisir</option>
                     <option value="F" <?= ($donnees['sexe'] ?? '') === 'F' ? 'selected' : '' ?>>Femme</option>
                     <option value="M" <?= ($donnees['sexe'] ?? '') === 'M' ? 'selected' : '' ?>>Homme</option>
                     <option value="N" <?= ($donnees['sexe'] ?? '') === 'N' ? 'selected' : '' ?>>Non précisé</option>
                 </select>
-            </label>
-        </p>
-        <p><label>Mot de passe <input type="password" name="mot_de_passe" minlength="10" required autocomplete="new-password" aria-describedby="aide-mdp"></label>
-            <small id="aide-mdp">10 caractères minimum, avec une minuscule, une majuscule et un chiffre.</small></p>
-        <p><label>Confirmation <input type="password" name="confirmation" minlength="10" required autocomplete="new-password"></label></p>
-        <button>Recevoir mon code</button>
-    </form>
-    <script src="<?= base_url('js/inscription.js') ?>"></script>
-</body>
-</html>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="mot_de_passe">Mot de passe</label>
+                <input class="form-control" type="password" id="mot_de_passe" name="mot_de_passe" minlength="8" required autocomplete="new-password" aria-describedby="aide-mdp">
+                <div class="form-text" id="aide-mdp">8 caractères minimum, avec une minuscule, une majuscule et un chiffre.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="confirmation">Confirmation</label>
+                <input class="form-control" type="password" id="confirmation" name="confirmation" minlength="8" required autocomplete="new-password">
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="cgu" name="cgu" value="1" required <?= ($donnees['cgu'] ?? '') === '1' ? 'checked' : '' ?>>
+                <label class="form-check-label" for="cgu">J'accepte les <a href="<?= site_url('cgu') ?>" target="_blank">conditions générales d'utilisation</a></label>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="confidentialite" name="confidentialite" value="1" required <?= ($donnees['confidentialite'] ?? '') === '1' ? 'checked' : '' ?>>
+                <label class="form-check-label" for="confidentialite">J'accepte la <a href="<?= site_url('confidentialite') ?>" target="_blank">politique de confidentialité</a></label>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Recevoir mon code</button>
+        </form>
+    </div>
+</div>
+
+<p class="text-center text-body-secondary">Déjà un compte ? <a href="<?= site_url('connexion') ?>">Se connecter</a></p>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script src="<?= base_url('js/inscription.js') ?>"></script>
+<?= $this->endSection() ?>

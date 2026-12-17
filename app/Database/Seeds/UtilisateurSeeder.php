@@ -29,6 +29,7 @@ class UtilisateurSeeder extends Seeder
                 'mot_de_passe'     => $hash,
                 'est_anonyme'      => false,
                 'est_bloque'       => false,
+                'date_acceptation_cgu' => date('Y-m-d H:i:s'),
                 'date_inscription' => $faker->dateTimeBetween('-1 year', '-1 month')->format('Y-m-d'),
                 'id_pref'          => PreferenceFactory::create($this->db, $faker, $u['sexe']),
             ]);
@@ -55,6 +56,7 @@ class UtilisateurSeeder extends Seeder
                 'est_pilote_campus' => $faker->boolean(15),
                 'date_inscription'  => $faker->dateTimeBetween('-1 year', 'now')->format('Y-m-d'),
                 'est_admin'         => false,
+                'date_acceptation_cgu' => date('Y-m-d H:i:s'),
                 'est_bloque'        => $faker->boolean(5),
                 'id_pref'           => PreferenceFactory::create($this->db, $faker, $sexe),
             ]);

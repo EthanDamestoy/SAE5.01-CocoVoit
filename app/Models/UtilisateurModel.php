@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use CodeIgniter\Database\BaseBuilder;
+use CodeIgniter\Database\BaseConnection;
 use CodeIgniter\Model;
 
 class UtilisateurModel extends Model
 {
+    public const DUREE_REINIT = 15 * MINUTE;
+
     protected $table      = 'utilisateur';
     protected $primaryKey = 'id_user';
     protected $returnType = 'array';
@@ -20,6 +24,9 @@ class UtilisateurModel extends Model
         'photo',
         'est_anonyme',
         'id_pref',
+        'token_reinit',
+        'expiration_token',
+        'date_acceptation_cgu',
     ];
 
     /** @var array<string, string> */
@@ -32,4 +39,48 @@ class UtilisateurModel extends Model
         'est_admin'         => 'boolean',
         'est_bloque'        => 'boolean',
     ];
+
+    /**
+     * Crée un lien de réinitialisation : seul le hash du token est enregistré.
+     */
+    public function creerTokenReinit(int $idUser): string
+    {
+        $token = bin2hex(random_bytes(32));
+
+        $this->update($idUser, [
+            'token_reinit'     => hash('sha256', $token),
+            'expiration_token' => date('Y-m-d H:i:s', time() + self::DUREE_REINIT),
+        ]);
+
+        return $token;
+    }
+
+    public function tokenReinitValide(string $token): bool
+    {
+        return $this->avecToken($token)->countAllResults() === 1;
+    }
+
+    /**
+     * Change le mot de passe et consomme le token.
+     */
+    public function reinitialiser(string $token, string $motDePasse): bool
+    {
+        $this->avecToken($token)->update([
+            'mot_de_passe'     => password_hash($motDePasse, PASSWORD_DEFAULT),
+            'token_reinit'     => null,
+            'expiration_token' => null,
+        ]);
+
+        return $this->db->affectedRows() === 1;
+    }
+
+    /**
+     * @return BaseBuilder<BaseConnection<mixed, mixed>>
+     */
+    private function avecToken(string $token): BaseBuilder
+    {
+        return $this->builder()
+            ->where('token_reinit', hash('sha256', $token))
+            ->where('expiration_token >', date('Y-m-d H:i:s'));
+    }
 }
