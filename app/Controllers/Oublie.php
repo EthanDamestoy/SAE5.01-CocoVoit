@@ -2,6 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Constantes\Compte;
+use App\Constantes\Notif;
+use App\Constantes\Page;
 use App\Models\UtilisateurModel;
 use CodeIgniter\HTTP\RedirectResponse;
 
@@ -10,8 +13,6 @@ use CodeIgniter\HTTP\RedirectResponse;
  */
 class Oublie extends BaseController
 {
-    private const ENVOIS_PAR_HEURE = 5;
-
     public function index(): string
     {
         return view('authentication/oublie');
@@ -24,8 +25,8 @@ class Oublie extends BaseController
     {
         $adresse = strtolower(trim($this->champ('email_univ')));
 
-        if (! service('throttler')->check('reinit_' . md5($adresse), self::ENVOIS_PAR_HEURE, HOUR)) {
-            return redirect()->to('oublie')->with('message', 'Trop de demandes, réessaie plus tard.');
+        if (! service('throttler')->check('reinit_' . md5($adresse), Compte::ENVOIS_PAR_HEURE, HOUR)) {
+            return redirect()->to(Page::OUBLIE)->with(Notif::ERREUR, lang('Oublie.tropDeDemandes'));
         }
 
         $utilisateur = (new UtilisateurModel())->where(['email_univ' => $adresse, 'est_verifie' => true])->first();
@@ -34,8 +35,7 @@ class Oublie extends BaseController
             $this->envoyerLien($utilisateur);
         }
 
-        return redirect()->to('oublie')
-            ->with('message', 'Si un compte existe avec cette adresse, un lien de réinitialisation vient d\'être envoyé.');
+        return redirect()->to(Page::OUBLIE)->with(Notif::INFO, lang('Oublie.lienEnvoye'));
     }
 
     public function nouveau(string $token): RedirectResponse|string
@@ -62,7 +62,7 @@ class Oublie extends BaseController
             return $this->lienInvalide();
         }
 
-        return redirect()->to('connexion')->with('message', 'Ton mot de passe est modifié, tu peux te connecter.');
+        return redirect()->to(Page::CONNEXION)->with(Notif::SUCCES, lang('Oublie.motDePasseModifie'));
     }
 
     /**
@@ -75,7 +75,7 @@ class Oublie extends BaseController
 
     private function lienInvalide(): RedirectResponse
     {
-        return redirect()->to('oublie')->with('message', 'Lien invalide ou expiré, refais une demande.');
+        return redirect()->to(Page::OUBLIE)->with(Notif::ERREUR, lang('Oublie.lienInvalide'));
     }
 
     /**
@@ -87,13 +87,11 @@ class Oublie extends BaseController
 
         $email = service('email');
         $email->setTo($utilisateur['email_univ']);
-        $email->setSubject('Réinitialise ton mot de passe CocoVoit');
-        $email->setMessage(
-            "Pour choisir un nouveau mot de passe CocoVoit, ouvre ce lien :\n\n"
-            . site_url('oublie/' . $token) . "\n\n"
-            . 'Il est valable ' . intdiv(UtilisateurModel::DUREE_REINIT, MINUTE) . " minutes.\n"
-            . "Si tu n'as rien demandé, ignore ce message.\n",
-        );
+        $email->setSubject(lang('Oublie.mailObjet'));
+        $email->setMessage(lang('Oublie.mailTexte', [
+            'lien'    => site_url(Page::OUBLIE . '/' . $token),
+            'minutes' => intdiv(UtilisateurModel::DUREE_REINIT, MINUTE),
+        ]));
 
         if (! $email->send(false)) {
             log_message('error', 'Envoi du lien de réinitialisation impossible : ' . $email->printDebugger([]));

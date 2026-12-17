@@ -27,14 +27,15 @@
                 <img src="<?= base_url('img/favicon.svg') ?>" alt="Logo Cocovoit" width="64" height="64"> Cocovoit
             </div>
 
-            <?php if (session('message') !== null): ?>
-                <p class="alert alert-primary" role="status"><?= esc(session('message')) ?></p>
-            <?php endif ?>
-
             <?= $this->renderSection('content') ?>
         </main>
     </div>
 </div>
+
+<?= view('layouts/partials/_notifications', ['erreurs' => $erreurs ?? []]) ?>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= base_url('js/covoit.js') ?>"></script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>

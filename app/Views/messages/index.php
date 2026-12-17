@@ -25,7 +25,7 @@
                     <?php if ($d['dernier_envoi'] === null): ?>
                         Aucun message
                     <?php elseif ($d['dernier_censure'] === 't'): ?>
-                        <em>Message supprimé par la modération</em>
+                        <em><?= lang('Messages.censure') ?></em>
                     <?php else: ?>
                         <?= esc($d['dernier_contenu']) ?>
                     <?php endif ?>

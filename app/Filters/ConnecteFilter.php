@@ -2,6 +2,9 @@
 
 namespace App\Filters;
 
+use App\Constantes\CleSession;
+use App\Constantes\Notif;
+use App\Constantes\Page;
 use App\Models\UtilisateurModel;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
@@ -17,21 +20,21 @@ class ConnecteFilter implements FilterInterface
      */
     public function before(RequestInterface $request, $arguments = null): ?ResponseInterface
     {
-        $idUser = session('id_user');
+        $idUser = session(CleSession::ID_USER);
 
         if ($idUser === null) {
-            return redirect()->to('connexion')->with('message', 'Connecte-toi pour accéder à cette page.');
+            return redirect()->to(Page::CONNEXION)->with(Notif::INFO, lang('Connexion.requise'));
         }
 
         $utilisateur = model(UtilisateurModel::class)->find((int) $idUser);
 
         if (! is_array($utilisateur) || ! $this->compteActif($utilisateur)) {
-            session()->remove(['id_user', 'utilisateur']);
+            session()->remove([CleSession::ID_USER, CleSession::UTILISATEUR]);
 
-            return redirect()->to('connexion')->with('message', 'Ton compte n\'est pas accessible.');
+            return redirect()->to(Page::CONNEXION)->with(Notif::ERREUR, lang('Connexion.compteInaccessible'));
         }
 
-        session()->set('utilisateur', [
+        session()->set(CleSession::UTILISATEUR, [
             'prenom' => (string) $utilisateur['prenom'],
             'nom'    => (string) $utilisateur['nom'],
             'photo'  => $utilisateur['photo'],

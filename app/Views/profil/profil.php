@@ -1,4 +1,5 @@
 <?php
+use App\Constantes\Compte;
 use App\Models\VehiculeModel;
 
 helper('form');
@@ -106,7 +107,7 @@ $avisVisibles = 3;
                                     <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#vehicule-modifier-<?= (int) $v['id_vehicule'] ?>" aria-label="Modifier <?= esc($v['marque'] . ' ' . $v['modele'], 'attr') ?>">
                                         <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </button>
-                                    <?= form_open('profil/vehicules/supprimer/' . (int) $v['id_vehicule'], ['class' => 'd-inline', 'data-confirmation' => 'Supprimer ce véhicule ?']) ?>
+                                    <?= form_open('profil/vehicules/supprimer/' . (int) $v['id_vehicule'], ['class' => 'd-inline', 'data-confirmation' => lang('Profil.vehiculeConfirmation')]) ?>
                                         <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Supprimer <?= esc($v['marque'] . ' ' . $v['modele'], 'attr') ?>">
                                             <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
@@ -267,7 +268,7 @@ $avisVisibles = 3;
                 </div>
                 <div class="modal-body">
                     <label class="form-label" for="email_facultatif">Adresse email</label>
-                    <input class="form-control" type="email" id="email_facultatif" name="email_facultatif" maxlength="100" value="<?= esc(old('email_facultatif', $utilisateur['email_facultatif'] ?? '')) ?>">
+                    <input class="form-control" type="email" id="email_facultatif" name="email_facultatif" maxlength="<?= Compte::EMAIL_MAX ?>" value="<?= esc(old('email_facultatif', $utilisateur['email_facultatif'] ?? '')) ?>">
                     <div class="form-text">Laissez vide pour la retirer.</div>
                 </div>
                 <div class="modal-footer flex-nowrap">
@@ -294,12 +295,12 @@ $avisVisibles = 3;
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="nouveau_mot_de_passe">Nouveau mot de passe</label>
-                        <input class="form-control" type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" autocomplete="new-password" minlength="8" maxlength="72" required>
-                        <div class="form-text">8 caractères minimum, avec une minuscule, une majuscule et un chiffre.</div>
+                        <input class="form-control" type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" autocomplete="new-password" minlength="<?= Compte::MOT_DE_PASSE_MIN ?>" maxlength="<?= Compte::MOT_DE_PASSE_MAX ?>" required>
+                        <div class="form-text"><?= lang('Compte.motDePasseAide', ['min' => Compte::MOT_DE_PASSE_MIN]) ?></div>
                     </div>
                     <div>
                         <label class="form-label" for="confirmation">Confirmation</label>
-                        <input class="form-control" type="password" id="confirmation" name="confirmation" autocomplete="new-password" minlength="8" maxlength="72" required>
+                        <input class="form-control" type="password" id="confirmation" name="confirmation" autocomplete="new-password" minlength="<?= Compte::MOT_DE_PASSE_MIN ?>" maxlength="<?= Compte::MOT_DE_PASSE_MAX ?>" required>
                     </div>
                 </div>
                 <div class="modal-footer flex-nowrap">

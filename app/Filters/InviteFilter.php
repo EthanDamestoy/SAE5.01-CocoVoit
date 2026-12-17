@@ -2,6 +2,8 @@
 
 namespace App\Filters;
 
+use App\Constantes\CleSession;
+use App\Constantes\Page;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -16,7 +18,7 @@ class InviteFilter implements FilterInterface
      */
     public function before(RequestInterface $request, $arguments = null): ?ResponseInterface
     {
-        return session('id_user') === null ? null : redirect()->to('/');
+        return session(CleSession::ID_USER) === null ? null : redirect()->to(Page::ACCUEIL);
     }
 
     /**

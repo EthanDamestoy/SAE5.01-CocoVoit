@@ -2,6 +2,8 @@
 
 namespace App\Database\Seeds;
 
+use App\Constantes\StatutReservation;
+use App\Constantes\StatutTrajet;
 use CodeIgniter\Database\Seeder;
 use DateTime;
 use Faker\Factory;
@@ -31,7 +33,6 @@ class ReservationSeeder extends Seeder
 
         foreach ($trajets as $t) {
             $placesRestantes = (int) $t['nb_places_proposees'];
-            // Un trajet « femmes uniquement » n'accepte que des passagères
             $autorises       = $t['femme_only'] === 't' ? array_keys($passagers, 'F', true) : array_keys($passagers);
             $candidats       = array_values(array_diff($autorises, [$t['id_conducteur']]));
             $nbDemandes      = $faker->numberBetween(0, min(4, count($candidats)));
@@ -47,16 +48,16 @@ class ReservationSeeder extends Seeder
 
                 $finResa  = min(new DateTime(), (clone $depart)->modify('-2 hours'));
                 $dateResa = $faker->dateTimeBetween((clone $finResa)->modify('-14 days'), $finResa);
-                $dateTrait = $statut === 'en_attente'
+                $dateTrait = $statut === StatutReservation::EN_ATTENTE
                     ? null
                     : $faker->dateTimeBetween($dateResa, min(new DateTime(), (clone $depart)->modify('-1 hour')));
 
                 $qrCode   = null;
                 $dateScan = null;
-                if ($statut === 'acceptee') {
+                if ($statut === StatutReservation::ACCEPTEE) {
                     $placesRestantes -= $nbPlaces;
                     $qrCode = bin2hex(random_bytes(32)); // 64 caractères hexadécimaux
-                    if ($t['statut_trajet'] === 'termine') {
+                    if ($t['statut_trajet'] === StatutTrajet::TERMINE) {
                         $dateScan = (clone $depart)->modify('-' . $faker->numberBetween(0, 10) . ' minutes');
                     }
                 }
@@ -78,9 +79,9 @@ class ReservationSeeder extends Seeder
     private function statutPour(string $statutTrajet, \Faker\Generator $faker): string
     {
         return match ($statutTrajet) {
-            'termine' => $faker->randomElement(['acceptee', 'acceptee', 'acceptee', 'refusee']),
-            'annule'  => 'annulee',
-            default   => $faker->randomElement(['en_attente', 'acceptee', 'acceptee', 'refusee', 'annulee']),
+            StatutTrajet::TERMINE => $faker->randomElement([StatutReservation::ACCEPTEE, StatutReservation::ACCEPTEE, StatutReservation::ACCEPTEE, StatutReservation::REFUSEE]),
+            StatutTrajet::ANNULE  => StatutReservation::ANNULEE,
+            default   => $faker->randomElement([StatutReservation::EN_ATTENTE, StatutReservation::ACCEPTEE, StatutReservation::ACCEPTEE, StatutReservation::REFUSEE, StatutReservation::ANNULEE]),
         };
     }
 }

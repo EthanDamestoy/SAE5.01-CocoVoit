@@ -1,4 +1,6 @@
 <?php
+use App\Constantes\Compte;
+
 /**
  * @var array<string, string>     $donnees
  * @var array<int|string, string> $erreurs
@@ -11,12 +13,8 @@
 <?= $this->section('content') ?>
 <?= view('profil/partials/_entete', [
     'titre'       => 'Inscription',
-    'description' => 'Inscription réservée aux adresses @etu.univ-lehavre.fr',
+    'description' => lang('Inscription.emailReserve'),
 ]) ?>
-
-<?php foreach ($erreurs as $erreur): ?>
-    <p class="alert alert-danger" role="alert"><?= esc($erreur) ?></p>
-<?php endforeach ?>
 
 <div class="card mb-3">
     <div class="card-body">
@@ -25,16 +23,16 @@
             <div class="row g-3 mb-3">
                 <div class="col-sm-6">
                     <label class="form-label" for="nom">Nom</label>
-                    <input class="form-control" id="nom" name="nom" maxlength="50" required autofocus value="<?= esc($donnees['nom'] ?? '', 'attr') ?>">
+                    <input class="form-control" id="nom" name="nom" maxlength="<?= Compte::NOM_MAX ?>" required autofocus value="<?= esc($donnees['nom'] ?? '', 'attr') ?>">
                 </div>
                 <div class="col-sm-6">
                     <label class="form-label" for="prenom">Prénom</label>
-                    <input class="form-control" id="prenom" name="prenom" maxlength="50" required value="<?= esc($donnees['prenom'] ?? '', 'attr') ?>">
+                    <input class="form-control" id="prenom" name="prenom" maxlength="<?= Compte::NOM_MAX ?>" required value="<?= esc($donnees['prenom'] ?? '', 'attr') ?>">
                 </div>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="email_univ">Adresse universitaire</label>
-                <input class="form-control" type="email" id="email_univ" name="email_univ" maxlength="100" required placeholder="prenom.nom@etu.univ-lehavre.fr" value="<?= esc($donnees['email_univ'] ?? '', 'attr') ?>">
+                <input class="form-control" type="email" id="email_univ" name="email_univ" maxlength="<?= Compte::EMAIL_MAX ?>" required placeholder="prenom.nom<?= Compte::DOMAINE_EMAIL ?>" data-domaine="<?= Compte::DOMAINE_EMAIL ?>" value="<?= esc($donnees['email_univ'] ?? '', 'attr') ?>">
             </div>
             <div class="mb-3">
                 <label class="form-label" for="sexe">Sexe</label>
@@ -47,12 +45,12 @@
             </div>
             <div class="mb-3">
                 <label class="form-label" for="mot_de_passe">Mot de passe</label>
-                <input class="form-control" type="password" id="mot_de_passe" name="mot_de_passe" minlength="8" required autocomplete="new-password" aria-describedby="aide-mdp">
-                <div class="form-text" id="aide-mdp">8 caractères minimum, avec une minuscule, une majuscule et un chiffre.</div>
+                <input class="form-control" type="password" id="mot_de_passe" name="mot_de_passe" minlength="<?= Compte::MOT_DE_PASSE_MIN ?>" required autocomplete="new-password" aria-describedby="aide-mdp">
+                <div class="form-text" id="aide-mdp"><?= lang('Compte.motDePasseAide', ['min' => Compte::MOT_DE_PASSE_MIN]) ?></div>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="confirmation">Confirmation</label>
-                <input class="form-control" type="password" id="confirmation" name="confirmation" minlength="8" required autocomplete="new-password">
+                <input class="form-control" type="password" id="confirmation" name="confirmation" minlength="<?= Compte::MOT_DE_PASSE_MIN ?>" required autocomplete="new-password">
             </div>
             <div class="form-check mb-3">
                 <input class="form-check-input" type="checkbox" id="cgu" name="cgu" value="1" required <?= ($donnees['cgu'] ?? '') === '1' ? 'checked' : '' ?>>

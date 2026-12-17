@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Constantes\StatutReservation;
 use CodeIgniter\Database\BaseBuilder;
 use CodeIgniter\Database\BaseConnection;
 use CodeIgniter\Model;
@@ -14,7 +15,7 @@ class MessageModel extends Model
     public const LONGUEUR_MAX = 1000;
 
     /** Réservations qui donnent accès à la discussion du trajet. */
-    private const STATUTS_ADMIS = ['en_attente', 'acceptee'];
+    private const STATUTS_ADMIS = [StatutReservation::EN_ATTENTE, StatutReservation::ACCEPTEE];
 
     protected $table         = 'message';
     protected $primaryKey    = 'id_message';

@@ -2,13 +2,15 @@
 
 namespace App\Database\Seeds;
 
+use App\Constantes\StatutReservation;
+use App\Constantes\StatutTrajet;
 use CodeIgniter\Database\Seeder;
 use DateTime;
 use Faker\Factory;
 use Faker\Generator;
 
 /**
- * Remplit le compte admin@etu.univ.fr (véhicules, trajets, réservations)
+ * Remplit le compte admin@etu.univ.fr
  * pour avoir un profil complet à tester. Les avis sont créés ensuite par AvisSeeder.
  */
 class AdminSeeder extends Seeder
@@ -54,22 +56,21 @@ class AdminSeeder extends Seeder
             'id_user',
         );
 
-        // Trajets en tant que conducteur : 8 terminés, 1 annulé, 3 à venir
-        $statuts = array_merge(array_fill(0, 8, 'termine'), ['annule'], array_fill(0, 3, 'a_venir'));
+        $statuts = array_merge(array_fill(0, 8, StatutTrajet::TERMINE), [StatutTrajet::ANNULE], array_fill(0, 3, StatutTrajet::A_VENIR));
         foreach ($statuts as $statut) {
-            $depart = $statut === 'a_venir'
+            $depart = $statut === StatutTrajet::A_VENIR
                 ? $faker->dateTimeBetween('+1 day', '+1 month')
                 : $faker->dateTimeBetween('-3 months', '-2 days');
             $depart->setTime($faker->numberBetween(7, 19), $faker->randomElement([0, 15, 30, 45]));
 
             $idTrajet = $this->creerTrajet($faker, $idAdmin, $faker->randomElement($vehicules), $depart, $statut);
 
-            if ($statut === 'annule') {
+            if ($statut === StatutTrajet::ANNULE) {
                 continue;
             }
             foreach ($faker->randomElements($passagers, $faker->numberBetween(1, 3)) as $idPassager) {
-                $resa = $statut === 'termine' ? 'acceptee' : $faker->randomElement(['acceptee', 'en_attente']);
-                $this->creerReservation($idPassager, $idTrajet, $depart, $resa, $statut === 'termine');
+                $resa = $statut === StatutTrajet::TERMINE ? StatutReservation::ACCEPTEE : $faker->randomElement([StatutReservation::ACCEPTEE, StatutReservation::EN_ATTENTE]);
+                $this->creerReservation($idPassager, $idTrajet, $depart, $resa, $statut === StatutTrajet::TERMINE);
             }
         }
 
@@ -77,13 +78,13 @@ class AdminSeeder extends Seeder
         $trajets = $this->db->table('trajet t')
             ->select('t.id_trajet, t.date_heure_depart_estime')
             ->join('preference p', 'p.id_pref = t.id_pref')
-            ->where('t.statut_trajet', 'termine')
+            ->where('t.statut_trajet', StatutTrajet::TERMINE)
             ->where('t.id_conducteur !=', $idAdmin)
             ->where('p.femme_only', false)
             ->get()->getResultArray();
 
         foreach ($faker->randomElements($trajets, min(6, count($trajets))) as $t) {
-            $this->creerReservation($idAdmin, (int) $t['id_trajet'], new DateTime($t['date_heure_depart_estime']), 'acceptee', true);
+            $this->creerReservation($idAdmin, (int) $t['id_trajet'], new DateTime($t['date_heure_depart_estime']), StatutReservation::ACCEPTEE, true);
         }
     }
 
@@ -117,8 +118,8 @@ class AdminSeeder extends Seeder
             'nb_places_reservees' => 1,
             'statut_reservation'  => $statut,
             'date_reservation'    => (clone $depart)->modify('-3 days')->format('Y-m-d H:i:s'),
-            'date_traitement'     => $statut === 'en_attente' ? null : (clone $depart)->modify('-2 days')->format('Y-m-d H:i:s'),
-            'qr_code'             => $statut === 'acceptee' ? bin2hex(random_bytes(32)) : null,
+            'date_traitement'     => $statut === StatutReservation::EN_ATTENTE ? null : (clone $depart)->modify('-2 days')->format('Y-m-d H:i:s'),
+            'qr_code'             => $statut === StatutReservation::ACCEPTEE ? bin2hex(random_bytes(32)) : null,
             'date_scan'           => $termine ? $depart->format('Y-m-d H:i:s') : null,
             'id_passager'         => $idPassager,
             'id_trajet'           => $idTrajet,

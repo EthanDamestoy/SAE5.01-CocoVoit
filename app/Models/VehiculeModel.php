@@ -6,6 +6,15 @@ use CodeIgniter\Model;
 
 class VehiculeModel extends Model
 {
+    public const NOM_MAX     = 50;
+    public const COULEUR_MAX = 30;
+    public const PLACES_MAX  = 8;
+
+    /** Choix du formulaire qui laisse saisir une autre couleur. */
+    public const COULEUR_AUTRE = 'Autre';
+
+    public const MOTEUR_DEFAUT = 'thermique';
+
     /** Couleurs proposées dans le formulaire : nom => code CSS */
     public const COULEURS = [
         'Blanc' => '#ffffff',

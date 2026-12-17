@@ -2,7 +2,6 @@
 
 // Textes de la page profil : lang('Profil.cle')
 return [
-    'connexionRequise'      => 'Connectez-vous pour accéder à votre profil.',
     'introuvable'           => 'Profil introuvable.',
 
     'photoModifiee'         => 'Photo mise à jour.',
@@ -21,9 +20,6 @@ return [
 
     'motDePasseModifie'     => 'Mot de passe modifié.',
     'motDePasseIncorrect'   => 'Mot de passe actuel incorrect.',
-    'motDePasseTropCourt'   => 'Le mot de passe doit faire au moins 8 caractères.',
-    'motDePasseFormat'      => 'Le mot de passe doit contenir une minuscule, une majuscule et un chiffre.',
-    'confirmationDifferente' => 'La confirmation ne correspond pas au nouveau mot de passe.',
 
     'vehiculeAjoute'        => 'Véhicule ajouté.',
     'vehiculeModifie'       => 'Véhicule modifié.',
@@ -33,4 +29,14 @@ return [
     'vehiculeAjoutErreur'   => "Impossible d'ajouter le véhicule.",
     'vehiculeModifErreur'   => 'Impossible de modifier le véhicule.',
     'vehiculeSupprErreur'   => 'Impossible de supprimer le véhicule.',
+    'vehiculeConfirmation'  => 'Supprimer ce véhicule ?',
+
+    'champMarque'            => 'Marque',
+    'champModele'            => 'Modèle',
+    'champCouleur'           => 'Couleur',
+    'champPlaces'            => 'Places passagers',
+    'champMoteur'            => 'Moteur',
+    'champEmail'             => 'Mail secondaire',
+    'champMotDePasseActuel'  => 'Mot de passe actuel',
+    'champNouveauMotDePasse' => 'Nouveau mot de passe',
 ];

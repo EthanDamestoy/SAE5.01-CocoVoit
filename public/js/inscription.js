@@ -12,7 +12,7 @@ const remplir = () => {
     }
 
     const [p, n] = [normaliser(prenom.value), normaliser(nom.value)];
-    mail.value = p !== '' && n !== '' ? `${p}.${n}@etu.univ-lehavre.fr` : '';
+    mail.value = p !== '' && n !== '' ? `${p}.${n}${mail.dataset.domaine}` : '';
 };
 
 nom.addEventListener('input', remplir);

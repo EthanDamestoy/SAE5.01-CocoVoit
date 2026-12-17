@@ -1,4 +1,7 @@
 <?php
+use App\Constantes\CleSession;
+use App\Constantes\Notif;
+
 $pageAccueil = url_is('/');
 $pageTrajets = url_is('trajets*');
 $pageMessages = url_is('messages*');
@@ -10,7 +13,7 @@ $ongletProfil = match (true) {
     default                     => 'profil',
 };
 
-$utilisateur = (array) session('utilisateur');
+$utilisateur = (array) session(CleSession::UTILISATEUR);
 
 $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?? '')) ?: 'Mon profil';
 ?>
@@ -25,7 +28,7 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
     <link href="<?= base_url('css/covoit.css') ?>" rel="stylesheet">
     <link rel="icon" href="<?= base_url('favicon.ico') ?>">
 </head>
-<body class="bg-light" data-modal-ouverte="<?= esc((string) session()->getFlashdata('modal'), 'attr') ?>">
+<body class="bg-light" data-modal-ouverte="<?= esc((string) session()->getFlashdata(Notif::MODAL), 'attr') ?>">
 <div class="container-fluid">
     <div class="row min-vh-100">
         <aside class="col-lg-3 col-xl-2 d-none d-lg-flex flex-column bg-white border-end p-3 position-sticky top-0 vh-100" aria-label="Navigation principale">

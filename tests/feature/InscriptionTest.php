@@ -1,5 +1,6 @@
 <?php
 
+use App\Constantes\Notif;
 use App\Models\CodeVerificationModel;
 use App\Models\UtilisateurModel;
 use CodeIgniter\Test\CIUnitTestCase;
@@ -45,7 +46,7 @@ final class InscriptionTest extends CIUnitTestCase
     {
         foreach (['a@gmail.com', 'a@univ-lehavre.fr', 'a@etu.univ-lehavre.fr.pirate.com', 'a@xetu.univ-lehavre.fr', 'a@etuXuniv-lehavre.fr'] as $adresse) {
             $this->inscrire(['email_univ' => $adresse])
-                ->assertSee('Inscription réservée aux adresses @etu.univ-lehavre.fr', 'p[role=alert]');
+                ->assertSee('Inscription réservée aux adresses @etu.univ-lehavre.fr', 'div[role=alert]');
             $this->assertNull((new UtilisateurModel())->where('email_univ', $adresse)->first());
         }
     }
@@ -53,7 +54,7 @@ final class InscriptionTest extends CIUnitTestCase
     public function testConditionsNonAccepteesRefusees(): void
     {
         foreach (['cgu', 'confidentialite'] as $champ) {
-            $this->inscrire([$champ => ''])->assertSee('Tu dois accepter', 'p[role=alert]');
+            $this->inscrire([$champ => ''])->assertSee('Tu dois accepter', 'div[role=alert]');
         }
 
         $this->assertNull((new UtilisateurModel())->where('email_univ', self::ADRESSE)->first());
@@ -62,7 +63,7 @@ final class InscriptionTest extends CIUnitTestCase
     public function testAdresseDUneAutrePersonneRefusee(): void
     {
         $this->inscrire(['nom' => 'Dupont'])
-            ->assertSee('L\'adresse ne correspond pas au prénom et au nom saisis.', 'p[role=alert]');
+            ->assertSee('L\'adresse ne correspond pas au prénom et au nom saisis.', 'div[role=alert]');
         $this->assertNull((new UtilisateurModel())->where('email_univ', self::ADRESSE)->first());
     }
 
@@ -115,7 +116,7 @@ final class InscriptionTest extends CIUnitTestCase
         }
 
         $dernier = (int) session('id_code');
-        $this->poster('inscription/renvoyer')->assertSessionHas('message', 'Trop de codes demandés, réessaie plus tard.');
+        $this->poster('inscription/renvoyer')->assertSessionHas(Notif::ERREUR, lang('Inscription.tropDeCodes'));
         $this->assertSame($dernier, (int) session('id_code'));
     }
 

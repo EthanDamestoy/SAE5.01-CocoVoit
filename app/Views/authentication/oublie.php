@@ -14,7 +14,7 @@
             <?= csrf_field() ?>
             <div class="mb-3">
                 <label class="form-label" for="email_univ">Adresse universitaire</label>
-                <input class="form-control" type="email" id="email_univ" name="email_univ" maxlength="100" required autofocus autocomplete="username">
+                <input class="form-control" type="email" id="email_univ" name="email_univ" maxlength="<?= App\Constantes\Compte::EMAIL_MAX ?>" required autofocus autocomplete="username">
             </div>
             <button class="btn btn-primary w-100" type="submit">Recevoir le lien</button>
         </form>

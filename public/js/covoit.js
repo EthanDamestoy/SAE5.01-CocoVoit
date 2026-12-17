@@ -30,7 +30,7 @@ document.querySelectorAll('.js-choix-couleur').forEach((bloc) => {
     const champAutre = bloc.querySelector('.couleur-autre');
     bloc.addEventListener('change', (event) => {
         if (event.target.name === 'couleur') {
-            champAutre.classList.toggle('d-none', event.target.value !== 'Autre');
+            champAutre.classList.toggle('d-none', event.target.value !== bloc.dataset.autre);
         }
     });
 });
