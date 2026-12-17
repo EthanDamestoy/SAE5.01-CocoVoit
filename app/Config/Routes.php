@@ -44,3 +44,5 @@ $routes->get('profil/public/(:num)', 'Profil::profilPublic/$1', ['filter' => 'co
 $routes->post('profil/vehicules/ajouter', 'Profil::ajouterVehicule', ['filter' => 'connecte']);
 $routes->post('profil/vehicules/supprimer/(:num)', 'Profil::supprimerVehicule/$1', ['filter' => 'connecte']);
 $routes->post('profil/vehicules/modifier/(:num)', 'Profil::mettreAJourVehicule/$1', ['filter' => 'connecte']);
+
+$routes->post('trajets/validate', 'Trajets::validateTrajet', ['filter' => 'connecte']);
