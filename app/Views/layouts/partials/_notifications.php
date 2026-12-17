@@ -16,7 +16,7 @@ if ($erreurs = session()->getFlashdata('errors')) {
         <?php foreach ($notifications as [$type, $messages]): ?>
             <div class="toast notif-voiture text-bg-<?= $type ?> border-0" role="<?= $type === 'danger' ? 'alert' : 'status' ?>" aria-live="<?= $type === 'danger' ? 'assertive' : 'polite' ?>" aria-atomic="true" data-bs-animation="false" data-bs-delay="5000">
                 <div class="d-flex align-items-center">
-                    <img class="flex-shrink-0 ms-2" src="<?= base_url('img/voiture.svg') ?>" width="40" height="20" alt="">
+                    <img class="flex-shrink-0 ms-2" src="<?= base_url('img/voiture2.svg') ?>" width="40" height="20" alt="">
                     <div class="toast-body">
                         <?php if (count($messages) === 1): ?>
                             <?= esc($messages[0]) ?>
