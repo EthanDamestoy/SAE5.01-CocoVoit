@@ -45,28 +45,37 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
                     <i class="bi bi-list-ul" aria-hidden="true"></i>Mes trajets
                 </a>
             </nav>
-            <?php if ($pageProfil): ?>
-                <div class="mt-4">
-                    <div class="small fw-semibold text-uppercase text-body-secondary px-3 mb-2">Profil</div>
-                    <div class="ms-2 ps-1 border-start">
-                        <?= view('profil/partials/_menu', ['actif' => $ongletProfil, 'vertical' => true]) ?>
-                    </div>
-                </div>
-            <?php endif ?>
             <div class="mt-auto pt-3 border-top">
-                <a class="d-flex align-items-center gap-2 text-body text-decoration-none" href="<?= site_url('profil') ?>">
-                    <?php if ($photo): ?>
-                        <img src="<?= esc($photo, 'attr') ?>" alt="" width="40" height="40" class="rounded-circle object-fit-cover border flex-shrink-0">
-                    <?php else: ?>
-                        <span class="rounded-circle bg-light text-primary fw-bold d-inline-flex align-items-center justify-content-center flex-shrink-0 px-2 py-2">
-                            <?= esc($initiales) ?>
+                <div class="dropup">
+                    <button class="btn btn-link d-flex align-items-center gap-2 text-body text-decoration-none text-start w-100 p-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <?php if ($photo): ?>
+                            <img src="<?= esc($photo, 'attr') ?>" alt="" width="40" height="40" class="rounded-circle object-fit-cover border flex-shrink-0">
+                        <?php else: ?>
+                            <span class="rounded-circle bg-light text-primary fw-bold d-inline-flex align-items-center justify-content-center flex-shrink-0 px-2 py-2">
+                                <?= esc($initiales) ?>
+                            </span>
+                        <?php endif ?>
+                        <span class="overflow-hidden">
+                            <span class="d-block fw-semibold text-truncate"><?= esc($nomAffiche) ?></span>
+                            <small class="text-body-secondary">Mon compte</small>
                         </span>
-                    <?php endif ?>
-                    <span class="overflow-hidden">
-                        <span class="d-block fw-semibold text-truncate"><?= esc($nomAffiche) ?></span>
-                        <small class="text-body-secondary">Mon compte</small>
-                    </span>
-                </a>
+                    </button>
+                    <ul class="dropdown-menu w-100 shadow-sm">
+                        <?php foreach ([
+                            'profil'    => ['profil', 'Mon profil', 'bi-person'],
+                            'vehicules' => ['profil/vehicules', 'Mes véhicules', 'bi-car-front'],
+                            'avis'      => ['profil/avis', 'Mes avis', 'bi-star'],
+                            'compte'    => ['profil/compte', 'Compte', 'bi-gear'],
+                        ] as $cle => [$url, $libelle, $icone]): ?>
+                            <?php $actifMenu = $pageProfil && $ongletProfil === $cle ?>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2<?= $actifMenu ? ' active' : '' ?>" href="<?= site_url($url) ?>"<?= $actifMenu ? ' aria-current="page"' : '' ?>>
+                                    <i class="bi <?= esc($icone, 'attr') ?>" aria-hidden="true"></i><?= esc($libelle) ?>
+                                </a>
+                            </li>
+                        <?php endforeach ?>
+                    </ul>
+                </div>
                 <form action="<?= site_url('deconnexion') ?>" method="post" class="mt-2">
                     <?= csrf_field() ?>
                     <button class="btn btn-link text-body-secondary d-flex align-items-center gap-2 px-2 text-decoration-none w-100" type="submit">
