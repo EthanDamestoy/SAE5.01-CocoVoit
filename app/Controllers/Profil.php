@@ -143,9 +143,9 @@ final class Profil extends BaseController
         $rules = [
             'mot_de_passe_actuel'  => 'required',
             'nouveau_mot_de_passe' => [
-                'rules'  => 'required|min_length[10]|max_length[72]|regex_match[/\A(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)/su]',
+                'rules'  => 'required|min_length[8]|max_length[72]|regex_match[/\A(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)/su]',
                 'errors' => [
-                    'min_length'  => 'Le mot de passe doit faire au moins 10 caractères.',
+                    'min_length'  => 'Le mot de passe doit faire au moins 8 caractères.',
                     'regex_match' => 'Le mot de passe doit contenir une minuscule, une majuscule et un chiffre.',
                 ],
             ],

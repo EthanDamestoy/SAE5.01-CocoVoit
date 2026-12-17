@@ -294,12 +294,12 @@ $avisVisibles = 3;
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="nouveau_mot_de_passe">Nouveau mot de passe</label>
-                        <input class="form-control" type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" autocomplete="new-password" minlength="10" maxlength="72" required>
-                        <div class="form-text">10 caractères minimum, avec une minuscule, une majuscule et un chiffre.</div>
+                        <input class="form-control" type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" autocomplete="new-password" minlength="8" maxlength="72" required>
+                        <div class="form-text">8 caractères minimum, avec une minuscule, une majuscule et un chiffre.</div>
                     </div>
                     <div>
                         <label class="form-label" for="confirmation">Confirmation</label>
-                        <input class="form-control" type="password" id="confirmation" name="confirmation" autocomplete="new-password" minlength="10" maxlength="72" required>
+                        <input class="form-control" type="password" id="confirmation" name="confirmation" autocomplete="new-password" minlength="8" maxlength="72" required>
                     </div>
                 </div>
                 <div class="modal-footer flex-nowrap">
