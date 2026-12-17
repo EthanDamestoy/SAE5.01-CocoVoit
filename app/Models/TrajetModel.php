@@ -7,12 +7,27 @@ use CodeIgniter\Model;
 class TrajetModel extends Model
 {
     protected $table            = 'trajet';
-    protected $primaryKey       = 'id';
+    protected $primaryKey       = 'id_trajet';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = [];
+    protected $allowedFields    = [
+        'lieu_depart',
+        'lieu_arrivee',
+        'lat_depart',
+        'long_depart',
+        'lat_arrivee',
+        'long_arrivee',
+        'date_heure_depart_estime',
+        'date_heure_arrivee_estime',
+        'prix_par_place',
+        'nb_places_proposees',
+        'statut_trajet',
+        'id_conducteur',
+        'id_vehicule',
+        'id_pref'
+    ];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -44,7 +59,7 @@ class TrajetModel extends Model
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
 
-    public function creerTrajet(array $data)
+    public function ajouter(array $data)
     {
         return $this->insert($data);
     }
