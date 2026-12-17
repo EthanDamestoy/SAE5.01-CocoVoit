@@ -1,11 +1,12 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Inscription terminée - CocoVoit</title>
-</head>
-<body>
-    <h1>Adresse vérifiée</h1>
-    <p>Ton inscription est terminée. <a href="<?= site_url('connexion') ?>">Se connecter</a></p>
-</body>
-</html>
+<?= $this->extend('layouts/auth_layout') ?>
+
+<?= $this->section('titre') ?>Inscription terminée<?= $this->endSection() ?>
+
+<?= $this->section('content') ?>
+<?= view('profil/partials/_entete', [
+    'titre'       => 'Adresse vérifiée',
+    'description' => 'Ton inscription est terminée.',
+]) ?>
+
+<a class="btn btn-primary w-100" href="<?= site_url('connexion') ?>">Se connecter</a>
+<?= $this->endSection() ?>

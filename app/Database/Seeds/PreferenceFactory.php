@@ -12,7 +12,7 @@ final class PreferenceFactory
 {
     /**
      * @param BaseConnection<mixed, mixed> $db
-     * @param string                       $sexe sexe de l'utilisateur ou du conducteur : femme_only est réservé aux femmes
+     * @param string                       $sexe
      */
     public static function create(BaseConnection $db, Generator $faker, string $sexe): int
     {
@@ -25,6 +25,7 @@ final class PreferenceFactory
             'place_arr'       => $faker->boolean(50),
             'femme_only'      => $faker->boolean(10) && $sexe === 'F',
             'velo'            => $faker->boolean(15),
+            'bagage'          => $faker->boolean(60),
         ]);
 
         return (int) $db->insertID();

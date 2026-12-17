@@ -8,7 +8,7 @@ use Faker\Factory;
 class TrajetSeeder extends Seeder
 {
     /** Lieux de test : [libellé, latitude, longitude] */
-    private const LIEUX = [
+    public const LIEUX = [
         ['Campus universitaire - Parking principal', 49.495700, 0.107900],
         ['Gare SNCF',                                49.492500, 0.125300],
         ['Centre-ville - Hôtel de Ville',            49.494200, 0.107800],

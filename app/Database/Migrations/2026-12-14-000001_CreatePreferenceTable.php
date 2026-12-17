@@ -20,6 +20,7 @@ class CreatePreferenceTable extends Migration
             'place_arr'       => $bool,
             'femme_only'      => $bool,
             'velo'            => $bool,
+            'bagage'          => $bool,
         ]);
         $this->forge->addPrimaryKey('id_pref');
         $this->forge->createTable('preference', true);

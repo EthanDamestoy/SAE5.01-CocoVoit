@@ -4,37 +4,45 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 
-// Accessibles à tous
 $routes->get('cgu', 'Legal::cgu');
 $routes->get('confidentialite', 'Legal::confidentialite');
 
-// Visiteurs non connectés
-$routes->group('', ['filter' => 'invite'], static function (RouteCollection $routes): void {
-    $routes->get('connexion', 'Connexion::index');
-    $routes->post('connexion', 'Connexion::connecter');
-    $routes->get('inscription', 'Inscription::index');
-    $routes->post('inscription', 'Inscription::creer');
-    $routes->get('inscription/code', 'Inscription::code');
-    $routes->post('inscription/code', 'Inscription::verifier');
-    $routes->post('inscription/renvoyer', 'Inscription::renvoyer');
-});
+$routes->get('connexion', 'Connexion::index', ['filter' => 'invite']);
+$routes->post('connexion', 'Connexion::connecter', ['filter' => 'invite']);
 
-// Connectés, même sans avoir accepté les CGU
-$routes->group('', ['filter' => 'connecte:sans-cgu'], static function (RouteCollection $routes): void {
-    $routes->get('acceptation', 'Legal::acceptation');
-    $routes->post('acceptation', 'Legal::accepter');
-    $routes->post('deconnexion', 'Connexion::deconnecter');
-});
+$routes->get('oublie', 'Oublie::index', ['filter' => 'invite']);
+$routes->post('oublie', 'Oublie::envoyer', ['filter' => 'invite']);
+$routes->get('oublie/(:alphanum)', 'Oublie::nouveau/$1', ['filter' => 'invite']);
+$routes->post('oublie/(:alphanum)', 'Oublie::reinitialiser/$1', ['filter' => 'invite']);
 
-// Connectés ayant accepté les CGU
-$routes->group('', ['filter' => 'connecte'], static function (RouteCollection $routes): void {
-    $routes->get('/', 'Accueil::index');
-    $routes->get('trajets', 'Trajets::index');
-});
+$routes->get('inscription', 'Inscription::index', ['filter' => 'invite']);
+$routes->post('inscription', 'Inscription::creer', ['filter' => 'invite']);
+$routes->get('inscription/code', 'Inscription::code', ['filter' => 'invite']);
+$routes->post('inscription/code', 'Inscription::verifier', ['filter' => 'invite']);
+$routes->post('inscription/renvoyer', 'Inscription::renvoyer', ['filter' => 'invite']);
 
-// Administrateurs
-$routes->group('admin', ['filter' => 'admin'], static function (RouteCollection $routes): void {
-    // Signalements, blocage de comptes...
-});
+$routes->post('deconnexion', 'Connexion::deconnecter', ['filter' => 'connecte']);
 
-$routes->post('trajets/validate', 'Trajets::validateTrajet');
+$routes->get('/', 'Accueil::index', ['filter' => 'connecte']);
+$routes->get('trajets', 'Trajets::index', ['filter' => 'connecte']);
+
+$routes->get('messages', 'Messages::index', ['filter' => 'connecte']);
+$routes->get('messages/trajet/(:num)', 'Messages::discussion/$1', ['filter' => 'connecte']);
+$routes->post('messages/trajet/(:num)', 'Messages::envoyer/$1', ['filter' => 'connecte']);
+$routes->get('messages/trajet/(:num)/nouveaux', 'Messages::nouveaux/$1', ['filter' => 'connecte']);
+
+$routes->get('profil', 'Profil::index', ['filter' => 'connecte']);
+$routes->post('profil/photo', 'Profil::modifierPhoto', ['filter' => 'connecte']);
+$routes->post('profil/preferences', 'Profil::preferences', ['filter' => 'connecte']);
+$routes->post('profil/anonyme', 'Profil::basculerAnonyme', ['filter' => 'connecte']);
+$routes->post('profil/email', 'Profil::modifierEmail', ['filter' => 'connecte']);
+$routes->post('profil/mot-de-passe', 'Profil::changerMotDePasse', ['filter' => 'connecte']);
+$routes->get('profil/vehicules', 'Profil::vehicules', ['filter' => 'connecte']);
+$routes->get('profil/vehicules/modifier/(:num)', 'Profil::modifierVehicule/$1', ['filter' => 'connecte']);
+$routes->get('profil/avis', 'Profil::avis', ['filter' => 'connecte']);
+$routes->get('profil/public/(:num)', 'Profil::profilPublic/$1', ['filter' => 'connecte']);
+$routes->post('profil/vehicules/ajouter', 'Profil::ajouterVehicule', ['filter' => 'connecte']);
+$routes->post('profil/vehicules/supprimer/(:num)', 'Profil::supprimerVehicule/$1', ['filter' => 'connecte']);
+$routes->post('profil/vehicules/modifier/(:num)', 'Profil::mettreAJourVehicule/$1', ['filter' => 'connecte']);
+
+$routes->post('trajets/validate', 'Trajets::validateTrajet', ['filter' => 'connecte']);

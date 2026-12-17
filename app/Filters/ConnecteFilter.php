@@ -8,8 +8,7 @@ use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 
 /**
- * Réserve une route aux utilisateurs connectés (id_user en session) qui ont accepté les CGU.
- * « connecte:sans-cgu » n'exige pas l'acceptation : seulement pour la page d'acceptation et la déconnexion.
+ * Réserve une route aux utilisateurs connectés (id_user en session).
  */
 class ConnecteFilter implements FilterInterface
 {
@@ -27,14 +26,16 @@ class ConnecteFilter implements FilterInterface
         $utilisateur = model(UtilisateurModel::class)->find((int) $idUser);
 
         if (! is_array($utilisateur) || ! $this->compteActif($utilisateur)) {
-            session()->remove('id_user');
+            session()->remove(['id_user', 'utilisateur']);
 
             return redirect()->to('connexion')->with('message', 'Ton compte n\'est pas accessible.');
         }
 
-        if (! in_array('sans-cgu', $arguments ?? [], true) && ! $this->cguAcceptees($utilisateur)) {
-            return redirect()->to('acceptation');
-        }
+        session()->set('utilisateur', [
+            'prenom' => (string) $utilisateur['prenom'],
+            'nom'    => (string) $utilisateur['nom'],
+            'photo'  => $utilisateur['photo'],
+        ]);
 
         return $this->autoriser($utilisateur);
     }
@@ -55,14 +56,6 @@ class ConnecteFilter implements FilterInterface
     protected function autoriser(array $utilisateur): ?ResponseInterface
     {
         return null;
-    }
-
-    /**
-     * @param array<string, mixed> $utilisateur
-     */
-    private function cguAcceptees(array $utilisateur): bool
-    {
-        return $utilisateur['date_acceptation_cgu'] !== null;
     }
 
     /**

@@ -2,11 +2,12 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Politique de confidentialité - CocoVoit</title>
 </head>
 <body>
     <h1>Politique de confidentialité</h1>
-    <!-- TODO équipe : texte provisoire à relire et compléter (responsable, durées, contact) -->
+    <!-- Texte provisoire à relire et compléter -->
 
     <h2>Responsable</h2>
     <p>[À compléter : responsable du traitement et adresse de contact]</p>

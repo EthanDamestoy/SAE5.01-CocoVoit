@@ -45,7 +45,6 @@ class ReservationSeeder extends Seeder
                 $nbPlaces = $faker->numberBetween(1, min(2, $placesRestantes));
                 $statut   = $this->statutPour($t['statut_trajet'], $faker);
 
-                // Dates toujours dans le passé et avant le départ
                 $finResa  = min(new DateTime(), (clone $depart)->modify('-2 hours'));
                 $dateResa = $faker->dateTimeBetween((clone $finResa)->modify('-14 days'), $finResa);
                 $dateTrait = $statut === 'en_attente'

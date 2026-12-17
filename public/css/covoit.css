@@ -1,0 +1,139 @@
+:root
+{
+    --covoit-vert: #00754a;
+    --covoit-fonce: #1e3932;
+
+    --bs-primary-rgb: 0, 117, 74;
+    --bs-primary-text-emphasis: var(--covoit-fonce);
+    --bs-primary-bg-subtle: #e6f1ed;
+    --bs-primary-border-subtle: #a6cfc0;
+    --bs-warning-rgb: 214, 179, 107;
+    --bs-body-color: var(--covoit-fonce);
+    --bs-body-color-rgb: 30, 57, 50;
+    --bs-link-color-rgb: var(--bs-primary-rgb);
+    --bs-link-hover-color-rgb: var(--bs-body-color-rgb);
+    --bs-focus-ring-color: rgba(0, 117, 74, 0.25);
+}
+
+.btn-primary,
+.btn-outline-primary
+{
+    --bs-btn-border-color: var(--covoit-vert);
+    --bs-btn-hover-bg: var(--covoit-fonce);
+    --bs-btn-hover-border-color: var(--covoit-fonce);
+    --bs-btn-active-bg: var(--covoit-fonce);
+    --bs-btn-active-border-color: var(--covoit-fonce);
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+.btn-primary
+{
+    --bs-btn-bg: var(--covoit-vert);
+    --bs-btn-disabled-bg: var(--covoit-vert);
+    --bs-btn-disabled-border-color: var(--covoit-vert);
+}
+
+.btn-outline-primary
+{
+    --bs-btn-color: var(--covoit-vert);
+}
+
+.nav-pills
+{
+    --bs-nav-pills-link-active-bg: var(--covoit-vert);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus
+{
+    border-color: var(--covoit-vert);
+    box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+.form-check-input:checked
+{
+    background-color: var(--covoit-vert);
+    border-color: var(--covoit-vert);
+}
+
+/* Flèche du menu du compte : retournée quand le menu est ouvert */
+.dropup .dropdown-toggle::after
+{
+    transition: transform 0.2s;
+}
+
+.dropup .dropdown-toggle.show::after
+{
+    transform: rotate(180deg);
+}
+
+.chat-fil
+{
+    height: 55vh;
+    overflow-y: auto;
+}
+
+.chat-message
+{
+    max-width: 75%;
+}
+
+.chat-texte
+{
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.auth-illustration
+{
+    background: linear-gradient(160deg, var(--covoit-vert), var(--covoit-fonce));
+}
+
+.auth-rond
+{
+    aspect-ratio: 1;
+    max-width: 170px;
+}
+
+@media (max-width: 991.98px)
+{
+    .auth-panneau
+    {
+        margin-top: -1.5rem;
+        border-radius: 1.5rem 1.5rem 0 0;
+    }
+}
+
+@media (min-width: 992px)
+{
+    .auth-illustration
+    {
+        height: 100vh;
+    }
+
+    .auth-rond
+    {
+        max-width: min(65vh, 100%);
+    }
+}
+
+/* Notifications : la voiture arrive de la droite en tirant le message */
+.notif-voiture.show
+{
+    animation: notif-voiture-arrivee 1s ease-out both;
+}
+
+@keyframes notif-voiture-arrivee
+{
+    from { transform: translateX(calc(100% + 2rem)); }
+    to   { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .notif-voiture.show
+    {
+        animation: none;
+    }
+}

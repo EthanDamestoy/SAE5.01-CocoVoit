@@ -14,16 +14,18 @@ class Inscription extends BaseController
 {
     private const ENVOIS_PAR_HEURE = 5;
 
-    private const REGLES = [
+    public const REGLES = [
         'nom'          => 'required|max_length[50]',
         'prenom'       => 'required|max_length[50]',
-        'sexe'         => 'required|in_list[F,M,N]', // N : non précisé
+        'sexe'         => 'required|in_list[F,M,N]',
         'email_univ'   => 'required|max_length[100]|valid_email|regex_match[/@etu\.univ-lehavre\.fr\z/]|correspond_identite[prenom,nom]',
-        'mot_de_passe' => 'required|min_length[10]|max_length[72]|regex_match[/\A(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)/su]',
+        'mot_de_passe' => 'required|min_length[8]|max_length[72]|regex_match[/\A(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)/su]',
         'confirmation' => 'required|matches[mot_de_passe]',
+        'cgu'             => 'in_list[1]',
+        'confidentialite' => 'in_list[1]',
     ];
 
-    private const MESSAGES = [
+    public const MESSAGES = [
         'nom'        => ['required' => 'Le nom est obligatoire.'],
         'prenom'     => ['required' => 'Le prénom est obligatoire.'],
         'sexe'       => ['required' => 'Le sexe est obligatoire.', 'in_list' => 'Le sexe est invalide.'],
@@ -35,7 +37,7 @@ class Inscription extends BaseController
         ],
         'mot_de_passe' => [
             'required'    => 'Le mot de passe est obligatoire.',
-            'min_length'  => 'Le mot de passe doit faire au moins 10 caractères.',
+            'min_length'  => 'Le mot de passe doit faire au moins 8 caractères.',
             'max_length'  => 'Le mot de passe est trop long.',
             'regex_match' => 'Le mot de passe doit contenir une minuscule, une majuscule et un chiffre.',
         ],
@@ -43,6 +45,8 @@ class Inscription extends BaseController
             'required' => 'Confirme ton mot de passe.',
             'matches'  => 'Les deux mots de passe sont différents.',
         ],
+        'cgu'             => ['in_list' => 'Tu dois accepter les conditions générales d\'utilisation.'],
+        'confidentialite' => ['in_list' => 'Tu dois accepter la politique de confidentialité.'],
     ];
 
     public function index(): string
@@ -80,6 +84,7 @@ class Inscription extends BaseController
             'sexe'         => $donnees['sexe'],
             'email_univ'   => $donnees['email_univ'],
             'mot_de_passe' => password_hash($donnees['mot_de_passe'], PASSWORD_DEFAULT),
+            'date_acceptation_cgu' => date('Y-m-d H:i:s'),
         ];
 
         $idUser = (int) ($utilisateurs->where('email_univ', $donnees['email_univ'])->findColumn('id_user')[0] ?? 0);

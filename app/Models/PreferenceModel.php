@@ -21,6 +21,7 @@ class PreferenceModel extends Model
         'place_arr',
         'femme_only',
         'velo',
+        'bagage',
     ];
 
     /** @var array<string, string> */
@@ -34,5 +35,6 @@ class PreferenceModel extends Model
         'place_arr'       => 'boolean',
         'femme_only'      => 'boolean',
         'velo'            => 'boolean',
+        'bagage'          => 'boolean',
     ];
 }

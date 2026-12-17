@@ -5,7 +5,7 @@ namespace App\Filters;
 use CodeIgniter\HTTP\ResponseInterface;
 
 /**
- * Réserve une route aux administrateurs. Vérifie aussi la connexion : inutile d'ajouter « connecte ».
+ * Réserve une route aux administrateurs.
  */
 class AdminFilter extends ConnecteFilter
 {
