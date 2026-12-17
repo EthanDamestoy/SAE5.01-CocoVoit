@@ -21,7 +21,8 @@ class VehiculeSeeder extends Seeder
             'Toyota'   => ['Yaris', 'Corolla', 'C-HR'],
             'Tesla'    => ['Model 3', 'Model Y'],
         ];
-        $couleurs = ['Blanc', 'Noir', 'Gris', 'Bleu', 'Rouge', 'Vert', 'Argent'];
+        $couleurs    = ['Blanc', 'Noir', 'Gris', 'Bleu', 'Rouge', 'Vert', 'Argent'];
+        $electriques = ['Zoe', 'Spring', 'Model 3', 'Model Y'];
 
         $users = $this->db->table('utilisateur')
             ->select('id_user, email_univ')
@@ -39,11 +40,13 @@ class VehiculeSeeder extends Seeder
             $nbVehicules = $faker->boolean(15) ? 2 : 1;
             for ($i = 0; $i < $nbVehicules; $i++) {
                 $marque = $faker->randomKey($modeles);
+                $modele = $faker->randomElement($modeles[$marque]);
                 $this->db->table('vehicule')->insert([
                     'marque'    => $marque,
-                    'modele'    => $faker->randomElement($modeles[$marque]),
+                    'modele'    => $modele,
                     'couleur'   => $faker->randomElement($couleurs),
                     'nb_places' => $faker->numberBetween(2, 4),
+                    'moteur'    => in_array($modele, $electriques, true) ? 'electrique' : $faker->randomElement(['thermique', 'thermique', 'hybride']),
                     'id_user'   => $u['id_user'],
                 ]);
             }
