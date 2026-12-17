@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use CodeIgniter\Entity\Cast\CastInterface;
 use CodeIgniter\Model;
 
 class TrajetModel extends Model
@@ -26,14 +27,22 @@ class TrajetModel extends Model
         'statut_trajet',
         'id_conducteur',
         'id_vehicule',
-        'id_pref'
+        'id_pref',
     ];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
 
-    protected array $casts = [];
-    protected array $castHandlers = [];
+    protected array $casts = [
+        'lat_depart'                  => 'float',
+        'long_depart'                 => 'float',
+        'lat_arrivee'                 => 'float',
+        'long_arrivee'                => 'float',
+        'date_heure_depart_estime'    => 'datetime',
+        'date_heure_arrivee_estime'   => 'datetime',
+        'prix_par_place'              => 'float',
+        'nb_places_proposees'         => 'integer',
+    ];
 
     // Dates
     protected $useTimestamps = false;
@@ -59,7 +68,8 @@ class TrajetModel extends Model
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
 
-    public function ajouter(array $data)
+    /** @param array<string, mixed> $data */
+    public function ajouter(array $data): int|string|bool
     {
         return $this->insert($data);
     }

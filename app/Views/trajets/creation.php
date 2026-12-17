@@ -31,13 +31,16 @@
     <?php echo form_label('Prix par place', 'price'); ?>					<br>
     <?php echo form_input([ 'name' => 'price', 'type' => 'number']); ?>		<br>
 	
-	<?php foreach ($prefs as $valeur => $nom): ?>
-		<?php echo form_checkbox($valeur); ?>
-    	<?php echo form_label($nom, $valeur); ?><br>
-	<?php endforeach; ?>
-	<br>
+    <?php if (isset($prefs)): ?>
+        <?php foreach ($prefs as $valeur => $nom): ?>
+            <?php echo form_checkbox($valeur); ?>
+            <?php echo form_label($nom, $valeur); ?><br>
+        <?php endforeach; ?>
+    <?php endif; ?>
+
+    <br>
     <?php echo form_submit("submit", "Suivant"); ?>
-    
+            
     <?php echo form_close(); ?>
 </body>
 </html>

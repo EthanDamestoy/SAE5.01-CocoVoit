@@ -2,21 +2,17 @@
 
 namespace App\Controllers;
 
-use App\Models\TrajetModel;
+use CodeIgniter\HTTP\RedirectResponse;
 use App\Services\TrajetsService;
-use \CodeIgniter\I18n\Time;
+use CodeIgniter\I18n\Time;
 
 class Trajets extends BaseController
 {
-    private TrajetModel $trajetModel;
-    
     public function __construct()
     {
-        $this->trajetModel = new TrajetModel();
-        
         helper('form');
     }
-    
+
     public function index(): string
     {
         return view('trajets/creation', [
@@ -29,11 +25,11 @@ class Trajets extends BaseController
                 "climatisation" => "Climatisation",
                 "max_2h" => "Max. 2h à l'arrière",
                 "acces_pmr" => "Accessible PMR",
-            ]
+            ],
         ]);
     }
-    
-    public function validateTrajet()
+
+    public function validateTrajet(): RedirectResponse|string
     {
         $donnees = [
             'depart' => 'min_length[3]|max_length[150]|required',
@@ -42,11 +38,10 @@ class Trajets extends BaseController
             'heure_depart' => 'required',
             'heure_arrivee' => 'required',
             'places' => 'greater_than[1]|required',
-            'price' => 'greater_than[0]|required'
+            'price' => 'greater_than[0]|required',
         ];
 
-        if (!$this->validate($donnees))
-        {
+        if (!$this->validate($donnees)) {
             return $this->index();
         }
 
@@ -56,8 +51,7 @@ class Trajets extends BaseController
         $geoDepart = TrajetsService::Geocodage($depart);
         $geoArrivee = TrajetsService::Geocodage($arrivee);
 
-        if (empty($geoDepart['features']) || empty($geoArrivee['features']))
-        {
+        if (empty($geoDepart['features']) || empty($geoArrivee['features'])) {
             return $this->index();
         }
 
@@ -88,11 +82,10 @@ class Trajets extends BaseController
             1
         );
 
-        if ($id === false)
-        {
+        if ($id === false) {
             return $this->index();
         }
 
-        return redirect()->to('/trajets')->with('success', 'Trajet ajouté !');
+        return $this->index();
     }
 }
