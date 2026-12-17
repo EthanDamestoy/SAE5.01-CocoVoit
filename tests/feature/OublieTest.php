@@ -1,5 +1,6 @@
 <?php
 
+use App\Constantes\Notif;
 use App\Models\PreferenceModel;
 use App\Models\UtilisateurModel;
 use CodeIgniter\Test\CIUnitTestCase;
@@ -56,8 +57,8 @@ final class OublieTest extends CIUnitTestCase
     {
         $chemin = $this->demanderLien();
 
-        $this->changer($chemin, 'faible')->assertSee('au moins 8 caractères', 'p[role=alert]');
-        $this->changer($chemin, 'Nouveaumdp1', 'Autremdp1')->assertSee('différents', 'p[role=alert]');
+        $this->changer($chemin, 'faible')->assertSee('au moins 8 caractères', 'div[role=alert]');
+        $this->changer($chemin, 'Nouveaumdp1', 'Autremdp1')->assertSee('différents', 'div[role=alert]');
         $this->assertTrue($this->motDePasseEst('Motdepasse1'));
 
         $this->changer($chemin, 'Nouveaumdp1')->assertRedirectTo('connexion');
@@ -79,10 +80,10 @@ final class OublieTest extends CIUnitTestCase
     public function testReponseIdentiqueSansCompteVerifie(): void
     {
         $this->modifier(['est_verifie' => false]);
-        $message = 'Si un compte existe avec cette adresse, un lien de réinitialisation vient d\'être envoyé.';
+        $message = lang('Oublie.lienEnvoye');
 
         foreach ([self::ADRESSE, 'inconnu@etu.univ-lehavre.fr'] as $adresse) {
-            $this->poster('oublie', ['email_univ' => $adresse])->assertSessionHas('message', $message);
+            $this->poster('oublie', ['email_univ' => $adresse])->assertSessionHas(Notif::INFO, $message);
         }
 
         $this->assertEmpty(service('email')->archive);
@@ -95,7 +96,7 @@ final class OublieTest extends CIUnitTestCase
         }
 
         $this->poster('oublie', ['email_univ' => self::ADRESSE])
-            ->assertSessionHas('message', 'Trop de demandes, réessaie plus tard.');
+            ->assertSessionHas(Notif::ERREUR, lang('Oublie.tropDeDemandes'));
     }
 
     private function demanderLien(): string

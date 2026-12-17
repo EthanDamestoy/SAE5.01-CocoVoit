@@ -1,5 +1,6 @@
 <?php
 
+use App\Constantes\Notif;
 use App\Models\MessageModel;
 use App\Models\PreferenceModel;
 use App\Models\UtilisateurModel;
@@ -86,8 +87,8 @@ final class MessagesTest extends CIUnitTestCase
 
     public function testMessageVideOuTropLongRefuse(): void
     {
-        $this->envoyer($this->passager, "  \r\n ")->assertSessionHas('error');
-        $this->envoyer($this->passager, str_repeat('é', MessageModel::LONGUEUR_MAX + 1))->assertSessionHas('error');
+        $this->envoyer($this->passager, "  \r\n ")->assertSessionHas(Notif::ERREUR);
+        $this->envoyer($this->passager, str_repeat('é', MessageModel::LONGUEUR_MAX + 1))->assertSessionHas(Notif::ERREUR);
         $this->seeNumRecords(0, 'message', ['id_trajet' => $this->trajet]);
 
         $this->envoyer($this->passager, str_repeat('é', MessageModel::LONGUEUR_MAX - 2) . "\r\né");

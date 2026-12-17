@@ -8,20 +8,20 @@ $moteurs    = VehiculeModel::MOTEURS;
 
 $couleur      = old('couleur', $vehicule['couleur'] ?? 'Blanc');
 $autreCouleur = ! isset($couleurs[$couleur]);
-$moteur       = old('moteur', $vehicule['moteur'] ?? 'thermique');
+$moteur       = old('moteur', $vehicule['moteur'] ?? VehiculeModel::MOTEUR_DEFAUT);
 $p            = esc($prefix, 'attr');
 ?>
 <div class="row g-3">
     <div class="col-sm-6">
         <label class="form-label" for="<?= $p ?>-marque">Marque</label>
-        <input class="form-control" type="text" id="<?= $p ?>-marque" name="marque" maxlength="50" required value="<?= esc(old('marque', $vehicule['marque'] ?? '')) ?>">
+        <input class="form-control" type="text" id="<?= $p ?>-marque" name="marque" maxlength="<?= VehiculeModel::NOM_MAX ?>" required value="<?= esc(old('marque', $vehicule['marque'] ?? '')) ?>">
     </div>
     <div class="col-sm-6">
         <label class="form-label" for="<?= $p ?>-modele">Modèle</label>
-        <input class="form-control" type="text" id="<?= $p ?>-modele" name="modele" maxlength="50" required value="<?= esc(old('modele', $vehicule['modele'] ?? '')) ?>">
+        <input class="form-control" type="text" id="<?= $p ?>-modele" name="modele" maxlength="<?= VehiculeModel::NOM_MAX ?>" required value="<?= esc(old('modele', $vehicule['modele'] ?? '')) ?>">
     </div>
 
-    <fieldset class="col-12 js-choix-couleur">
+    <fieldset class="col-12 js-choix-couleur" data-autre="<?= VehiculeModel::COULEUR_AUTRE ?>">
         <legend class="form-label fs-6">Couleur</legend>
         <div class="d-flex flex-wrap gap-2">
             <?php foreach ($couleurs as $nom => $code): ?>
@@ -30,10 +30,10 @@ $p            = esc($prefix, 'attr');
                     <span class="rounded-circle border d-inline-block" style="width: .9rem; height: .9rem; background: <?= $code ?>"></span><?= $nom ?>
                 </label>
             <?php endforeach ?>
-            <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-autre" value="Autre" autocomplete="off" <?= $autreCouleur ? 'checked' : '' ?>>
+            <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-autre" value="<?= VehiculeModel::COULEUR_AUTRE ?>" autocomplete="off" <?= $autreCouleur ? 'checked' : '' ?>>
             <label class="btn btn-sm btn-outline-secondary rounded-pill" for="<?= $p ?>-couleur-autre">Autre</label>
         </div>
-        <input class="form-control mt-2 couleur-autre<?= $autreCouleur ? '' : ' d-none' ?>" type="text" name="couleur_autre" maxlength="30" placeholder="Précisez la couleur" aria-label="Autre couleur"
+        <input class="form-control mt-2 couleur-autre<?= $autreCouleur ? '' : ' d-none' ?>" type="text" name="couleur_autre" maxlength="<?= VehiculeModel::COULEUR_MAX ?>" placeholder="Précisez la couleur" aria-label="Autre couleur"
                value="<?= $autreCouleur ? esc($couleur) : '' ?>">
     </fieldset>
 
@@ -53,6 +53,6 @@ $p            = esc($prefix, 'attr');
 
     <div class="col-sm-6">
         <label class="form-label" for="<?= $p ?>-nb_places">Places passagers</label>
-        <input class="form-control" type="number" id="<?= $p ?>-nb_places" name="nb_places" min="1" max="8" required value="<?= esc(old('nb_places', $vehicule['nb_places'] ?? 4)) ?>">
+        <input class="form-control" type="number" id="<?= $p ?>-nb_places" name="nb_places" min="1" max="<?= VehiculeModel::PLACES_MAX ?>" required value="<?= esc(old('nb_places', $vehicule['nb_places'] ?? 4)) ?>">
     </div>
 </div>

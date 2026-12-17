@@ -2,6 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Constantes\CleSession;
+use App\Constantes\Notif;
+use App\Constantes\Page;
 use App\Models\MessageModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
@@ -50,18 +53,18 @@ class Messages extends BaseController
     public function envoyer(string $idTrajet): RedirectResponse
     {
         $trajet = $this->trajet($idTrajet);
-        $retour = 'messages/trajet/' . $trajet['id_trajet'];
+        $retour = Page::DISCUSSION . $trajet['id_trajet'];
 
         // Le navigateur envoie \r\n mais compte un seul caractère par saut de ligne
         $contenu = trim(str_replace("\r\n", "\n", $this->champ('contenu')));
 
         if ($contenu === '') {
-            return redirect()->to($retour)->with('error', 'Écris un message avant de l\'envoyer.');
+            return redirect()->to($retour)->with(Notif::ERREUR, lang('Messages.vide'));
         }
 
         if (mb_strlen($contenu) > MessageModel::LONGUEUR_MAX) {
             return redirect()->to($retour)->withInput()
-                ->with('error', 'Ton message ne doit pas dépasser ' . MessageModel::LONGUEUR_MAX . ' caractères.');
+                ->with(Notif::ERREUR, lang('Messages.tropLong', ['max' => MessageModel::LONGUEUR_MAX]));
         }
 
         model(MessageModel::class)->insert([
@@ -86,11 +89,11 @@ class Messages extends BaseController
             ? null
             : model(MessageModel::class)->discussion((int) $idTrajet, $this->idUser());
 
-        return $trajet ?? throw PageNotFoundException::forPageNotFound('Discussion introuvable.');
+        return $trajet ?? throw PageNotFoundException::forPageNotFound(lang('Messages.introuvable'));
     }
 
     private function idUser(): int
     {
-        return (int) session('id_user');
+        return (int) session(CleSession::ID_USER);
     }
 }

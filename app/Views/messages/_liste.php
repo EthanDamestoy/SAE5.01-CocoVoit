@@ -23,7 +23,7 @@ $fuseau = new DateTimeZone('Europe/Paris');
                 <?= $date->format('d/m/Y H:i') ?>
             </div>
             <?php if ($m['est_censure']): ?>
-                <div class="rounded-3 px-3 py-2 border text-body-secondary fst-italic">Message supprimé par la modération</div>
+                <div class="rounded-3 px-3 py-2 border text-body-secondary fst-italic"><?= lang('Messages.censure') ?></div>
             <?php else: ?>
                 <div class="chat-texte rounded-3 px-3 py-2 <?= $deMoi ? 'bg-primary text-white' : 'bg-light border' ?>"><?= esc($m['contenu']) ?></div>
             <?php endif ?>

@@ -2,6 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Constantes\CleSession;
+use App\Constantes\Notif;
+use App\Constantes\Page;
 use App\Models\UtilisateurModel;
 use CodeIgniter\HTTP\RedirectResponse;
 
@@ -20,7 +23,7 @@ class Connexion extends BaseController
         $utilisateur = (new UtilisateurModel())->where('email_univ', $adresse)->first();
 
         if (! is_array($utilisateur) || ! password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
-            return $this->refuser('Adresse ou mot de passe incorrect.');
+            return $this->refuser(lang('Connexion.identifiantsIncorrects'));
         }
 
         return $this->ouvrirSession($utilisateur);
@@ -28,10 +31,10 @@ class Connexion extends BaseController
 
     public function deconnecter(): RedirectResponse
     {
-        session()->remove(['id_user', 'id_code', 'utilisateur']);
+        session()->remove([CleSession::ID_USER, CleSession::ID_CODE, CleSession::UTILISATEUR]);
         session()->regenerate(true);
 
-        return redirect()->to('connexion')->with('message', 'Tu es déconnecté.');
+        return redirect()->to(Page::CONNEXION)->with(Notif::SUCCES, lang('Connexion.deconnecte'));
     }
 
     /**
@@ -42,21 +45,21 @@ class Connexion extends BaseController
     private function ouvrirSession(array $utilisateur): RedirectResponse
     {
         if ($utilisateur['est_bloque']) {
-            return $this->refuser('Ton compte est bloqué.');
+            return $this->refuser(lang('Connexion.compteBloque'));
         }
 
         if (! $utilisateur['est_verifie']) {
-            return $this->refuser('Ton adresse n\'est pas vérifiée : refais l\'inscription pour recevoir un code.');
+            return $this->refuser(lang('Connexion.adresseNonVerifiee'));
         }
 
         session()->regenerate(true); // évite la fixation de session
-        session()->set('id_user', (int) $utilisateur['id_user']);
+        session()->set(CleSession::ID_USER, (int) $utilisateur['id_user']);
 
-        return redirect()->to('/');
+        return redirect()->to(Page::ACCUEIL);
     }
 
     private function refuser(string $message): RedirectResponse
     {
-        return redirect()->to('connexion')->with('message', $message);
+        return redirect()->to(Page::CONNEXION)->with(Notif::ERREUR, $message);
     }
 }

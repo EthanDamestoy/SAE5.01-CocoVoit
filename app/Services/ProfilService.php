@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Constantes\StatutReservation;
+use App\Constantes\StatutTrajet;
 use App\Models\VehiculeModel;
 use CodeIgniter\Database\BaseConnection;
 
@@ -180,13 +182,13 @@ final class ProfilService
             'note_moyenne'       => isset($note['moyenne']) ? round((float) $note['moyenne'], 1) : null,
             'trajets_conducteur' => $this->db->table('trajet')
                 ->where('id_conducteur', $idUser)
-                ->where('statut_trajet', 'termine')
+                ->where('statut_trajet', StatutTrajet::TERMINE)
                 ->countAllResults(),
             'trajets_passager'   => $this->db->table('reservation')
                 ->join('trajet', 'trajet.id_trajet = reservation.id_trajet')
                 ->where('reservation.id_passager', $idUser)
-                ->where('reservation.statut_reservation', 'acceptee')
-                ->where('trajet.statut_trajet', 'termine')
+                ->where('reservation.statut_reservation', StatutReservation::ACCEPTEE)
+                ->where('trajet.statut_trajet', StatutTrajet::TERMINE)
                 ->countAllResults(),
         ];
     }
@@ -234,7 +236,7 @@ final class ProfilService
             'modele'    => trim((string) ($data['modele'] ?? '')),
             'couleur'   => trim((string) ($data['couleur'] ?? '')),
             'nb_places' => (int) ($data['nb_places'] ?? 0),
-            'moteur'    => (string) ($data['moteur'] ?? 'thermique'),
+            'moteur'    => (string) ($data['moteur'] ?? VehiculeModel::MOTEUR_DEFAUT),
         ];
     }
 

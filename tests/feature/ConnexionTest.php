@@ -1,5 +1,6 @@
 <?php
 
+use App\Constantes\Notif;
 use App\Models\PreferenceModel;
 use App\Models\UtilisateurModel;
 use CodeIgniter\Test\CIUnitTestCase;
@@ -61,17 +62,17 @@ final class ConnexionTest extends CIUnitTestCase
 
     public function testMauvaisIdentifiantsDonnentLeMemeMessage(): void
     {
-        $message = 'Adresse ou mot de passe incorrect.';
+        $message = lang('Connexion.identifiantsIncorrects');
 
-        $this->connecter('Mauvais')->assertSessionHas('message', $message);
-        $this->connecter('Mauvais', 'inconnu@etu.univ-lehavre.fr')->assertSessionHas('message', $message);
+        $this->connecter('Mauvais')->assertSessionHas(Notif::ERREUR, $message);
+        $this->connecter('Mauvais', 'inconnu@etu.univ-lehavre.fr')->assertSessionHas(Notif::ERREUR, $message);
         $this->assertNull(session('id_user'));
     }
 
     public function testCompteBloqueOuNonVerifieRefuse(): void
     {
         $this->modifier(['est_bloque' => true]);
-        $this->connecter()->assertSessionHas('message', 'Ton compte est bloqué.');
+        $this->connecter()->assertSessionHas(Notif::ERREUR, lang('Connexion.compteBloque'));
         $this->assertNull(session('id_user'));
 
         $this->modifier(['est_bloque' => false, 'est_verifie' => false]);

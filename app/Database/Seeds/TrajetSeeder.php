@@ -2,12 +2,12 @@
 
 namespace App\Database\Seeds;
 
+use App\Constantes\StatutTrajet;
 use CodeIgniter\Database\Seeder;
 use Faker\Factory;
 
 class TrajetSeeder extends Seeder
 {
-    /** Lieux de test : [libellé, latitude, longitude] */
     public const LIEUX = [
         ['Campus universitaire - Parking principal', 49.495700, 0.107900],
         ['Gare SNCF',                                49.492500, 0.125300],
@@ -42,7 +42,6 @@ class TrajetSeeder extends Seeder
             $v = $faker->randomElement($vehicules);
             [$dep, $arr] = $faker->randomElements(self::LIEUX, 2);
 
-            // ~40% passés, ~60% à venir
             $passe  = $faker->boolean(40);
             $depart = $passe
                 ? $faker->dateTimeBetween('-3 months', '-1 day')
@@ -54,9 +53,9 @@ class TrajetSeeder extends Seeder
             $arrivee    = (clone $depart)->modify("+{$dureeMin} minutes");
 
             if ($passe) {
-                $statut = $faker->boolean(90) ? 'termine' : 'annule';
+                $statut = $faker->boolean(90) ? StatutTrajet::TERMINE : StatutTrajet::ANNULE;
             } else {
-                $statut = $faker->boolean(92) ? 'a_venir' : 'annule';
+                $statut = $faker->boolean(92) ? StatutTrajet::A_VENIR : StatutTrajet::ANNULE;
             }
 
             $this->db->table('trajet')->insert([

@@ -15,6 +15,6 @@ class AdminFilter extends ConnecteFilter
             return null;
         }
 
-        return service('response')->setStatusCode(403)->setBody('Accès réservé aux administrateurs.');
+        return service('response')->setStatusCode(403)->setBody(lang('Connexion.adminRequis'));
     }
 }
