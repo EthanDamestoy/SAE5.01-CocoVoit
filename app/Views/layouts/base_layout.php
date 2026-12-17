@@ -1,6 +1,7 @@
 <?php
 $pageAccueil = url_is('/');
 $pageTrajets = url_is('trajets*');
+$pageMessages = url_is('messages*');
 $pageProfil  = url_is('profil*');
 
 $ongletProfil = match (true) {
@@ -25,7 +26,7 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= esc($titre ?? 'Covoit IUT') ?></title>
+    <title><?= esc($titre ?? 'Cocovoit') ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="<?= base_url('css/covoit.css') ?>" rel="stylesheet">
@@ -36,7 +37,7 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
     <div class="row min-vh-100">
         <aside class="col-lg-3 col-xl-2 d-none d-lg-flex flex-column bg-white border-end p-3 position-sticky top-0 vh-100" aria-label="Navigation principale">
             <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2 border-bottom pb-3 mb-3" href="<?= site_url('/') ?>">
-                <i class="bi bi-car-front-fill" aria-hidden="true"></i>Covoit IUT
+                <img src="<?= base_url('img/favicon.svg') ?>" alt="Logo de Cocovoit"> Cocovoit
             </a>
             <nav class="nav nav-pills flex-column gap-1" aria-label="Navigation générale">
                 <a class="nav-link d-flex align-items-center gap-2<?= $pageAccueil ? ' active' : ' text-body-secondary' ?>" href="<?= site_url('/') ?>"<?= $pageAccueil ? ' aria-current="page"' : '' ?>>
@@ -44,6 +45,9 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
                 </a>
                 <a class="nav-link d-flex align-items-center gap-2<?= $pageTrajets ? ' active' : ' text-body-secondary' ?>" href="<?= site_url('trajets') ?>"<?= $pageTrajets ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-list-ul" aria-hidden="true"></i>Mes trajets
+                </a>
+                <a class="nav-link d-flex align-items-center gap-2<?= $pageMessages ? ' active' : ' text-body-secondary' ?>" href="<?= site_url('messages') ?>"<?= $pageMessages ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-chat-dots" aria-hidden="true"></i>Messages
                 </a>
             </nav>
             <?php if ($pageProfil): ?>
@@ -79,7 +83,7 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
 
         <main class="col-12 col-lg-9 col-xl-10 px-3 px-lg-4 py-4">
             <nav class="navbar navbar-expand-lg navbar-dark bg-primary d-lg-none mb-4" aria-label="Navigation principale">
-                <a class="navbar-brand fw-bold" href="<?= site_url('/') ?>">Covoit IUT</a>
+                <a class="navbar-brand fw-bold" href="<?= site_url('/') ?>">Cocovoit</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-mobile" aria-controls="nav-mobile" aria-expanded="false" aria-label="Menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -87,6 +91,7 @@ $initiales  = mb_strtoupper(mb_substr($prenom, 0, 1) . mb_substr($nom, 0, 1)) ?:
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item"><a class="nav-link<?= $pageAccueil ? ' active' : '' ?>" href="<?= site_url('/') ?>">Accueil</a></li>
                         <li class="nav-item"><a class="nav-link<?= $pageTrajets ? ' active' : '' ?>" href="<?= site_url('trajets') ?>">Mes trajets</a></li>
+                        <li class="nav-item"><a class="nav-link<?= $pageMessages ? ' active' : '' ?>" href="<?= site_url('messages') ?>">Messages</a></li>
                         <li class="nav-item"><a class="nav-link<?= $pageProfil ? ' active' : '' ?>" href="<?= site_url('profil') ?>">Mon profil</a></li>
                     </ul>
                     <form action="<?= site_url('deconnexion') ?>" method="post" class="mt-2 mt-lg-0">

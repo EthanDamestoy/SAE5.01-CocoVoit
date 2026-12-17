@@ -57,6 +57,23 @@
     border-color: var(--covoit-vert);
 }
 
+.chat-fil
+{
+    height: 55vh;
+    overflow-y: auto;
+}
+
+.chat-message
+{
+    max-width: 75%;
+}
+
+.chat-texte
+{
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 .auth-illustration
 {
     background: linear-gradient(160deg, var(--covoit-vert), var(--covoit-fonce));

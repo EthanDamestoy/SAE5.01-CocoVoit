@@ -26,6 +26,11 @@ $routes->post('deconnexion', 'Connexion::deconnecter', ['filter' => 'connecte'])
 $routes->get('/', 'Accueil::index', ['filter' => 'connecte']);
 $routes->get('trajets', 'Trajets::index', ['filter' => 'connecte']);
 
+$routes->get('messages', 'Messages::index', ['filter' => 'connecte']);
+$routes->get('messages/trajet/(:num)', 'Messages::discussion/$1', ['filter' => 'connecte']);
+$routes->post('messages/trajet/(:num)', 'Messages::envoyer/$1', ['filter' => 'connecte']);
+$routes->get('messages/trajet/(:num)/nouveaux', 'Messages::nouveaux/$1', ['filter' => 'connecte']);
+
 $routes->get('profil', 'Profil::index', ['filter' => 'connecte']);
 $routes->get('profil/edit', 'Profil::edit', ['filter' => 'connecte']);
 $routes->post('profil/update', 'Profil::update', ['filter' => 'connecte']);
