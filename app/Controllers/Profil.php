@@ -22,7 +22,7 @@ final class Profil extends BaseController
         'modele'    => 'required|max_length[50]',
         'couleur'   => 'required|max_length[30]',
         'nb_places' => 'required|is_natural_no_zero|less_than_equal_to[8]',
-        'moteur'    => 'required|in_list[electrique,thermique,hybride]', // clés de VehiculeModel::MOTEURS
+        'moteur'    => 'required|in_list[electrique,thermique,hybride]',
     ];
 
     private readonly ProfilService $profilService;
