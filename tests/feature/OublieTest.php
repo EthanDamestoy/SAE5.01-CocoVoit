@@ -27,7 +27,6 @@ final class OublieTest extends CIUnitTestCase
         parent::setUp();
 
         Services::resetSingle('throttler');
-        Services::resetSingle('email');
 
         $this->idUser = (int) (new UtilisateurModel())->insert([
             'nom'          => 'Oublie',
