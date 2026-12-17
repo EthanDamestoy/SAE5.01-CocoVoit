@@ -77,7 +77,7 @@ $avisVisibles = 3;
                             <span class="small text-body-secondary">Ton nom et ta photo sont masqués pour les autres passagers.</span>
                         </label>
                         <div class="form-check form-switch mb-0">
-                            <input class="form-check-input" type="checkbox" role="switch" id="mode-anonyme" name="est_anonyme" value="1" onchange="this.form.submit()" <?= $utilisateur['est_anonyme'] ? 'checked' : '' ?>>
+                            <input class="form-check-input js-envoi-auto" type="checkbox" role="switch" id="mode-anonyme" name="est_anonyme" value="1" <?= $utilisateur['est_anonyme'] ? 'checked' : '' ?>>
                         </div>
                     <?= form_close() ?>
                 </section>
@@ -106,7 +106,7 @@ $avisVisibles = 3;
                                     <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#vehicule-modifier-<?= (int) $v['id_vehicule'] ?>" aria-label="Modifier <?= esc($v['marque'] . ' ' . $v['modele'], 'attr') ?>">
                                         <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </button>
-                                    <?= form_open('profil/vehicules/supprimer/' . (int) $v['id_vehicule'], ['class' => 'd-inline', 'onsubmit' => "return confirm('Supprimer ce véhicule ?')"]) ?>
+                                    <?= form_open('profil/vehicules/supprimer/' . (int) $v['id_vehicule'], ['class' => 'd-inline', 'data-confirmation' => 'Supprimer ce véhicule ?']) ?>
                                         <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Supprimer <?= esc($v['marque'] . ' ' . $v['modele'], 'attr') ?>">
                                             <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
@@ -337,22 +337,3 @@ $avisVisibles = 3;
 </div>
 <?= $this->endSection() ?>
 
-<?= $this->section('scripts') ?>
-<script>
-    // Onglet à afficher selon l'ancre (#compte), et ancre mise à jour au changement d'onglet
-    const afficherOnglet = () => {
-        const onglet = location.hash && document.querySelector('[data-bs-target="' + location.hash + '"]');
-        if (onglet) {
-            bootstrap.Tab.getOrCreateInstance(onglet).show();
-        }
-    };
-    afficherOnglet();
-    window.addEventListener('hashchange', afficherOnglet);
-    document.querySelectorAll('[data-bs-toggle="pill"]').forEach((bouton) => {
-        bouton.addEventListener('shown.bs.tab', () => history.replaceState(null, '', bouton.dataset.bsTarget));
-    });
-</script>
-<?php if ($modal = session()->getFlashdata('modal')): ?>
-    <script>bootstrap.Modal.getOrCreateInstance(document.getElementById(<?= json_encode($modal) ?>))?.show()</script>
-<?php endif ?>
-<?= $this->endSection() ?>

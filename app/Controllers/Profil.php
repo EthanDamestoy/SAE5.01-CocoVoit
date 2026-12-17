@@ -13,6 +13,10 @@ final class Profil extends BaseController
 {
     protected $helpers = ['form', 'html'];
 
+    private const PAGE_CONNEXION = '/connexion';
+    private const PAGE_PROFIL    = '/profil';
+    private const PAGE_COMPTE    = '/profil#compte';
+
     private const REGLES_VEHICULE = [
         'marque'    => 'required|max_length[50]',
         'modele'    => 'required|max_length[50]',
@@ -33,13 +37,13 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour consulter votre profil.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         $profil = $this->profilService->findById($idUser);
 
         if ($profil === null) {
-            return $this->errorResponse('Profil introuvable.', 404);
+            return $this->errorResponse(lang('Profil.introuvable'), 404);
         }
 
         return view('profil/profil', [
@@ -56,11 +60,11 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour modifier votre profil.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         if (! $this->validate(['photo' => 'is_image[photo]|mime_in[photo,image/jpeg,image/png,image/webp]|max_size[photo,2048]'])) {
-            return redirect()->to('/profil')->with('errors', $this->validator->getErrors())->with('modal', 'photo-modifier');
+            return redirect()->to(self::PAGE_PROFIL)->with('errors', $this->validator->getErrors())->with('modal', 'photo-modifier');
         }
 
         $fichier = $this->request->getFile('photo');
@@ -70,14 +74,14 @@ final class Profil extends BaseController
         } elseif ($this->request->getPost('retirer_photo')) {
             $photo = null;
         } else {
-            return redirect()->to('/profil');
+            return redirect()->to(self::PAGE_PROFIL);
         }
 
         if (! $this->profilService->setPhoto($idUser, $photo)) {
-            return redirect()->to('/profil')->with('error', 'Impossible de modifier la photo.');
+            return redirect()->to(self::PAGE_PROFIL)->with('error', lang('Profil.photoErreur'));
         }
 
-        return redirect()->to('/profil')->with('success', $photo === null ? 'Photo retirée.' : 'Photo mise à jour.');
+        return redirect()->to(self::PAGE_PROFIL)->with('success', lang($photo === null ? 'Profil.photoRetiree' : 'Profil.photoModifiee'));
     }
 
     public function preferences(): RedirectResponse
@@ -85,14 +89,14 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour modifier vos préférences.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         if (! $this->profilService->updatePreferences($idUser, (array) $this->request->getPost())) {
-            return redirect()->to('/profil')->with('error', 'Impossible de modifier les préférences.');
+            return redirect()->to(self::PAGE_PROFIL)->with('error', lang('Profil.preferencesErreur'));
         }
 
-        return redirect()->to('/profil')->with('success', 'Préférences mises à jour.');
+        return redirect()->to(self::PAGE_PROFIL)->with('success', lang('Profil.preferencesModifiees'));
     }
 
     public function basculerAnonyme(): RedirectResponse
@@ -100,16 +104,16 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour modifier votre profil.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         $anonyme = (bool) $this->request->getPost('est_anonyme');
 
         if (! $this->profilService->setAnonyme($idUser, $anonyme)) {
-            return redirect()->to('/profil')->with('error', 'Impossible de modifier le mode anonyme.');
+            return redirect()->to(self::PAGE_PROFIL)->with('error', lang('Profil.anonymeErreur'));
         }
 
-        return redirect()->to('/profil')->with('success', $anonyme ? 'Mode anonyme activé.' : 'Mode anonyme désactivé.');
+        return redirect()->to(self::PAGE_PROFIL)->with('success', lang($anonyme ? 'Profil.anonymeActive' : 'Profil.anonymeDesactive'));
     }
 
     public function modifierEmail(): RedirectResponse
@@ -117,18 +121,18 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour modifier votre profil.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         if (! $this->validate(['email_facultatif' => 'permit_empty|max_length[100]|valid_email'])) {
-            return redirect()->to('/profil#compte')->withInput()->with('errors', $this->validator->getErrors())->with('modal', 'email-modifier');
+            return redirect()->to(self::PAGE_COMPTE)->withInput()->with('errors', $this->validator->getErrors())->with('modal', 'email-modifier');
         }
 
         if (! $this->profilService->setEmailFacultatif($idUser, (string) $this->request->getPost('email_facultatif'))) {
-            return redirect()->to('/profil#compte')->with('error', "Impossible de modifier l'email secondaire.");
+            return redirect()->to(self::PAGE_COMPTE)->with('error', lang('Profil.emailErreur'));
         }
 
-        return redirect()->to('/profil#compte')->with('success', 'Email secondaire mis à jour.');
+        return redirect()->to(self::PAGE_COMPTE)->with('success', lang('Profil.emailModifie'));
     }
 
     public function changerMotDePasse(): RedirectResponse
@@ -136,7 +140,7 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour changer votre mot de passe.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         // Mêmes exigences qu'à l'inscription
@@ -145,18 +149,18 @@ final class Profil extends BaseController
             'nouveau_mot_de_passe' => [
                 'rules'  => 'required|min_length[8]|max_length[72]|regex_match[/\A(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)/su]',
                 'errors' => [
-                    'min_length'  => 'Le mot de passe doit faire au moins 8 caractères.',
-                    'regex_match' => 'Le mot de passe doit contenir une minuscule, une majuscule et un chiffre.',
+                    'min_length'  => lang('Profil.motDePasseTropCourt'),
+                    'regex_match' => lang('Profil.motDePasseFormat'),
                 ],
             ],
             'confirmation' => [
                 'rules'  => 'required|matches[nouveau_mot_de_passe]',
-                'errors' => ['matches' => 'La confirmation ne correspond pas au nouveau mot de passe.'],
+                'errors' => ['matches' => lang('Profil.confirmationDifferente')],
             ],
         ];
 
         if (! $this->validate($rules)) {
-            return redirect()->to('/profil#compte')->with('errors', $this->validator->getErrors())->with('modal', 'mot-de-passe');
+            return redirect()->to(self::PAGE_COMPTE)->with('errors', $this->validator->getErrors())->with('modal', 'mot-de-passe');
         }
 
         $change = $this->profilService->changerMotDePasse(
@@ -166,10 +170,10 @@ final class Profil extends BaseController
         );
 
         if (! $change) {
-            return redirect()->to('/profil#compte')->with('error', 'Mot de passe actuel incorrect.')->with('modal', 'mot-de-passe');
+            return redirect()->to(self::PAGE_COMPTE)->with('error', lang('Profil.motDePasseIncorrect'))->with('modal', 'mot-de-passe');
         }
 
-        return redirect()->to('/profil#compte')->with('success', 'Mot de passe modifié.');
+        return redirect()->to(self::PAGE_COMPTE)->with('success', lang('Profil.motDePasseModifie'));
     }
 
     public function vehicules(): ResponseInterface|string
@@ -177,7 +181,7 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour gérer vos véhicules.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         return view('profil/vehicules', ['vehicules' => $this->profilService->findVehicules($idUser)]);
@@ -188,7 +192,7 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour ajouter un véhicule.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         $vehicule = $this->vehiculeDuFormulaire();
@@ -198,10 +202,10 @@ final class Profil extends BaseController
         }
 
         if (! $this->profilService->ajouterVehicule($idUser, $vehicule)) {
-            return redirect()->back()->withInput()->with('error', "Impossible d'ajouter le véhicule.");
+            return redirect()->back()->withInput()->with('error', lang('Profil.vehiculeAjoutErreur'));
         }
 
-        return redirect()->back()->with('success', 'Véhicule ajouté.');
+        return redirect()->back()->with('success', lang('Profil.vehiculeAjoute'));
     }
 
     public function mettreAJourVehicule(string $id): RedirectResponse
@@ -209,13 +213,13 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour modifier un véhicule.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         $idVehicule = (int) $id;
 
         if (! $this->profilService->vehiculeAppartientA($idVehicule, $idUser)) {
-            return redirect()->back()->with('error', 'Véhicule introuvable.');
+            return redirect()->back()->with('error', lang('Profil.vehiculeIntrouvable'));
         }
 
         $vehicule = $this->vehiculeDuFormulaire();
@@ -225,10 +229,10 @@ final class Profil extends BaseController
         }
 
         if (! $this->profilService->modifierVehicule($idVehicule, $idUser, $vehicule)) {
-            return redirect()->back()->with('error', 'Impossible de modifier le véhicule.');
+            return redirect()->back()->with('error', lang('Profil.vehiculeModifErreur'));
         }
 
-        return redirect()->back()->with('success', 'Véhicule modifié.');
+        return redirect()->back()->with('success', lang('Profil.vehiculeModifie'));
     }
 
     public function supprimerVehicule(string $id): RedirectResponse
@@ -236,24 +240,24 @@ final class Profil extends BaseController
         $idUser = $this->getUserId();
 
         if ($idUser === null) {
-            return redirect()->to('/connexion')->with('error', 'Connectez-vous pour supprimer un véhicule.');
+            return redirect()->to(self::PAGE_CONNEXION)->with('error', lang('Profil.connexionRequise'));
         }
 
         $idVehicule = (int) $id;
 
         if (! $this->profilService->vehiculeAppartientA($idVehicule, $idUser)) {
-            return redirect()->back()->with('error', 'Véhicule introuvable.');
+            return redirect()->back()->with('error', lang('Profil.vehiculeIntrouvable'));
         }
 
         if ($this->profilService->vehiculeUtiliseDansTrajet($idVehicule)) {
-            return redirect()->back()->with('error', 'Ce véhicule est utilisé dans un trajet et ne peut pas être supprimé.');
+            return redirect()->back()->with('error', lang('Profil.vehiculeUtilise'));
         }
 
         if (! $this->profilService->supprimerVehicule($idVehicule, $idUser)) {
-            return redirect()->back()->with('error', 'Impossible de supprimer le véhicule.');
+            return redirect()->back()->with('error', lang('Profil.vehiculeSupprErreur'));
         }
 
-        return redirect()->back()->with('success', 'Véhicule supprimé.');
+        return redirect()->back()->with('success', lang('Profil.vehiculeSupprime'));
     }
 
     public function modifierVehicule(string $id): string

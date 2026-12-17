@@ -49,7 +49,7 @@
                             <td><?= (int) $v['nb_places'] ?></td>
                             <td class="text-end text-nowrap">
                                 <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#vehicule-modifier-<?= (int) $v['id_vehicule'] ?>" aria-label="Modifier <?= esc($v['marque'] . ' ' . $v['modele'], 'attr') ?>">Modifier</button>
-                                <?= form_open('profil/vehicules/supprimer/' . (int) $v['id_vehicule'], ['class' => 'd-inline', 'onsubmit' => "return confirm('Supprimer ce véhicule ?')"]) ?>
+                                <?= form_open('profil/vehicules/supprimer/' . (int) $v['id_vehicule'], ['class' => 'd-inline', 'data-confirmation' => 'Supprimer ce véhicule ?']) ?>
                                     <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
                                 <?= form_close() ?>
                             </td>

@@ -24,7 +24,7 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
     <link href="<?= base_url('css/covoit.css') ?>" rel="stylesheet">
     <link rel="icon" href="<?= base_url('favicon.ico') ?>">
 </head>
-<body class="bg-light">
+<body class="bg-light" data-modal-ouverte="<?= esc((string) session()->getFlashdata('modal'), 'attr') ?>">
 <div class="container-fluid">
     <div class="row min-vh-100">
         <aside class="col-lg-3 col-xl-2 d-none d-lg-flex flex-column bg-white border-end p-3 position-sticky top-0 vh-100" aria-label="Navigation principale">
@@ -100,6 +100,7 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
 <?= view('layouts/partials/_notifications') ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= base_url('js/covoit.js') ?>"></script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>

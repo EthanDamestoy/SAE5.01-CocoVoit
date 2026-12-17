@@ -21,18 +21,16 @@ $p            = esc($prefix, 'attr');
         <input class="form-control" type="text" id="<?= $p ?>-modele" name="modele" maxlength="50" required value="<?= esc(old('modele', $vehicule['modele'] ?? '')) ?>">
     </div>
 
-    <fieldset class="col-12">
+    <fieldset class="col-12 js-choix-couleur">
         <legend class="form-label fs-6">Couleur</legend>
         <div class="d-flex flex-wrap gap-2">
             <?php foreach ($couleurs as $nom => $code): ?>
-                <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-<?= $nom ?>" value="<?= $nom ?>" autocomplete="off" <?= $couleur === $nom ? 'checked' : '' ?>
-                       onchange="this.closest('fieldset').querySelector('.couleur-autre').classList.add('d-none')">
+                <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-<?= $nom ?>" value="<?= $nom ?>" autocomplete="off" <?= $couleur === $nom ? 'checked' : '' ?>>
                 <label class="btn btn-sm btn-outline-secondary rounded-pill d-inline-flex align-items-center gap-2" for="<?= $p ?>-couleur-<?= $nom ?>">
                     <span class="rounded-circle border d-inline-block" style="width: .9rem; height: .9rem; background: <?= $code ?>"></span><?= $nom ?>
                 </label>
             <?php endforeach ?>
-            <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-autre" value="Autre" autocomplete="off" <?= $autreCouleur ? 'checked' : '' ?>
-                   onchange="this.closest('fieldset').querySelector('.couleur-autre').classList.remove('d-none')">
+            <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-autre" value="Autre" autocomplete="off" <?= $autreCouleur ? 'checked' : '' ?>>
             <label class="btn btn-sm btn-outline-secondary rounded-pill" for="<?= $p ?>-couleur-autre">Autre</label>
         </div>
         <input class="form-control mt-2 couleur-autre<?= $autreCouleur ? '' : ' d-none' ?>" type="text" name="couleur_autre" maxlength="30" placeholder="Précisez la couleur" aria-label="Autre couleur"
