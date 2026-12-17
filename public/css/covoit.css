@@ -57,6 +57,17 @@
     border-color: var(--covoit-vert);
 }
 
+/* Flèche du menu du compte : retournée quand le menu est ouvert */
+.dropup .dropdown-toggle::after
+{
+    transition: transform 0.2s;
+}
+
+.dropup .dropdown-toggle.show::after
+{
+    transform: rotate(180deg);
+}
+
 .chat-fil
 {
     height: 55vh;
