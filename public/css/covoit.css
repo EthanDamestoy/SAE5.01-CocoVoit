@@ -177,3 +177,242 @@
     left: calc(0.25rem + 0.325rem - 1px);
     border-left: 2px dashed var(--bs-primary-border-subtle);
 }
+
+/* Recherche : carte en fond, barre de recherche et résultats flottants */
+.recherche
+{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.recherche-calque
+{
+    display: contents;
+}
+
+.recherche-barre { order: 1; }
+.recherche-carte { order: 2; height: 45vh; border-radius: var(--bs-border-radius-lg); }
+.recherche-panneau { order: 3; }
+
+@media (min-width: 992px)
+{
+    .recherche
+    {
+        position: relative;
+        height: 100vh;
+        padding: 0;
+    }
+
+    .recherche-carte
+    {
+        position: absolute;
+        inset: 0;
+        height: auto;
+        border-radius: 0;
+        z-index: 0;
+    }
+
+    .recherche-calque
+    {
+        position: absolute;
+        inset: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .recherche-barre,
+    .recherche-panneau
+    {
+        pointer-events: auto;
+    }
+
+    .recherche-panneau
+    {
+        width: 26rem;
+        min-height: 0;
+        flex: 0 1 auto;
+    }
+
+    .recherche-resultats
+    {
+        overflow-y: auto;
+    }
+}
+
+.recherche-barre,
+.recherche-panneau
+{
+    border: 0;
+    border-radius: 1rem;
+}
+
+.recherche-panneau
+{
+    background: #f6f5ef;
+}
+
+.recherche-champ
+{
+    max-width: 14rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--bs-primary-border-subtle);
+    border-radius: 0.5rem;
+    background-color: var(--bs-primary-bg-subtle);
+    color: var(--covoit-fonce);
+    font-weight: 600;
+}
+
+.recherche-champ:focus
+{
+    outline: 0;
+    border-color: var(--covoit-vert);
+    box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+.recherche-pastille
+{
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-bg: var(--bs-primary-bg-subtle);
+    --bs-btn-hover-border-color: var(--bs-primary-border-subtle);
+    --bs-btn-active-bg: var(--covoit-fonce);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-border-color: var(--covoit-fonce);
+    border-radius: 50rem;
+}
+
+.btn-check:checked + .recherche-pastille
+{
+    background-color: var(--covoit-fonce);
+    border-color: var(--covoit-fonce);
+    color: #fff;
+}
+
+.recherche-trajet
+{
+    border-radius: 0.75rem;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.recherche-trajet.est-survole
+{
+    border-color: var(--covoit-vert);
+    box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+.recherche-etat
+{
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.recherche-etat::before
+{
+    content: "● ";
+}
+
+.recherche-etat-succes  { background: var(--bs-primary-bg-subtle); color: var(--covoit-vert); }
+.recherche-etat-attente { background: #fbf1dc; color: #9a6b12; }
+.recherche-etat-refus   { background: var(--bs-secondary-bg); color: var(--bs-secondary-color); }
+
+.recherche-prix
+{
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgb(var(--bs-warning-rgb));
+    border-radius: 0.5rem;
+    background: rgba(var(--bs-warning-rgb), 0.35);
+    font-weight: 700;
+}
+
+/* Heures et lieux du trajet, reliés par un trait */
+.recherche-horaire li
+{
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 1.25rem;
+    white-space: nowrap;
+    align-items: baseline;
+}
+
+.recherche-horaire li:not(.recherche-duree)::after
+{
+    content: "";
+    position: absolute;
+    top: 0.45em;
+    left: calc(3.25rem + 0.35rem);
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 2px solid var(--covoit-vert);
+    border-radius: 50%;
+    background: var(--covoit-vert);
+}
+
+.recherche-horaire li:last-child::after
+{
+    background: #fff;
+}
+
+.recherche-duree
+{
+    min-height: 1.25rem;
+}
+
+.recherche-duree::before
+{
+    content: "";
+    position: absolute;
+    top: -0.6em;
+    bottom: -0.6em;
+    left: calc(3.25rem + 0.35rem + 0.275rem - 1px);
+    border-left: 2px solid var(--covoit-vert);
+}
+
+.recherche-carte .leaflet-tile-pane
+{
+    filter: saturate(0.5) brightness(1.04);
+}
+
+.recherche-jour::first-letter
+{
+    text-transform: uppercase;
+}
+
+/* Étiquette d'un trajet sur la carte : heure et prix */
+.marqueur-trajet
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.3rem 0.15rem 0.45rem;
+    border-radius: 50rem;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    color: var(--covoit-fonce);
+    font: 600 0.75rem/1.2 var(--bs-body-font-family);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+
+.marqueur-trajet b
+{
+    padding: 0.05rem 0.35rem;
+    border: 1px solid rgb(var(--bs-warning-rgb));
+    border-radius: 50rem;
+    background: rgba(var(--bs-warning-rgb), 0.35);
+}
+
+.marqueur-trajet.est-survole
+{
+    background: var(--covoit-fonce);
+    color: #fff;
+}
