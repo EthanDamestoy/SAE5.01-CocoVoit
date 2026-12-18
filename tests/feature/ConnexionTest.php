@@ -37,27 +37,27 @@ final class ConnexionTest extends CIUnitTestCase
         $this->modifier(['est_verifie' => true]);
     }
 
-    public function testAccueilEtTrajetsInaccessiblesSansCompte(): void
+    public function testTrajetsInaccessiblesSansCompte(): void
     {
-        foreach (['/', 'trajets'] as $chemin) {
+        foreach (['trajets', 'trajets/nouveau'] as $chemin) {
             $this->withSession([])->get($chemin)->assertRedirectTo('connexion');
         }
+        $this->withSession([])->get('/')->assertRedirectTo('trajets');
     }
 
     public function testConnexionPuisDeconnexion(): void
     {
-        $this->connecter()->assertRedirectTo('/');
+        $this->connecter()->assertRedirectTo('trajets');
         $this->assertSame($this->idUser, session('id_user'));
 
-        $this->withSession()->get('/')->assertSee('Voir les trajets');
-        $this->withSession()->get('trajets')->assertStatus(200);
+        $this->withSession()->get('trajets')->assertSee('Mes trajets');
         $this->assertSame('Test', session('utilisateur')['prenom']);
         $this->assertSame('Connexion', session('utilisateur')['nom']);
 
         $this->poster('deconnexion')->assertRedirectTo('connexion');
         $this->assertNull(session('id_user'));
         $this->assertNull(session('utilisateur'));
-        $this->withSession()->get('/')->assertRedirectTo('connexion');
+        $this->withSession()->get('trajets')->assertRedirectTo('connexion');
     }
 
     public function testMauvaisIdentifiantsDonnentLeMemeMessage(): void
@@ -85,7 +85,7 @@ final class ConnexionTest extends CIUnitTestCase
         $this->connecter();
         $this->modifier(['est_bloque' => true]);
 
-        $this->withSession()->get('/')->assertRedirectTo('connexion');
+        $this->withSession()->get('trajets')->assertRedirectTo('connexion');
         $this->assertNull(session('id_user'));
         $this->assertNull(session('utilisateur'));
     }

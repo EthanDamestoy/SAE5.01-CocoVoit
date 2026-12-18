@@ -2,7 +2,6 @@
 use App\Constantes\CleSession;
 use App\Constantes\Notif;
 
-$pageAccueil = url_is('/');
 $pageTrajets = url_is('trajets*');
 $pageMessages = url_is('messages*');
 $pageProfil  = url_is('profil*');
@@ -14,13 +13,8 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
 <!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?= view('layouts/partials/_head') ?>
     <title><?= esc($titre ?? 'Cocovoit') ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="<?= base_url('css/covoit.css') ?>" rel="stylesheet">
-    <link rel="icon" href="<?= base_url('favicon.ico') ?>">
 </head>
 <body class="bg-light" data-modal-ouverte="<?= esc((string) session()->getFlashdata(Notif::MODAL), 'attr') ?>">
 <div class="container-fluid">
@@ -30,9 +24,6 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
                 <img src="<?= base_url('img/favicon.svg') ?>" alt="Logo de Cocovoit"> Cocovoit
             </a>
             <nav class="nav nav-pills flex-column gap-1" aria-label="Navigation générale">
-                <a class="nav-link d-flex align-items-center gap-2<?= $pageAccueil ? ' active' : ' text-body-secondary' ?>" href="<?= site_url('/') ?>"<?= $pageAccueil ? ' aria-current="page"' : '' ?>>
-                    <i class="bi bi-house" aria-hidden="true"></i>Accueil
-                </a>
                 <a class="nav-link d-flex align-items-center gap-2<?= $pageTrajets ? ' active' : ' text-body-secondary' ?>" href="<?= site_url('trajets') ?>"<?= $pageTrajets ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-list-ul" aria-hidden="true"></i>Mes trajets
                 </a>
@@ -59,7 +50,6 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
                 </button>
                 <div class="collapse navbar-collapse" id="nav-mobile">
                     <ul class="navbar-nav me-auto">
-                        <li class="nav-item"><a class="nav-link<?= $pageAccueil ? ' active' : '' ?>" href="<?= site_url('/') ?>">Accueil</a></li>
                         <li class="nav-item"><a class="nav-link<?= $pageTrajets ? ' active' : '' ?>" href="<?= site_url('trajets') ?>">Mes trajets</a></li>
                         <li class="nav-item"><a class="nav-link<?= $pageMessages ? ' active' : '' ?>" href="<?= site_url('messages') ?>">Messages</a></li>
                         <li class="nav-item"><a class="nav-link<?= $pageProfil ? ' active' : '' ?>" href="<?= site_url('profil') ?>">Mon profil</a></li>
@@ -72,10 +62,9 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
     </div>
 </div>
 
-<?= view('layouts/partials/_notifications') ?>
+<?= view('layouts/partials/_notifications', ['erreurs' => $erreurs ?? []]) ?>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= base_url('js/covoit.js') ?>"></script>
+<?= view('layouts/partials/_scripts') ?>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>
