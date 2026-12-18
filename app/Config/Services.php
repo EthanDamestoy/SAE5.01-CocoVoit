@@ -3,7 +3,10 @@
 namespace Config;
 
 use CodeIgniter\Config\BaseService;
+use App\Services\CarteService;
+use App\Services\PaiementService;
 use App\Services\ProfilService;
+use App\Services\ReservationService;
 
 /**
  * Services Configuration file.
@@ -27,6 +30,33 @@ class Services extends BaseService
         }
 
         return new ProfilService();
+    }
+
+    public static function paiementService(bool $getShared = true): PaiementService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('paiementService');
+        }
+
+        return new PaiementService(config(Stripe::class));
+    }
+
+    public static function carteService(bool $getShared = true): CarteService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('carteService');
+        }
+
+        return new CarteService(static::paiementService());
+    }
+
+    public static function reservationService(bool $getShared = true): ReservationService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('reservationService');
+        }
+
+        return new ReservationService(static::paiementService());
     }
     /*
      * public static function example($getShared = true)

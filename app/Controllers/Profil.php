@@ -54,6 +54,7 @@ final class Profil extends BaseController
             'preferences' => $profil['preferences'],
             'avisRecus'   => $this->profilService->findAvisRecus($idUser),
             'stats'       => $this->profilService->statistiques($idUser),
+            'carte'       => Services::carteService()->carte($idUser),
         ]);
     }
 
@@ -177,8 +178,18 @@ final class Profil extends BaseController
             return redirect()->to(Page::CONNEXION)->with(Notif::INFO, lang('Connexion.requise'));
         }
 
+        $carte = Services::carteService()->carte($idUser);
+
         if (! $this->profilService->supprimerCompte($idUser, (string) $this->request->getPost('mot_de_passe'))) {
             return redirect()->to(Page::COMPTE)->with(Notif::ERREUR, lang('Profil.compteSupprErreur'))->with(Notif::MODAL, 'compte-supprimer');
+        }
+
+        if ($carte !== null) {
+            try {
+                Services::paiementService()->supprimerCarte($carte['id']);
+            } catch (\RuntimeException $e) {
+                log_message('error', 'Carte ' . $carte['id'] . ' non retirée chez Stripe : ' . $e->getMessage());
+            }
         }
 
         session()->remove([CleSession::ID_USER, CleSession::UTILISATEUR]);

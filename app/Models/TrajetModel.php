@@ -92,7 +92,7 @@ class TrajetModel extends Model
     public function duUtilisateur(int $idUser): array
     {
         return $this->formater($this->trajetsDetailles()
-            ->select('r.statut_reservation AS ma_reservation, r.nb_places_reservees AS mes_places')
+            ->select('r.id_reservation AS id_ma_reservation, r.statut_reservation AS ma_reservation, r.nb_places_reservees AS mes_places')
             ->join(
                 'reservation r',
                 'r.id_reservation = (SELECT MAX(id_reservation) FROM reservation'
@@ -107,6 +107,18 @@ class TrajetModel extends Model
             ->orderBy('t.date_heure_depart_estime')
             ->get()
             ->getResultArray());
+    }
+
+    /**
+     * Trajet à réserver, avec ses places restantes ; null s'il n'existe pas.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function pourReservation(int $idTrajet): ?array
+    {
+        $ligne = $this->trajetsDetailles()->where('t.id_trajet', $idTrajet)->get()->getRowArray();
+
+        return $ligne === null ? null : $this->formater([$ligne])[0];
     }
 
     /**

@@ -185,6 +185,37 @@ $avisVisibles = 3;
                         </li>
                     </ul>
                 </section>
+
+                <section class="card mt-3" id="carte">
+                    <div class="card-header bg-white">
+                        <h2 class="h6 mb-0">Paiement</h2>
+                    </div>
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <i class="bi bi-credit-card text-body-secondary" aria-hidden="true"></i>
+                        <div class="flex-grow-1">
+                            <?php if ($carte === null): ?>
+                                Carte bancaire
+                                <div class="small text-body-secondary">Aucune carte enregistrée</div>
+                            <?php else: ?>
+                                <?= esc(ucfirst($carte['marque'])) ?> •••• <?= esc($carte['fin']) ?>
+                                <div class="small text-body-secondary">Expire fin <?= esc($carte['expiration']) ?></div>
+                            <?php endif ?>
+                        </div>
+                        <?= form_open('profil/carte') ?>
+                            <button class="btn btn-sm btn-outline-primary" type="submit"><?= $carte === null ? 'Ajouter' : 'Remplacer' ?></button>
+                        <?= form_close() ?>
+                        <?php if ($carte !== null): ?>
+                            <?= form_open('profil/carte/supprimer', ['data-confirmation' => lang('Profil.carteConfirmation')]) ?>
+                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                    <i class="bi bi-trash" aria-hidden="true"></i><span class="visually-hidden">Supprimer la carte</span>
+                                </button>
+                            <?= form_close() ?>
+                        <?php endif ?>
+                    </div>
+                    <div class="card-footer bg-white small text-body-secondary">
+                        La carte est saisie et conservée par Stripe : CocoVoit n'en garde que les 4 derniers chiffres.
+                    </div>
+                </section>
             </div>
 
             <div class="col-lg-4">

@@ -28,6 +28,11 @@ $routes->get('trajets', 'Trajets::index', ['filter' => 'connecte']);
 $routes->get('trajets/nouveau', 'Trajets::nouveau', ['filter' => 'connecte']);
 $routes->post('trajets/nouveau', 'Trajets::creer', ['filter' => 'connecte']);
 
+$routes->post('trajets/(:num)/reserver', 'Reservations::reserver/$1', ['filter' => 'connecte']);
+$routes->get('paiement/succes', 'Reservations::paiementReussi', ['filter' => 'connecte']);
+$routes->get('paiement/annule', 'Reservations::paiementAnnule', ['filter' => 'connecte']);
+$routes->post('reservations/(:num)/annuler', 'Reservations::annuler/$1', ['filter' => 'connecte']);
+
 $routes->get('messages', 'Messages::index', ['filter' => 'connecte']);
 $routes->get('messages/trajet/(:num)', 'Messages::discussion/$1', ['filter' => 'connecte']);
 $routes->post('messages/trajet/(:num)', 'Messages::envoyer/$1', ['filter' => 'connecte']);
@@ -39,6 +44,9 @@ $routes->post('profil/preferences', 'Profil::preferences', ['filter' => 'connect
 $routes->post('profil/email', 'Profil::modifierEmail', ['filter' => 'connecte']);
 $routes->post('profil/mot-de-passe', 'Profil::changerMotDePasse', ['filter' => 'connecte']);
 $routes->post('profil/supprimer', 'Profil::supprimerCompte', ['filter' => 'connecte']);
+$routes->post('profil/carte', 'CarteBancaire::ajouter', ['filter' => 'connecte']);
+$routes->get('profil/carte', 'CarteBancaire::enregistrer', ['filter' => 'connecte']);
+$routes->post('profil/carte/supprimer', 'CarteBancaire::supprimer', ['filter' => 'connecte']);
 $routes->get('profil/public/(:num)', 'Profil::profilPublic/$1', ['filter' => 'connecte']);
 $routes->post('profil/vehicules/ajouter', 'Profil::ajouterVehicule', ['filter' => 'connecte']);
 $routes->post('profil/vehicules/supprimer/(:num)', 'Profil::supprimerVehicule/$1', ['filter' => 'connecte']);

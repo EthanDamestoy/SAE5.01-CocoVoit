@@ -20,6 +20,12 @@ return [
     'compteSupprime'        => 'Votre compte a été supprimé.',
     'compteSupprErreur'     => 'Mot de passe incorrect : le compte n\'a pas été supprimé.',
 
+    'carteEnregistree'      => 'Carte enregistrée : elle sera débitée directement à vos prochaines réservations.',
+    'carteNonEnregistree'   => "La carte n'a pas été enregistrée.",
+    'carteSupprimee'        => 'Carte supprimée.',
+    'carteIndisponible'     => 'Le service de paiement ne répond pas, réessayez dans un instant.',
+    'carteConfirmation'     => 'Supprimer cette carte ?',
+
     'vehiculeAjoute'        => 'Véhicule ajouté.',
     'vehiculeModifie'       => 'Véhicule modifié.',
     'vehiculeSupprime'      => 'Véhicule supprimé.',
