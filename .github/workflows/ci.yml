@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   qualite:
-    name: PHPStan et PHP CS Fixer
+    name: PHPStan, PHP CS Fixer et conventions
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,6 +35,10 @@ jobs:
       - name: PHPStan
         if: ${{ !cancelled() }}
         run: composer stan -- --no-progress
+
+      - name: Conventions (JS et CSS hors des vues, constantes Page / Notif / CleSession…)
+        if: ${{ !cancelled() }}
+        run: composer conventions
 
   tests:
     name: Tests et couverture

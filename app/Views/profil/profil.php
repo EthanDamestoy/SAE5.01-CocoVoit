@@ -14,7 +14,7 @@ $avisVisibles = 3;
         <div class="d-flex align-items-center gap-3 flex-grow-1">
             <button class="btn p-0 border-0 rounded-circle position-relative" type="button" data-bs-toggle="modal" data-bs-target="#photo-modifier" aria-label="Changer ma photo de profil">
                 <?= view('profil/partials/_avatar', ['personne' => $utilisateur, 'taille' => 72]) ?>
-                <span class="position-absolute bottom-0 end-0 d-flex align-items-center justify-content-center rounded-circle bg-primary text-white border border-2 border-white small" style="width: 26px; height: 26px"><i class="bi bi-camera" aria-hidden="true"></i></span>
+                <span class="position-absolute bottom-0 end-0 d-flex align-items-center justify-content-center rounded-circle bg-primary text-white border border-2 border-white small badge-photo"><i class="bi bi-camera" aria-hidden="true"></i></span>
             </button>
             <div>
                 <h2 class="h4 mb-1"><?= esc($utilisateur['prenom'] . ' ' . $utilisateur['nom']) ?></h2>

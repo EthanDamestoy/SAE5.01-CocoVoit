@@ -84,7 +84,7 @@ final class TrajetsTest extends CIUnitTestCase
     {
         $this->simulerGeocodage('Gare, 76600 Le Havre');
 
-        $reponse = $this->proposer($this->conductrice, ['femme_only' => '1', 'velo' => '1']);
+        $reponse = $this->proposer($this->conductrice, ['femme_only' => '1', 'velo' => '1', 'trajet_regulier' => '1']);
         $reponse->assertRedirectTo('trajets');
         $reponse->assertSessionHas(Notif::SUCCES);
 
@@ -92,7 +92,42 @@ final class TrajetsTest extends CIUnitTestCase
         $this->assertSame('Gare, 76600 Le Havre', $trajet['lieu_depart']);
         $this->assertSame('a_venir', $trajet['statut_trajet']);
         $this->assertSame('2030-01-05 08:00:00', $trajet['date_heure_depart_estime']);
-        $this->seeInDatabase('preference', ['id_pref' => $trajet['id_pref'], 'femme_only' => true, 'velo' => true, 'pmr' => false]);
+        $this->seeInDatabase('preference', [
+            'id_pref' => $trajet['id_pref'], 'femme_only' => true, 'velo' => true, 'pmr' => false, 'trajet_regulier' => false,
+        ]);
+    }
+
+    public function testProposerUnTrajetRegulier(): void
+    {
+        $this->simulerGeocodage('Gare, 76600 Le Havre');
+
+        $reponse = $this->proposer($this->conductrice, [
+            'regulier' => '1',
+            'date'     => '',
+            'dates'    => ['2030-01-08', '2030-01-06', '2030-01-06', '2030-01-07'],
+        ]);
+        $reponse->assertRedirectTo('trajets');
+        $reponse->assertSessionHas(Notif::SUCCES);
+
+        $trajets = $this->db->table('trajet t')->join('preference p', 'p.id_pref = t.id_pref')
+            ->where('t.id_conducteur', $this->conductrice)->orderBy('t.date_heure_depart_estime')->get()->getResultArray();
+        $this->assertSame(
+            ['2030-01-06 08:00:00', '2030-01-07 08:00:00', '2030-01-08 08:00:00'],
+            array_column($trajets, 'date_heure_depart_estime')
+        );
+        $this->assertCount(3, array_unique(array_column($trajets, 'id_pref')));
+        $this->assertSame(['t'], array_values(array_unique(array_map('strval', array_column($trajets, 'trajet_regulier')))));
+    }
+
+    public function testTrajetRegulierRefuseLesDatesInvalides(): void
+    {
+        $this->simulerGeocodage('Gare, 76600 Le Havre');
+
+        foreach ([[], ['2030-01-06', 'pas une date'], ['2029-12-31', '2030-01-06']] as $dates) {
+            $this->proposer($this->conductrice, ['regulier' => '1', 'dates' => $dates])->assertRedirectTo('trajets/nouveau');
+        }
+
+        $this->seeNumRecords(0, 'trajet', ['id_conducteur' => $this->conductrice]);
     }
 
     public function testFemmesUniquementRefuseAUnConducteur(): void
@@ -141,7 +176,7 @@ final class TrajetsTest extends CIUnitTestCase
     }
 
     /**
-     * @param array<string, string> $donnees remplacent les valeurs par défaut du formulaire
+     * @param array<string, list<string>|string> $donnees remplacent les valeurs par défaut du formulaire
      */
     private function proposer(int $idUser, array $donnees = []): TestResponse
     {
@@ -197,7 +232,7 @@ final class TrajetsTest extends CIUnitTestCase
         $this->db->table('vehicule')->insert([
             'marque'    => 'Renault',
             'modele'    => 'Clio',
-            'couleur'   => 'Vert',
+            'couleur'   => 'Verte',
             'nb_places' => $places,
             'id_user'   => $idUser,
         ]);

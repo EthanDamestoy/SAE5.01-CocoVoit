@@ -122,7 +122,7 @@ final class SuppressionCompteTest extends CIUnitTestCase
     private function creerVehicule(int $idUser): int
     {
         return $this->inserer('vehicule', [
-            'marque' => 'Renault', 'modele' => 'Clio', 'couleur' => 'Vert', 'nb_places' => 4, 'id_user' => $idUser,
+            'marque' => 'Renault', 'modele' => 'Clio', 'couleur' => 'Verte', 'nb_places' => 4, 'id_user' => $idUser,
         ]);
     }
 

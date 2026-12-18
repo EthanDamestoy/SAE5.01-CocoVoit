@@ -21,9 +21,16 @@ class Trajets extends BaseController
 {
     protected $helpers = ['form'];
 
+    /** Date unique remplacée par la liste des dates d'un trajet régulier. */
+    private const REGLES_REGULIER = [
+        'dates'   => ['label' => 'Trajets.champDates', 'rules' => 'required'],
+        'dates.*' => ['label' => 'Trajets.champDates', 'rules' => 'valid_date[Y-m-d]'],
+    ];
+
     private const REGLES = [
         'depart'        => ['label' => 'Trajets.champDepart', 'rules' => 'required|min_length[3]|max_length[' . TrajetModel::LIEU_MAX . ']'],
         'arrivee'       => ['label' => 'Trajets.champArrivee', 'rules' => 'required|min_length[3]|max_length[' . TrajetModel::LIEU_MAX . ']'],
+        'regulier'      => ['label' => 'Trajets.champFrequence', 'rules' => 'permit_empty|in_list[0,1]'],
         'date'          => ['label' => 'Trajets.champDate', 'rules' => 'required|valid_date[Y-m-d]'],
         'heure_depart'  => ['label' => 'Trajets.champHeureDepart', 'rules' => 'required|regex_match[/^\d{2}:\d{2}$/]'],
         'heure_arrivee' => ['label' => 'Trajets.champHeureArrivee', 'rules' => 'required|regex_match[/^\d{2}:\d{2}$/]'],
@@ -62,13 +69,22 @@ class Trajets extends BaseController
             'vehicules'   => $profil['vehicules'] ?? [],
             'preferences' => $profil['preferences'] ?? [],
             'sexe'        => $profil['utilisateur']['sexe'] ?? null,
+            'dates'       => $this->dates(old('dates')),
         ]);
     }
 
     public function creer(): RedirectResponse
     {
-        if (! $this->validate(self::REGLES)) {
+        $regulier = $this->champ('regulier') === '1';
+        $regles   = $regulier ? array_diff_key(self::REGLES, ['date' => true]) + self::REGLES_REGULIER : self::REGLES;
+
+        if (! $this->validate($regles)) {
             return $this->erreur($this->validator->getErrors());
+        }
+
+        $dates = $regulier ? $this->dates($this->request->getPost('dates')) : [$this->champ('date')];
+        if (count($dates) > TrajetModel::DATES_MAX) {
+            return $this->erreur(lang('Trajets.tropDeDates', ['max' => TrajetModel::DATES_MAX]));
         }
 
         $idUser  = $this->idUser();
@@ -82,13 +98,15 @@ class Trajets extends BaseController
             return $this->erreur(lang('Trajets.tropDePlaces', ['max' => (int) $vehicule['nb_places']]));
         }
 
-        $dateDepart  = Time::parse($this->champ('date') . ' ' . $this->champ('heure_depart'));
-        $dateArrivee = Time::parse($this->champ('date') . ' ' . $this->champ('heure_arrivee'));
+        $creneaux = array_map(fn(string $date): array => [
+            Time::parse($date . ' ' . $this->champ('heure_depart')),
+            Time::parse($date . ' ' . $this->champ('heure_arrivee')),
+        ], $dates);
 
-        if (! $dateDepart->isAfter(Time::now())) {
+        if (! $creneaux[0][0]->isAfter(Time::now())) {
             return $this->erreur(lang('Trajets.datePassee'));
         }
-        if (! $dateArrivee->isAfter($dateDepart)) {
+        if (! $creneaux[0][1]->isAfter($creneaux[0][0])) {
             return $this->erreur(lang('Trajets.arriveeAvantDepart'));
         }
 
@@ -105,27 +123,26 @@ class Trajets extends BaseController
             }
         }
 
-        $id = TrajetsService::AjouterTrajet(
+        $nombre = TrajetsService::AjouterTrajets(
             $depart['label'],
             $arrivee['label'],
             $depart['lat'],
             $depart['long'],
             $arrivee['lat'],
             $arrivee['long'],
-            $dateDepart,
-            $dateArrivee,
+            $creneaux,
             (float) $this->champ('prix'),
             (int) $this->champ('places'),
             $idUser,
             (int) $vehicule['id_vehicule'],
-            $this->preferences(($profil['utilisateur']['sexe'] ?? null) === 'F')
+            $this->preferences(($profil['utilisateur']['sexe'] ?? null) === 'F', $regulier)
         );
 
-        if ($id === false) {
+        if ($nombre === false) {
             return $this->erreur(lang('Trajets.creationErreur'));
         }
 
-        return redirect()->to(Page::TRAJETS)->with(Notif::SUCCES, lang('Trajets.cree'));
+        return redirect()->to(Page::TRAJETS)->with(Notif::SUCCES, lang('Trajets.cree', ['nombre' => $nombre]));
     }
 
     /**
@@ -176,20 +193,35 @@ class Trajets extends BaseController
     }
 
     /**
-     * Préférences cochées ; « femmes uniquement » seulement pour une conductrice.
+     * Préférences cochées pour ce trajet ; « femmes uniquement » seulement pour une conductrice,
+     * « trajet régulier » selon la fréquence choisie.
      *
      * @return array<string, bool>
      */
-    private function preferences(bool $estFemme): array
+    private function preferences(bool $estFemme, bool $regulier): array
     {
         $preferences = [];
 
         foreach (PreferenceModel::COLONNES as $champ) {
             $preferences[$champ] = $this->champ($champ) === '1';
         }
-        $preferences['femme_only'] = $preferences['femme_only'] && $estFemme;
+        $preferences['femme_only']      = $preferences['femme_only'] && $estFemme;
+        $preferences['trajet_regulier'] = $regulier;
 
         return $preferences;
+    }
+
+    /**
+     * Dates distinctes d'un trajet régulier, dans l'ordre.
+     *
+     * @return list<string>
+     */
+    private function dates(mixed $dates): array
+    {
+        $dates = array_unique(array_filter(is_array($dates) ? $dates : [], is_string(...)));
+        sort($dates);
+
+        return $dates;
     }
 
     private function idUser(): int

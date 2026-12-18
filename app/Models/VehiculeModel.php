@@ -13,18 +13,18 @@ class VehiculeModel extends Model
 
     /** Couleurs acceptées : nom => code CSS (à reporter dans Profil::REGLES_VEHICULE) */
     public const COULEURS = [
-        'Blanc'  => '#ffffff',
-        'Noir'   => '#212529',
-        'Gris'   => '#6c757d',
-        'Argent' => '#ced4da',
-        'Bleu'   => '#0d6efd',
-        'Rouge'  => '#dc3545',
-        'Vert'   => '#198754',
-        'Jaune'  => '#ffc107',
-        'Orange' => '#fd7e14',
-        'Marron' => '#795548',
-        'Beige'  => '#e8dcc0',
-        'Violet' => '#6f42c1',
+        'Blanche'  => '#ffffff',
+        'Noire'    => '#212529',
+        'Grise'    => '#6c757d',
+        'Argent'   => '#ced4da',
+        'Bleue'    => '#0d6efd',
+        'Rouge'    => '#dc3545',
+        'Verte'    => '#198754',
+        'Jaune'    => '#ffc107',
+        'Orange'   => '#fd7e14',
+        'Marron'   => '#795548',
+        'Beige'    => '#e8dcc0',
+        'Violette' => '#6f42c1',
     ];
 
     /** Types de moteur : valeur en base => [libellé, icône] */
