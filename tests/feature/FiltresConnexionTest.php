@@ -24,7 +24,7 @@ final class FiltresConnexionTest extends CIUnitTestCase
     {
         $this->ouvrir('connecte', [])->assertSee('page ouverte');
         $this->ouvrir('admin', [])->assertStatus(403);
-        $this->ouvrir('invite', [])->assertRedirectTo('/');
+        $this->ouvrir('invite', [])->assertRedirectTo('trajets');
     }
 
     public function testAdministrateur(): void

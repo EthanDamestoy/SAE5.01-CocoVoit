@@ -1,12 +1,8 @@
 <!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?= view('layouts/partials/_head') ?>
     <title><?= $this->renderSection('titre') ?> - Cocovoit</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="<?= base_url('css/covoit.css') ?>" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="container-fluid">
@@ -34,8 +30,7 @@
 
 <?= view('layouts/partials/_notifications', ['erreurs' => $erreurs ?? []]) ?>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= base_url('js/covoit.js') ?>"></script>
+<?= view('layouts/partials/_scripts') ?>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>

@@ -9,6 +9,11 @@ use CodeIgniter\Model;
  */
 class PreferenceModel extends Model
 {
+    /** Colonnes de préférence (booléens). */
+    public const COLONNES = [
+        'prise_elec', 'pmr', 'fumeur', 'animaux', 'trajet_regulier', 'place_arr', 'femme_only', 'velo', 'bagage',
+    ];
+
     protected $table         = 'preference';
     protected $primaryKey    = 'id_pref';
     protected $returnType    = 'array';

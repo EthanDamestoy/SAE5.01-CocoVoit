@@ -2,9 +2,12 @@
 
 namespace App\Services;
 
-use Config\Services;
+use App\Constantes\StatutTrajet;
+use App\Models\PreferenceModel;
 use App\Models\TrajetModel;
 use CodeIgniter\I18n\Time;
+use Config\Database;
+use Config\Services;
 
 class TrajetsService
 {
@@ -43,6 +46,11 @@ class TrajetsService
         return !empty($resultat['features']);
     }
 
+    /**
+     * Enregistre le trajet et ses préférences ; false en cas d'échec.
+     *
+     * @param array<string, bool> $preferences colonnes de la table preference
+     */
     public static function AjouterTrajet(
         string $depart,
         string $arrivee,
@@ -56,25 +64,32 @@ class TrajetsService
         int $places,
         int $idConducteur,
         int $idVehicule,
-        int $idPref
+        array $preferences
     ): int|false {
-        $model = new TrajetModel();
+        $db = Database::connect();
+        $db->transStart();
 
-        return $model->ajouter([
+        $idPref = (new PreferenceModel())->insert($preferences);
+
+        $idTrajet = (new TrajetModel())->ajouter([
             'lieu_depart' => $depart,
             'lieu_arrivee' => $arrivee,
             'lat_depart' => $latDepart,
             'long_depart' => $longDepart,
             'lat_arrivee' => $latArrivee,
             'long_arrivee' => $longArrivee,
-            'date_heure_depart_estime' => $dateDepart->toDateTimeString(),
-            'date_heure_arrivee_estime' => $dateArrivee->toDateTimeString(),
+            'date_heure_depart_estime' => $dateDepart,
+            'date_heure_arrivee_estime' => $dateArrivee,
             'prix_par_place' => $prix,
             'nb_places_proposees' => $places,
-            'statut_trajet' => 'planifié', // Jsp fils
+            'statut_trajet' => StatutTrajet::A_VENIR,
             'id_conducteur' => $idConducteur,
             'id_vehicule' => $idVehicule,
             'id_pref' => $idPref,
         ]);
+
+        $db->transComplete();
+
+        return $db->transStatus() && is_numeric($idTrajet) ? (int) $idTrajet : false;
     }
 }

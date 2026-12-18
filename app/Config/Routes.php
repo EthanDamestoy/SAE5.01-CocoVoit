@@ -23,8 +23,10 @@ $routes->post('inscription/renvoyer', 'Inscription::renvoyer', ['filter' => 'inv
 
 $routes->post('deconnexion', 'Connexion::deconnecter', ['filter' => 'connecte']);
 
-$routes->get('/', 'Accueil::index', ['filter' => 'connecte']);
+$routes->addRedirect('/', 'trajets');
 $routes->get('trajets', 'Trajets::index', ['filter' => 'connecte']);
+$routes->get('trajets/nouveau', 'Trajets::nouveau', ['filter' => 'connecte']);
+$routes->post('trajets/nouveau', 'Trajets::creer', ['filter' => 'connecte']);
 
 $routes->get('messages', 'Messages::index', ['filter' => 'connecte']);
 $routes->get('messages/trajet/(:num)', 'Messages::discussion/$1', ['filter' => 'connecte']);
@@ -41,5 +43,3 @@ $routes->get('profil/public/(:num)', 'Profil::profilPublic/$1', ['filter' => 'co
 $routes->post('profil/vehicules/ajouter', 'Profil::ajouterVehicule', ['filter' => 'connecte']);
 $routes->post('profil/vehicules/supprimer/(:num)', 'Profil::supprimerVehicule/$1', ['filter' => 'connecte']);
 $routes->post('profil/vehicules/modifier/(:num)', 'Profil::mettreAJourVehicule/$1', ['filter' => 'connecte']);
-
-$routes->post('trajets/validate', 'Trajets::validateTrajet', ['filter' => 'connecte']);
