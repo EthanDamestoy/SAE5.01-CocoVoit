@@ -16,9 +16,9 @@ use Faker\Generator;
 class AdminSeeder extends Seeder
 {
     private const VEHICULES = [
-        ['marque' => 'Peugeot', 'modele' => '308',     'couleur' => 'Gris',  'nb_places' => 4, 'moteur' => 'thermique'],
-        ['marque' => 'Renault', 'modele' => 'Clio',    'couleur' => 'Blanc', 'nb_places' => 4, 'moteur' => 'hybride'],
-        ['marque' => 'Tesla',   'modele' => 'Model 3', 'couleur' => 'Noir',  'nb_places' => 4, 'moteur' => 'electrique'],
+        ['marque' => 'Peugeot', 'modele' => '308',     'couleur' => 'Grise',  'nb_places' => 4, 'moteur' => 'thermique'],
+        ['marque' => 'Renault', 'modele' => 'Clio',    'couleur' => 'Blanche', 'nb_places' => 4, 'moteur' => 'hybride'],
+        ['marque' => 'Tesla',   'modele' => 'Model 3', 'couleur' => 'Noire',  'nb_places' => 4, 'moteur' => 'electrique'],
     ];
 
     public function run(): void

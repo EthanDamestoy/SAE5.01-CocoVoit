@@ -48,6 +48,7 @@
         "cs": "php-cs-fixer fix --verbose",
         "cs:check": "php-cs-fixer fix --dry-run --diff --verbose",
         "stan": "phpstan analyse --memory-limit=1G",
+        "conventions": "phpunit tests/unit/ConventionsTest.php",
         "test": "phpunit"
     }
 }

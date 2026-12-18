@@ -7,7 +7,7 @@ $prefix   ??= 'vehicule';
 $couleurs   = VehiculeModel::COULEURS;
 $moteurs    = VehiculeModel::MOTEURS;
 
-$couleur = old('couleur', $vehicule['couleur'] ?? 'Blanc');
+$couleur = old('couleur', $vehicule['couleur'] ?? 'Blanche');
 $moteur  = old('moteur', $vehicule['moteur'] ?? VehiculeModel::MOTEUR_DEFAUT);
 $p       = esc($prefix, 'attr');
 ?>

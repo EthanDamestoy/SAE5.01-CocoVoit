@@ -21,7 +21,7 @@ class VehiculeSeeder extends Seeder
             'Toyota'   => ['Yaris', 'Corolla', 'C-HR'],
             'Tesla'    => ['Model 3', 'Model Y'],
         ];
-        $couleurs    = ['Blanc', 'Noir', 'Gris', 'Bleu', 'Rouge', 'Vert', 'Argent'];
+        $couleurs    = ['Blanche', 'Noire', 'Grise', 'Bleue', 'Rouge', 'Verte', 'Argent'];
         $electriques = ['Zoe', 'Spring', 'Model 3', 'Model Y'];
 
         $users = $this->db->table('utilisateur')

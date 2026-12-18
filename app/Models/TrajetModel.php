@@ -13,6 +13,12 @@ class TrajetModel extends Model
 {
     public const LIEU_MAX = 150;
 
+    /** Nombre de dates au plus pour un trajet régulier. */
+    public const DATES_MAX = 60;
+
+    /** Prix conseillé par kilomètre (à vol d'oiseau), arrondi à 0,50 €. */
+    public const PRIX_CONSEILLE_KM = 0.08;
+
     /** Réservations qui occupent des places du trajet. */
     private const STATUTS_OCCUPANT = [StatutReservation::EN_ATTENTE, StatutReservation::ACCEPTEE];
 

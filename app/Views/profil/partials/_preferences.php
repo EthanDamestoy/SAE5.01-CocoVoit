@@ -23,10 +23,12 @@ $icones = [
 ];
 $preferences ??= [];
 $sexe        ??= null;
+$masquees    ??= [];
 
 if ($sexe !== 'F') {
-    unset($libelles['femme_only']);
+    $masquees[] = 'femme_only';
 }
+$libelles = array_diff_key($libelles, array_flip($masquees));
 ?>
 <?php if (! empty($edition)): ?>
     <ul class="list-group list-group-flush">

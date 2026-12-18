@@ -11,7 +11,7 @@ use Config\Services;
 
 class TrajetsService
 {
-    private const GEOCODAGE_LINK = "https://data.geopf.fr/geocodage/search";
+    public const GEOCODAGE_LINK = "https://data.geopf.fr/geocodage/search";
 
     private function __construct() {}
 
@@ -44,6 +44,57 @@ class TrajetsService
         $resultat = self::Geocodage($adresse);
 
         return !empty($resultat['features']);
+    }
+
+    /**
+     * Enregistre un trajet par créneau, tous ou aucun ; nombre de trajets créés, false en cas d'échec.
+     *
+     * @param list<array{0: Time, 1: Time}> $creneaux     départ et arrivée de chaque trajet
+     * @param array<string, bool>           $preferences colonnes de la table preference
+     */
+    public static function AjouterTrajets(
+        string $depart,
+        string $arrivee,
+        float $latDepart,
+        float $longDepart,
+        float $latArrivee,
+        float $longArrivee,
+        array $creneaux,
+        float $prix,
+        int $places,
+        int $idConducteur,
+        int $idVehicule,
+        array $preferences
+    ): int|false {
+        $db = Database::connect();
+        $db->transStart();
+
+        foreach ($creneaux as [$dateDepart, $dateArrivee]) {
+            $id = self::AjouterTrajet(
+                $depart,
+                $arrivee,
+                $latDepart,
+                $longDepart,
+                $latArrivee,
+                $longArrivee,
+                $dateDepart,
+                $dateArrivee,
+                $prix,
+                $places,
+                $idConducteur,
+                $idVehicule,
+                $preferences
+            );
+            if ($id === false) {
+                $db->transRollback();
+
+                return false;
+            }
+        }
+
+        $db->transComplete();
+
+        return $db->transStatus() ? count($creneaux) : false;
     }
 
     /**

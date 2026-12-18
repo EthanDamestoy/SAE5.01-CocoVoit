@@ -22,7 +22,7 @@ final class Profil extends BaseController
     private const REGLES_VEHICULE = [
         'marque'    => ['label' => 'Profil.champMarque', 'rules' => 'required|marque_connue'],
         'modele'    => ['label' => 'Profil.champModele', 'rules' => 'required|modele_connu[marque]'],
-        'couleur'   => ['label' => 'Profil.champCouleur', 'rules' => 'required|in_list[Blanc,Noir,Gris,Argent,Bleu,Rouge,Vert,Jaune,Orange,Marron,Beige,Violet]'],
+        'couleur'   => ['label' => 'Profil.champCouleur', 'rules' => 'required|in_list[Blanche,Noire,Grise,Argent,Bleue,Rouge,Verte,Jaune,Orange,Marron,Beige,Violette]'],
         'nb_places' => ['label' => 'Profil.champPlaces', 'rules' => 'required|is_natural_no_zero|less_than_equal_to[' . VehiculeModel::PLACES_MAX . ']'],
         'moteur'    => ['label' => 'Profil.champMoteur', 'rules' => 'required|in_list[electrique,thermique,hybride]'],
     ];
