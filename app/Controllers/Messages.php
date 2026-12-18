@@ -55,7 +55,6 @@ class Messages extends BaseController
         $trajet = $this->trajet($idTrajet);
         $retour = Page::DISCUSSION . $trajet['id_trajet'];
 
-        // Le navigateur envoie \r\n mais compte un seul caractère par saut de ligne
         $contenu = trim(str_replace("\r\n", "\n", $this->champ('contenu')));
 
         if ($contenu === '') {
