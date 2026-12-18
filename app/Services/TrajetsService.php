@@ -11,7 +11,10 @@ use Config\Services;
 
 class TrajetsService
 {
-    private const GEOCODAGE_LINK = "https://data.geopf.fr/geocodage/search";
+    private const GEOCODAGE_API_LINK = "https://data.geopf.fr/geocodage/search";
+    
+    // * => représente les coordonnées
+    private const OSRM_API_LINK = "http://router.project-osrm.org/route/v1/car/*";
 
     private function __construct() {}
 
@@ -19,7 +22,7 @@ class TrajetsService
     {
         $client = Services::curlrequest();
 
-        $response = $client->get(self::GEOCODAGE_LINK, [
+        $response = $client->get(self::GEOCODAGE_API_LINK, [
             "query" => [
                 "q" => $search,
                 "autocomplete" => "0",
@@ -44,6 +47,26 @@ class TrajetsService
         $resultat = self::Geocodage($adresse);
 
         return !empty($resultat['features']);
+    }
+    
+    public static function GetPath(float $xDepart, float $yDepart, float $xArrivee, float $yArrivee)
+    {
+        $client = Services::curlrequest();
+        $request = str_replace('*', $xDepart . ',' . $yDepart . ';' . $xArrivee . ',' . $yArrivee, self::OSRM_API_LINK);
+        
+        $response = $client->get($request);
+
+        $status = $response->getStatusCode();
+        $body = $response->getBody();
+
+        if ($status !== 200) {
+            throw new \RuntimeException("Erreur API Géocodage ($status) : $body");
+        }
+        var_dump($request);
+        var_dump($body);
+        die();
+
+        return json_decode($body, true) ?? [];
     }
 
     /**

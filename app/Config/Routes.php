@@ -28,6 +28,9 @@ $routes->get('trajets', 'Trajets::index', ['filter' => 'connecte']);
 $routes->get('trajets/nouveau', 'Trajets::nouveau', ['filter' => 'connecte']);
 $routes->post('trajets/nouveau', 'Trajets::creer', ['filter' => 'connecte']);
 
+$routes->get('trajets/map', 'Trajets::map', ['filter' => 'connecte']);
+$routes->get('trajets/get', 'API::getTrajet', ['filter' => 'connecte']);
+
 $routes->post('trajets/(:num)/reserver', 'Reservations::reserver/$1', ['filter' => 'connecte']);
 $routes->get('paiement/succes', 'Reservations::paiementReussi', ['filter' => 'connecte']);
 $routes->get('paiement/annule', 'Reservations::paiementAnnule', ['filter' => 'connecte']);

@@ -127,7 +127,12 @@ class Trajets extends BaseController
 
         return redirect()->to(Page::TRAJETS)->with(Notif::SUCCES, lang('Trajets.cree'));
     }
-
+    
+    public function map()
+    {
+        return view("trajets/_map");
+    }
+    
     /**
      * @param array<string, string>|string $erreurs
      */
