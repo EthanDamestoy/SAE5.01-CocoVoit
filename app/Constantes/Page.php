@@ -15,8 +15,11 @@ final class Page
     public const INSCRIPTION_CODE = 'inscription/code';
     public const PROFIL           = 'profil';
     public const COMPTE           = 'profil#compte';
+    public const CARTE            = 'profil/carte';
     public const TRAJETS          = 'trajets';
     public const TRAJET_NOUVEAU   = 'trajets/nouveau';
+    public const PAIEMENT_REUSSI  = 'paiement/succes';
+    public const PAIEMENT_ANNULE  = 'paiement/annule';
 
     /** À compléter avec l'id du trajet. */
     public const DISCUSSION = 'messages/trajet/';

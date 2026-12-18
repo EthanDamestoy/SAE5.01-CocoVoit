@@ -1,6 +1,7 @@
 <?php
 use App\Constantes\StatutReservation;
 use App\Constantes\StatutTrajet;
+use App\Models\TrajetModel;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -12,6 +13,7 @@ $arrivee     = Time::parse($trajet['date_heure_arrivee_estime']);
 $conducteur  = (int) $trajet['id_conducteur'] === $idUser;
 $reservation = $trajet['ma_reservation'];
 $discussion  = $conducteur || in_array($reservation, [StatutReservation::EN_ATTENTE, StatutReservation::ACCEPTEE], true);
+$annulable   = ! $conducteur && $reservation !== null && TrajetModel::estAVenir($trajet);
 
 $etiquettes = [];
 if ($trajet['statut_trajet'] !== StatutTrajet::A_VENIR) {
@@ -72,6 +74,13 @@ if ($conducteur) {
             <span class="badge text-bg-light border">
                 <i class="bi bi-person me-1" aria-hidden="true"></i><?= $trajet['places_restantes'] ?> place<?= $trajet['places_restantes'] > 1 ? 's' : '' ?> libre<?= $trajet['places_restantes'] > 1 ? 's' : '' ?>
             </span>
+        <?php endif ?>
+
+        <?php if ($annulable): ?>
+            <form method="post" action="<?= site_url('reservations/' . (int) $trajet['id_ma_reservation'] . '/annuler') ?>">
+                <?= csrf_field() ?>
+                <button class="btn btn-sm btn-outline-danger" type="submit"><?= lang('Reservations.annuler') ?></button>
+            </form>
         <?php endif ?>
 
         <?php if ($discussion): ?>

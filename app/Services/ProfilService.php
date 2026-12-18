@@ -58,7 +58,6 @@ final class ProfilService
 
         $vehicules = $this->findVehicules($idUser);
 
-        // PostgreSQL renvoie les booléens en 't' / 'f'
         return [
             'utilisateur' => $utilisateur,
             'preferences' => [
@@ -185,6 +184,11 @@ final class ProfilService
             'est_admin'        => false,
             'token_reinit'     => null,
             'expiration_token' => null,
+            'stripe_client_id' => null,
+            'stripe_carte_id'  => null,
+            'carte_marque'     => null,
+            'carte_fin'        => null,
+            'carte_expiration' => null,
         ]);
 
         $this->db->transComplete();
