@@ -10,6 +10,7 @@ use App\Constantes\Notif;
 use App\Constantes\Page;
 use App\Models\VehiculeModel;
 use App\Services\ProfilService;
+use App\Validation\CatalogueVehicule;
 use CodeIgniter\HTTP\ResponseInterface;
 use CodeIgniter\HTTP\RedirectResponse;
 use Config\Services;
@@ -19,9 +20,9 @@ final class Profil extends BaseController
     protected $helpers = ['form', 'html'];
 
     private const REGLES_VEHICULE = [
-        'marque'    => ['label' => 'Profil.champMarque', 'rules' => 'required|max_length[' . VehiculeModel::NOM_MAX . ']'],
-        'modele'    => ['label' => 'Profil.champModele', 'rules' => 'required|max_length[' . VehiculeModel::NOM_MAX . ']'],
-        'couleur'   => ['label' => 'Profil.champCouleur', 'rules' => 'required|max_length[' . VehiculeModel::COULEUR_MAX . ']'],
+        'marque'    => ['label' => 'Profil.champMarque', 'rules' => 'required|marque_connue'],
+        'modele'    => ['label' => 'Profil.champModele', 'rules' => 'required|modele_connu[marque]'],
+        'couleur'   => ['label' => 'Profil.champCouleur', 'rules' => 'required|in_list[Blanc,Noir,Gris,Argent,Bleu,Rouge,Vert,Jaune,Orange,Marron,Beige,Violet]'],
         'nb_places' => ['label' => 'Profil.champPlaces', 'rules' => 'required|is_natural_no_zero|less_than_equal_to[' . VehiculeModel::PLACES_MAX . ']'],
         'moteur'    => ['label' => 'Profil.champMoteur', 'rules' => 'required|in_list[electrique,thermique,hybride]'],
     ];
@@ -100,23 +101,6 @@ final class Profil extends BaseController
         return redirect()->to(Page::PROFIL)->with(Notif::SUCCES, lang('Profil.preferencesModifiees'));
     }
 
-    public function basculerAnonyme(): RedirectResponse
-    {
-        $idUser = $this->getUserId();
-
-        if ($idUser === null) {
-            return redirect()->to(Page::CONNEXION)->with(Notif::INFO, lang('Connexion.requise'));
-        }
-
-        $anonyme = (bool) $this->request->getPost('est_anonyme');
-
-        if (! $this->profilService->setAnonyme($idUser, $anonyme)) {
-            return redirect()->to(Page::PROFIL)->with(Notif::ERREUR, lang('Profil.anonymeErreur'));
-        }
-
-        return redirect()->to(Page::PROFIL)->with(Notif::SUCCES, lang($anonyme ? 'Profil.anonymeActive' : 'Profil.anonymeDesactive'));
-    }
-
     public function modifierEmail(): RedirectResponse
     {
         $idUser = $this->getUserId();
@@ -182,7 +166,10 @@ final class Profil extends BaseController
         return redirect()->to(Page::COMPTE)->with(Notif::SUCCES, lang('Profil.motDePasseModifie'));
     }
 
-    public function vehicules(): ResponseInterface|string
+    /**
+     * Le mot de passe est redemandé : la suppression est définitive.
+     */
+    public function supprimerCompte(): RedirectResponse
     {
         $idUser = $this->getUserId();
 
@@ -190,7 +177,14 @@ final class Profil extends BaseController
             return redirect()->to(Page::CONNEXION)->with(Notif::INFO, lang('Connexion.requise'));
         }
 
-        return view('profil/vehicules', ['vehicules' => $this->profilService->findVehicules($idUser)]);
+        if (! $this->profilService->supprimerCompte($idUser, (string) $this->request->getPost('mot_de_passe'))) {
+            return redirect()->to(Page::COMPTE)->with(Notif::ERREUR, lang('Profil.compteSupprErreur'))->with(Notif::MODAL, 'compte-supprimer');
+        }
+
+        session()->remove([CleSession::ID_USER, CleSession::UTILISATEUR]);
+        session()->regenerate(true);
+
+        return redirect()->to(Page::CONNEXION)->with(Notif::SUCCES, lang('Profil.compteSupprime'));
     }
 
     public function ajouterVehicule(): RedirectResponse
@@ -266,23 +260,13 @@ final class Profil extends BaseController
         return redirect()->back()->with(Notif::SUCCES, lang('Profil.vehiculeSupprime'));
     }
 
-    public function modifierVehicule(string $id): string
-    {
-        return view('profil/vehicule_form', ['vehicule' => ['id_vehicule' => $id]]);
-    }
-
-    public function avis(): string
-    {
-        return view('profil/avis', ['avisRecus' => [], 'avisDonnes' => []]);
-    }
-
     public function profilPublic(string $id): string
     {
         return view('profil/public', ['utilisateur' => ['id_user' => $id]]);
     }
 
     /**
-     * Données du formulaire véhicule. « Autre » couleur : on prend le texte saisi.
+     * Données du formulaire véhicule. Marque et modèle prennent leur nom officiel s'ils sont dans le catalogue.
      *
      * @return array<string, mixed>
      */
@@ -290,9 +274,11 @@ final class Profil extends BaseController
     {
         $vehicule = (array) $this->request->getPost(['marque', 'modele', 'couleur', 'nb_places', 'moteur']);
 
-        if (($vehicule['couleur'] ?? '') === VehiculeModel::COULEUR_AUTRE) {
-            $vehicule['couleur'] = trim((string) $this->request->getPost('couleur_autre'));
-        }
+        $marque = $vehicule['marque'] ?? null;
+        $modele = $vehicule['modele'] ?? null;
+
+        $vehicule['marque'] = CatalogueVehicule::marque($marque) ?? $marque;
+        $vehicule['modele'] = CatalogueVehicule::modele($marque, $modele) ?? $modele;
 
         return $vehicule;
     }

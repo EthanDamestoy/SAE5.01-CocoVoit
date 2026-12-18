@@ -20,5 +20,9 @@
 
     <h2>Sanctions</h2>
     <p>Un administrateur peut bloquer un compte qui ne respecte pas ces conditions.</p>
+
+    <h2>Crédits</h2>
+    <p>Liste des marques et modèles : <a href="https://vehiclesdb.com">Vehicle data by VehiclesDB</a> (CC BY 4.0), filtrée et triée par CocoVoit. <a href="<?= base_url('data/vehicules-attribution.txt') ?>">Sources d'origine</a>.</p>
+    <p>Types de moteur : <a href="https://github.com/gor3a/vehicle-makes-models">vehicle-makes-models</a> (d'après autoevolution.com), réduits à un type par modèle par CocoVoit. Le fichier <a href="<?= base_url('data/moteurs.json') ?>">moteurs.json</a> est disponible sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
 </body>
 </html>

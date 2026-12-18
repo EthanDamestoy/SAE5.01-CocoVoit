@@ -1,14 +1,12 @@
 <?php
+use App\Models\UtilisateurModel;
+
 $fuseau = new DateTimeZone('Europe/Paris');
 ?>
 <?php foreach ($messages as $m): ?>
     <?php
     $deMoi = $m['id_expediteur'] === $idUser;
-    $nom   = match (true) {
-        $deMoi            => 'Toi',
-        $m['est_anonyme'] => 'Utilisateur anonyme',
-        default           => $m['prenom'] . ' ' . mb_substr($m['nom'], 0, 1) . '.',
-    };
+    $nom   = $deMoi ? 'Toi' : UtilisateurModel::nomCourt($m);
     // Les dates d'envoi sont enregistrées dans le fuseau de l'application (UTC)
     $date = (new DateTime($m['date_envoi'], new DateTimeZone(app_timezone())))->setTimezone($fuseau);
     ?>

@@ -1,8 +1,9 @@
 <?php
+use App\Models\UtilisateurModel;
+
 helper('form');
-$anonyme = ! empty($utilisateur['est_anonyme']);
-$nom     = $anonyme ? 'Utilisateur anonyme' : trim(($utilisateur['prenom'] ?? '') . ' ' . mb_substr($utilisateur['nom'] ?? '', 0, 1) . '.');
-$avis   ??= [];
+$nom    = UtilisateurModel::nomCourt($utilisateur);
+$avis ??= [];
 ?>
 <?= $this->extend('layouts/base_layout') ?>
 

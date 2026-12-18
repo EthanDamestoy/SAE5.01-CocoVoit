@@ -27,7 +27,6 @@ class UtilisateurSeeder extends Seeder
         foreach ($fixes as $u) {
             $this->db->table('utilisateur')->insert($u + [
                 'mot_de_passe'     => $hash,
-                'est_anonyme'      => false,
                 'est_bloque'       => false,
                 'date_acceptation_cgu' => date('Y-m-d H:i:s'),
                 'date_inscription' => $faker->dateTimeBetween('-1 year', '-1 month')->format('Y-m-d'),
@@ -35,7 +34,6 @@ class UtilisateurSeeder extends Seeder
             ]);
         }
 
-        // Utilisateurs aléatoires
         for ($i = 0; $i < 30; $i++) {
             $sexe   = $faker->randomElement(['M', 'F']);
             $prenom = $sexe === 'M' ? $faker->firstNameMale() : $faker->firstNameFemale();
@@ -51,7 +49,6 @@ class UtilisateurSeeder extends Seeder
                 'sexe'              => $sexe,
                 'mot_de_passe'      => $hash,
                 'photo'             => $faker->optional(0.5)->passthrough('uploads/photos/user_' . ($i + 1) . '.jpg'),
-                'est_anonyme'       => $faker->boolean(10),
                 'est_verifie'       => $faker->boolean(85),
                 'est_pilote_campus' => $faker->boolean(15),
                 'date_inscription'  => $faker->dateTimeBetween('-1 year', 'now')->format('Y-m-d'),

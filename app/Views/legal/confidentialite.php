@@ -26,6 +26,7 @@
     <p>[À compléter]</p>
 
     <h2>Tes droits</h2>
+    <p>Tu peux supprimer ton compte depuis ton profil, onglet Compte : tes données personnelles sont effacées, et tes messages, avis et trajets passés restent sous le nom « Compte supprimé ».</p>
     <p>Tu peux demander à consulter, corriger ou supprimer tes données, et adresser une réclamation à la CNIL. Contact : [à compléter].</p>
 </body>
 </html>

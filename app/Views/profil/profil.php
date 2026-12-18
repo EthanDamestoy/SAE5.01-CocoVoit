@@ -9,15 +9,11 @@ $avisVisibles = 3;
 <?= $this->extend('layouts/base_layout') ?>
 
 <?= $this->section('content') ?>
-<div class="d-lg-none">
-    <?= view('profil/partials/_menu', ['actif' => 'profil']) ?>
-</div>
-
 <div class="card mb-3">
     <div class="card-body d-flex flex-column flex-md-row align-items-md-center gap-3">
         <div class="d-flex align-items-center gap-3 flex-grow-1">
             <button class="btn p-0 border-0 rounded-circle position-relative" type="button" data-bs-toggle="modal" data-bs-target="#photo-modifier" aria-label="Changer ma photo de profil">
-                <?= view('profil/partials/_avatar', ['personne' => ['est_anonyme' => false] + $utilisateur, 'taille' => 72]) ?>
+                <?= view('profil/partials/_avatar', ['personne' => $utilisateur, 'taille' => 72]) ?>
                 <span class="position-absolute bottom-0 end-0 d-flex align-items-center justify-content-center rounded-circle bg-primary text-white border border-2 border-white small" style="width: 26px; height: 26px"><i class="bi bi-camera" aria-hidden="true"></i></span>
             </button>
             <div>
@@ -69,18 +65,6 @@ $avisVisibles = 3;
                     <div class="card-body">
                         <?= view('profil/partials/_preferences', ['preferences' => $preferences, 'sexe' => $utilisateur['sexe'] ?? null]) ?>
                     </div>
-                </section>
-
-                <section class="card">
-                    <?= form_open('profil/anonyme', ['class' => 'card-body d-flex justify-content-between align-items-center gap-3']) ?>
-                        <label for="mode-anonyme">
-                            <span class="d-block fw-semibold">Mode anonyme</span>
-                            <span class="small text-body-secondary">Ton nom et ta photo sont masqués pour les autres passagers.</span>
-                        </label>
-                        <div class="form-check form-switch mb-0">
-                            <input class="form-check-input js-envoi-auto" type="checkbox" role="switch" id="mode-anonyme" name="est_anonyme" value="1" <?= $utilisateur['est_anonyme'] ? 'checked' : '' ?>>
-                        </div>
-                    <?= form_close() ?>
                 </section>
 
                 <section class="card">
@@ -203,7 +187,7 @@ $avisVisibles = 3;
                 </section>
             </div>
 
-            <div class="col-lg-4 d-flex flex-column gap-3">
+            <div class="col-lg-4">
                 <section class="card">
                     <div class="card-header bg-white">
                         <h2 class="h6 mb-0">Règles</h2>
@@ -220,11 +204,15 @@ $avisVisibles = 3;
                     </div>
                 </section>
 
-                <?= form_open('deconnexion') ?>
-                    <button class="btn btn-outline-danger w-100" type="submit">
+                <?= form_open('deconnexion', ['class' => 'mt-3', 'data-confirmation' => lang('Connexion.deconnexionConfirmation')]) ?>
+                    <button class="btn btn-outline-secondary w-100" type="submit">
                         <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Se déconnecter
                     </button>
                 <?= form_close() ?>
+
+                <button class="btn btn-outline-danger w-100 mt-2" type="button" data-bs-toggle="modal" data-bs-target="#compte-supprimer">
+                    <i class="bi bi-trash me-1" aria-hidden="true"></i>Supprimer mon compte
+                </button>
             </div>
         </div>
     </div>
@@ -252,6 +240,29 @@ $avisVisibles = 3;
                 <div class="modal-footer flex-nowrap">
                     <button type="button" class="btn btn-outline-primary w-50" data-bs-dismiss="modal">Annuler</button>
                     <button type="submit" class="btn btn-primary w-50">Enregistrer</button>
+                </div>
+            <?= form_close() ?>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="compte-supprimer" tabindex="-1" aria-labelledby="titre-compte-supprimer" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <?= form_open('profil/supprimer') ?>
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titre-compte-supprimer">Supprimer mon compte</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Cette action est <strong>définitive</strong>. Vos informations personnelles seront effacées et vos trajets et réservations à venir annulés.</p>
+                    <p>Vos messages, avis et trajets passés resteront visibles sous le nom « Compte supprimé ».</p>
+                    <label class="form-label" for="suppression-mot-de-passe">Mot de passe</label>
+                    <input class="form-control" type="password" id="suppression-mot-de-passe" name="mot_de_passe" autocomplete="current-password" maxlength="<?= Compte::MOT_DE_PASSE_MAX ?>" required>
+                </div>
+                <div class="modal-footer flex-nowrap">
+                    <button type="button" class="btn btn-outline-primary w-50" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-danger w-50">Supprimer</button>
                 </div>
             <?= form_close() ?>
         </div>
@@ -312,7 +323,8 @@ $avisVisibles = 3;
     </div>
 </div>
 
-<?= view('profil/partials/_modal_vehicule') ?>
+<?php // vehicule à null : sinon CodeIgniter garde celui de la vue précédente?>
+<?= view('profil/partials/_modal_vehicule', ['vehicule' => null]) ?>
 <?php foreach ($vehicules as $v): ?>
     <?= view('profil/partials/_modal_vehicule', ['vehicule' => $v]) ?>
 <?php endforeach ?>

@@ -33,7 +33,6 @@ class MessageModel extends Model
         'id_expediteur' => 'int',
         'id_trajet'     => 'int',
         'est_censure'   => 'boolean',
-        'est_anonyme'   => 'boolean',
     ];
 
     /**
@@ -71,7 +70,7 @@ class MessageModel extends Model
      */
     public function duTrajet(int $idTrajet, int $apres = 0): array
     {
-        return $this->select('message.*, u.nom, u.prenom, u.photo, u.est_anonyme')
+        return $this->select('message.*, u.nom, u.prenom, u.photo')
             ->join('utilisateur u', 'u.id_user = message.id_expediteur')
             ->where('message.id_trajet', $idTrajet)
             ->where('message.id_message >', $apres)

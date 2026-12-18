@@ -11,15 +11,14 @@ return [
     'preferencesModifiees'  => 'Préférences mises à jour.',
     'preferencesErreur'     => 'Impossible de modifier les préférences.',
 
-    'anonymeActive'         => 'Mode anonyme activé.',
-    'anonymeDesactive'      => 'Mode anonyme désactivé.',
-    'anonymeErreur'         => 'Impossible de modifier le mode anonyme.',
-
     'emailModifie'          => 'Email secondaire mis à jour.',
     'emailErreur'           => "Impossible de modifier l'email secondaire.",
 
     'motDePasseModifie'     => 'Mot de passe modifié.',
     'motDePasseIncorrect'   => 'Mot de passe actuel incorrect.',
+
+    'compteSupprime'        => 'Votre compte a été supprimé.',
+    'compteSupprErreur'     => 'Mot de passe incorrect : le compte n\'a pas été supprimé.',
 
     'vehiculeAjoute'        => 'Véhicule ajouté.',
     'vehiculeModifie'       => 'Véhicule modifié.',

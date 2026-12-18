@@ -120,17 +120,15 @@ final class MessagesTest extends CIUnitTestCase
         $this->assertStringNotContainsString('<html', $html);
     }
 
-    public function testMessageCensureEtExpediteurAnonymeMasques(): void
+    public function testMessageCensureMasque(): void
     {
         $this->envoyer($this->passager, 'Contenu interdit');
         model(MessageModel::class)->builder()->where('id_trajet', $this->trajet)->update(['est_censure' => true]);
-        model(UtilisateurModel::class)->builder()->where('id_user', $this->passager)->update(['est_anonyme' => true]);
 
         foreach (['messages', $this->chemin()] as $chemin) {
             $page = $this->ouvrir($this->conducteur, $chemin);
             $page->assertDontSee('Contenu interdit');
             $page->assertSee('Message supprimé par la modération');
-            $page->assertDontSee('Pascale');
         }
     }
 
@@ -173,7 +171,7 @@ final class MessagesTest extends CIUnitTestCase
         $idUser = (int) $utilisateurs->insert([
             'nom'          => 'Test',
             'prenom'       => $prenom,
-            'sexe'         => 'N',
+            'sexe'         => 'F',
             'email_univ'   => strtolower($prenom) . '.messages@etu.univ-lehavre.fr',
             'mot_de_passe' => 'inutilise',
             'id_pref'      => $this->creerPreference(),

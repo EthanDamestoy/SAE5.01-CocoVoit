@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call('ReservationSeeder');
         $this->call('AdminSeeder');
         $this->call('AvisSeeder');
+        $this->call('AvisComptesTestSeeder');
         $this->call('MessageSeeder');
         $this->call('SignalementSeeder');
     }

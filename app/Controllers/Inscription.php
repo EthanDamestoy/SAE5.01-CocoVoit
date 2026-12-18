@@ -19,7 +19,7 @@ class Inscription extends BaseController
     public const REGLES = [
         'nom'          => 'required|max_length[' . Compte::NOM_MAX . ']',
         'prenom'       => 'required|max_length[' . Compte::NOM_MAX . ']',
-        'sexe'         => 'required|in_list[F,M,N]',
+        'sexe'         => 'required|in_list[F,M]',
         'email_univ'   => 'required|max_length[' . Compte::EMAIL_MAX . ']|valid_email|regex_match[/@etu\.univ-lehavre\.fr\z/]|correspond_identite[prenom,nom]',
         'mot_de_passe' => Compte::REGLES_MOT_DE_PASSE,
         'confirmation' => 'required|matches[mot_de_passe]',

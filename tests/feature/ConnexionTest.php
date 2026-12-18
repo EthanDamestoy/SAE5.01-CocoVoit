@@ -29,7 +29,7 @@ final class ConnexionTest extends CIUnitTestCase
         $this->idUser = (int) (new UtilisateurModel())->insert([
             'nom'          => 'Connexion',
             'prenom'       => 'Test',
-            'sexe'         => 'N',
+            'sexe'         => 'F',
             'email_univ'   => self::ADRESSE,
             'mot_de_passe' => password_hash('Motdepasse1', PASSWORD_DEFAULT),
             'id_pref'      => (int) (new PreferenceModel())->insert(['pmr' => false]),

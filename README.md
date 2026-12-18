@@ -63,6 +63,8 @@ Comptes de démonstration, avec le mot de passe `password` :
 | `passager@etu.univ.fr` | passager |
 | `bloque@etu.univ.fr` | compte bloqué |
 
+`php spark db:seed AvisComptesTestSeeder` ajoute des trajets terminés et des avis au conducteur et à la passagère de test.
+
 `php spark db:seed DiscussionSeeder` ajoute des trajets sans message entre le conducteur et le passager, pour essayer la
 messagerie.
 
