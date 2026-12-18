@@ -2,6 +2,7 @@
 
 namespace Config;
 
+use App\Validation\CatalogueVehicule;
 use App\Validation\EmailUniversitaire;
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Validation\StrictRules\CreditCardRules;
@@ -27,6 +28,7 @@ class Validation extends BaseConfig
         FileRules::class,
         CreditCardRules::class,
         EmailUniversitaire::class,
+        CatalogueVehicule::class,
     ];
 
     /**

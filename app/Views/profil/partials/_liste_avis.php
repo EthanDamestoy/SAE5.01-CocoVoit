@@ -5,7 +5,7 @@
         <?php foreach ($avis as $a): ?>
             <li class="list-group-item px-0">
                 <div class="d-flex justify-content-between">
-                    <strong><?= esc(trim(($a['prenom'] ?? '') . ' ' . mb_substr($a['nom'] ?? '', 0, 1) . '.')) ?></strong>
+                    <strong><?= esc(App\Models\UtilisateurModel::nomCourt($a)) ?></strong>
                     <small class="text-body-secondary"><?= esc(date('d/m/Y', strtotime($a['date_avis']))) ?></small>
                 </div>
                 <div class="text-warning"><?= str_repeat('★', (int) $a['note']) . str_repeat('☆', 5 - (int) $a['note']) ?></div>

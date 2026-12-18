@@ -9,4 +9,6 @@ return [
     'compteInaccessible'    => "Ton compte n'est pas accessible.",
     'deconnecte'            => 'Tu es déconnecté.',
     'adminRequis'           => 'Accès réservé aux administrateurs.',
+
+    'deconnexionConfirmation' => 'Êtes-vous sûr de vouloir vous déconnecter ?',
 ];

@@ -7,12 +7,6 @@ $pageTrajets = url_is('trajets*');
 $pageMessages = url_is('messages*');
 $pageProfil  = url_is('profil*');
 
-$ongletProfil = match (true) {
-    url_is('profil/vehicules*') => 'vehicules',
-    url_is('profil/avis*')      => 'avis',
-    default                     => 'profil',
-};
-
 $utilisateur = (array) session(CleSession::UTILISATEUR);
 
 $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?? '')) ?: 'Mon profil';
@@ -47,36 +41,13 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
                 </a>
             </nav>
             <div class="mt-auto pt-3 border-top">
-                <div class="dropup">
-                    <button class="btn btn-link d-flex align-items-center gap-2 text-body text-decoration-none text-start w-100 p-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <?= view('profil/partials/_avatar', ['personne' => $utilisateur, 'taille' => 40]) ?>
-                        <span class="overflow-hidden">
-                            <span class="d-block fw-semibold text-truncate"><?= esc($nomAffiche) ?></span>
-                            <small class="text-body-secondary">Mon compte</small>
-                        </span>
-                    </button>
-                    <ul class="dropdown-menu w-100 shadow-sm">
-                        <?php foreach ([
-                            'profil'    => ['profil', 'Mon profil', 'bi-person'],
-                            'vehicules' => ['profil/vehicules', 'Mes véhicules', 'bi-car-front'],
-                            'avis'      => ['profil/avis', 'Mes avis', 'bi-star'],
-                            'compte'    => ['profil#compte', 'Compte', 'bi-gear'],
-                        ] as $cle => [$url, $libelle, $icone]): ?>
-                            <?php $actifMenu = $pageProfil && $ongletProfil === $cle ?>
-                            <li>
-                                <a class="dropdown-item d-flex align-items-center gap-2<?= $actifMenu ? ' active' : '' ?>" href="<?= site_url($url) ?>"<?= $actifMenu ? ' aria-current="page"' : '' ?>>
-                                    <i class="bi <?= esc($icone, 'attr') ?>" aria-hidden="true"></i><?= esc($libelle) ?>
-                                </a>
-                            </li>
-                        <?php endforeach ?>
-                    </ul>
-                </div>
-                <form action="<?= site_url('deconnexion') ?>" method="post" class="mt-2">
-                    <?= csrf_field() ?>
-                    <button class="btn btn-link text-body-secondary d-flex align-items-center gap-2 px-2 text-decoration-none w-100" type="submit">
-                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>Déconnexion
-                    </button>
-                </form>
+                <a class="d-flex align-items-center gap-2 text-body text-decoration-none" href="<?= site_url('profil') ?>"<?= $pageProfil ? ' aria-current="page"' : '' ?>>
+                    <?= view('profil/partials/_avatar', ['personne' => $utilisateur, 'taille' => 40]) ?>
+                    <span class="overflow-hidden">
+                        <span class="d-block fw-semibold text-truncate"><?= esc($nomAffiche) ?></span>
+                        <small class="text-body-secondary">Mon profil</small>
+                    </span>
+                </a>
             </div>
         </aside>
 
@@ -93,10 +64,6 @@ $nomAffiche = trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?
                         <li class="nav-item"><a class="nav-link<?= $pageMessages ? ' active' : '' ?>" href="<?= site_url('messages') ?>">Messages</a></li>
                         <li class="nav-item"><a class="nav-link<?= $pageProfil ? ' active' : '' ?>" href="<?= site_url('profil') ?>">Mon profil</a></li>
                     </ul>
-                    <form action="<?= site_url('deconnexion') ?>" method="post" class="mt-2 mt-lg-0">
-                        <?= csrf_field() ?>
-                        <button class="btn btn-outline-light btn-sm" type="submit">Déconnexion</button>
-                    </form>
                 </div>
             </nav>
 

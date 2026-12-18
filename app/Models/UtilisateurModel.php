@@ -22,7 +22,6 @@ class UtilisateurModel extends Model
         'sexe',
         'mot_de_passe',
         'photo',
-        'est_anonyme',
         'id_pref',
         'token_reinit',
         'expiration_token',
@@ -33,12 +32,24 @@ class UtilisateurModel extends Model
     protected array $casts = [
         'id_user'           => 'int',
         'id_pref'           => 'int',
-        'est_anonyme'       => 'boolean',
         'est_verifie'       => 'boolean',
         'est_pilote_campus' => 'boolean',
         'est_admin'         => 'boolean',
         'est_bloque'        => 'boolean',
     ];
+
+    /**
+     * Prénom et initiale du nom ; un compte supprimé n'a plus de nom.
+     *
+     * @param array<string, mixed> $personne
+     */
+    public static function nomCourt(array $personne): string
+    {
+        $prenom = (string) ($personne['prenom'] ?? '');
+        $nom    = (string) ($personne['nom'] ?? '');
+
+        return $nom === '' ? $prenom : $prenom . ' ' . mb_substr($nom, 0, 1) . '.';
+    }
 
     /**
      * Crée un lien de réinitialisation : seul le hash du token est enregistré.

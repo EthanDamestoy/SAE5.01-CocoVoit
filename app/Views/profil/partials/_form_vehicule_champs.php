@@ -1,40 +1,39 @@
 <?php
 use App\Models\VehiculeModel;
+use App\Validation\CatalogueVehicule;
 
 $vehicule ??= [];
 $prefix   ??= 'vehicule';
 $couleurs   = VehiculeModel::COULEURS;
 $moteurs    = VehiculeModel::MOTEURS;
 
-$couleur      = old('couleur', $vehicule['couleur'] ?? 'Blanc');
-$autreCouleur = ! isset($couleurs[$couleur]);
-$moteur       = old('moteur', $vehicule['moteur'] ?? VehiculeModel::MOTEUR_DEFAUT);
-$p            = esc($prefix, 'attr');
+$couleur = old('couleur', $vehicule['couleur'] ?? 'Blanc');
+$moteur  = old('moteur', $vehicule['moteur'] ?? VehiculeModel::MOTEUR_DEFAUT);
+$p       = esc($prefix, 'attr');
 ?>
-<div class="row g-3">
+<div class="row g-3 js-vehicule" data-catalogue="<?= base_url('data/vehicules.json') ?>" data-moteurs="<?= base_url('data/moteurs.json') ?>" data-autre="<?= CatalogueVehicule::MODELE_AUTRE ?>">
     <div class="col-sm-6">
         <label class="form-label" for="<?= $p ?>-marque">Marque</label>
-        <input class="form-control" type="text" id="<?= $p ?>-marque" name="marque" maxlength="<?= VehiculeModel::NOM_MAX ?>" required value="<?= esc(old('marque', $vehicule['marque'] ?? '')) ?>">
+        <input class="form-control" type="text" id="<?= $p ?>-marque" name="marque" list="<?= $p ?>-marques" autocomplete="off" maxlength="<?= VehiculeModel::NOM_MAX ?>" required value="<?= esc(old('marque', $vehicule['marque'] ?? '')) ?>">
+        <datalist id="<?= $p ?>-marques"></datalist>
     </div>
     <div class="col-sm-6">
         <label class="form-label" for="<?= $p ?>-modele">Modèle</label>
-        <input class="form-control" type="text" id="<?= $p ?>-modele" name="modele" maxlength="<?= VehiculeModel::NOM_MAX ?>" required value="<?= esc(old('modele', $vehicule['modele'] ?? '')) ?>">
+        <input class="form-control" type="text" id="<?= $p ?>-modele" name="modele" list="<?= $p ?>-modeles" autocomplete="off" aria-describedby="<?= $p ?>-modele-aide" maxlength="<?= VehiculeModel::NOM_MAX ?>" required value="<?= esc(old('modele', $vehicule['modele'] ?? '')) ?>">
+        <datalist id="<?= $p ?>-modeles"></datalist>
+        <div class="form-text" id="<?= $p ?>-modele-aide">Pas dans la liste ? Mettez « <?= CatalogueVehicule::MODELE_AUTRE ?> ».</div>
     </div>
 
-    <fieldset class="col-12 js-choix-couleur" data-autre="<?= VehiculeModel::COULEUR_AUTRE ?>">
+    <fieldset class="col-12">
         <legend class="form-label fs-6">Couleur</legend>
         <div class="d-flex flex-wrap gap-2">
             <?php foreach ($couleurs as $nom => $code): ?>
-                <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-<?= $nom ?>" value="<?= $nom ?>" autocomplete="off" <?= $couleur === $nom ? 'checked' : '' ?>>
+                <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-<?= $nom ?>" value="<?= $nom ?>" autocomplete="off" required <?= $couleur === $nom ? 'checked' : '' ?>>
                 <label class="btn btn-sm btn-outline-secondary rounded-pill d-inline-flex align-items-center gap-2" for="<?= $p ?>-couleur-<?= $nom ?>">
                     <span class="rounded-circle border d-inline-block" style="width: .9rem; height: .9rem; background: <?= $code ?>"></span><?= $nom ?>
                 </label>
             <?php endforeach ?>
-            <input type="radio" class="btn-check" name="couleur" id="<?= $p ?>-couleur-autre" value="<?= VehiculeModel::COULEUR_AUTRE ?>" autocomplete="off" <?= $autreCouleur ? 'checked' : '' ?>>
-            <label class="btn btn-sm btn-outline-secondary rounded-pill" for="<?= $p ?>-couleur-autre">Autre</label>
         </div>
-        <input class="form-control mt-2 couleur-autre<?= $autreCouleur ? '' : ' d-none' ?>" type="text" name="couleur_autre" maxlength="<?= VehiculeModel::COULEUR_MAX ?>" placeholder="Précisez la couleur" aria-label="Autre couleur"
-               value="<?= $autreCouleur ? esc($couleur) : '' ?>">
     </fieldset>
 
     <fieldset class="col-12">

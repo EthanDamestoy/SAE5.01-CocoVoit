@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Constantes\StatutReservation;
 use App\Constantes\StatutTrajet;
 use App\Models\VehiculeModel;
+use CodeIgniter\Database\BaseBuilder;
 use CodeIgniter\Database\BaseConnection;
 
 final class ProfilService
@@ -58,8 +59,6 @@ final class ProfilService
         $vehicules = $this->findVehicules($idUser);
 
         // PostgreSQL renvoie les booléens en 't' / 'f'
-        $utilisateur['est_anonyme'] = $this->toBool($utilisateur['est_anonyme']);
-
         return [
             'utilisateur' => $utilisateur,
             'preferences' => [
@@ -144,11 +143,79 @@ final class ProfilService
             ->update(['mot_de_passe' => password_hash($nouveau, PASSWORD_DEFAULT)]);
     }
 
-    public function setAnonyme(int $idUser, bool $anonyme): bool
+    /**
+     * Supprime le compte si le mot de passe est correct.
+     *
+     * Les trajets, messages et avis concernent aussi d'autres utilisateurs : la ligne est donc gardée,
+     * vidée de ses données personnelles, sous le nom « Compte supprimé ». L'adresse redevient libre.
+     */
+    public function supprimerCompte(int $idUser, string $motDePasse): bool
     {
-        return $this->db->table('utilisateur')
+        $utilisateur = $this->db->table('utilisateur')
+            ->select('mot_de_passe, id_pref')
             ->where('id_user', $idUser)
-            ->update(['est_anonyme' => $anonyme]);
+            ->get()
+            ->getRowArray();
+
+        if (! $utilisateur || ! password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
+            return false;
+        }
+
+        $this->db->transStart();
+
+        $this->annulerTrajetsFuturs($idUser);
+
+        $this->db->table('vehicule')
+            ->where('id_user', $idUser)
+            ->whereNotIn('id_vehicule', static fn(BaseBuilder $trajets) => $trajets->select('id_vehicule')->from('trajet'))
+            ->delete();
+
+        $this->db->table('code_verification')->where('id_user', $idUser)->delete();
+        $this->updatePreferences($idUser, []);
+
+        $this->db->table('utilisateur')->where('id_user', $idUser)->update([
+            'nom'              => '',
+            'prenom'           => 'Compte supprimé',
+            'email_univ'       => 'supprime-' . $idUser,
+            'email_facultatif' => null,
+            'sexe'             => 'N', // valeur neutre, jamais proposée à l'inscription
+            'mot_de_passe'     => '',
+            'photo'            => null,
+            'est_verifie'      => false, // refusé par ConnecteFilter et à la connexion
+            'est_admin'        => false,
+            'token_reinit'     => null,
+            'expiration_token' => null,
+        ]);
+
+        $this->db->transComplete();
+
+        return $this->db->transStatus();
+    }
+
+    /**
+     * Annule les trajets à venir qu'il conduit, avec leurs réservations, et ses propres réservations à venir.
+     */
+    private function annulerTrajetsFuturs(int $idUser): void
+    {
+        $futurs = static fn(BaseBuilder $trajets) => $trajets
+            ->select('id_trajet')
+            ->from('trajet')
+            ->where('date_heure_depart_estime >', date('Y-m-d H:i:s'))
+            ->where('statut_trajet !=', StatutTrajet::TERMINE);
+
+        $this->db->table('reservation')
+            ->whereIn('statut_reservation', [StatutReservation::EN_ATTENTE, StatutReservation::ACCEPTEE])
+            ->groupStart()
+                ->where('id_passager', $idUser)
+                ->orWhereIn('id_trajet', static fn(BaseBuilder $trajets) => $trajets->select('id_trajet')->from('trajet')->where('id_conducteur', $idUser))
+            ->groupEnd()
+            ->whereIn('id_trajet', $futurs)
+            ->update(['statut_reservation' => StatutReservation::ANNULEE]);
+
+        $this->db->table('trajet')
+            ->where('id_conducteur', $idUser)
+            ->whereIn('id_trajet', $futurs)
+            ->update(['statut_trajet' => StatutTrajet::ANNULE]);
     }
 
     /**

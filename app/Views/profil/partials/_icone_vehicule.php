@@ -1,5 +1,5 @@
 <?php
-// Icône de voiture de la couleur du véhicule (gris si couleur libre)
+// Icône de voiture de la couleur du véhicule (gris si couleur hors liste)
 use App\Models\VehiculeModel;
 
 $code = VehiculeModel::COULEURS[$vehicule['couleur'] ?? ''] ?? '#6c757d';

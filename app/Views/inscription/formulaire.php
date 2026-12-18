@@ -40,7 +40,6 @@ use App\Constantes\Compte;
                     <option value="">Choisir</option>
                     <option value="F" <?= ($donnees['sexe'] ?? '') === 'F' ? 'selected' : '' ?>>Femme</option>
                     <option value="M" <?= ($donnees['sexe'] ?? '') === 'M' ? 'selected' : '' ?>>Homme</option>
-                    <option value="N" <?= ($donnees['sexe'] ?? '') === 'N' ? 'selected' : '' ?>>Non précisé</option>
                 </select>
             </div>
             <div class="mb-3">

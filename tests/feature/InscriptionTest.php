@@ -73,10 +73,10 @@ final class InscriptionTest extends CIUnitTestCase
         $this->assertFalse($this->utilisateur()['est_verifie']);
     }
 
-    public function testSexeNonPreciseAccepte(): void
+    public function testSexeNonPreciseRefuse(): void
     {
-        $this->inscrire(['sexe' => 'N'])->assertRedirectTo('inscription/code');
-        $this->assertSame('N', $this->utilisateur()['sexe']);
+        $this->inscrire(['sexe' => 'N'])->assertSee('Le sexe est invalide.');
+        $this->assertNull((new UtilisateurModel())->where('email_univ', self::ADRESSE)->first());
     }
 
     public function testCodeBloqueApresTropDEssais(): void

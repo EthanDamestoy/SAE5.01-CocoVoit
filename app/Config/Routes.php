@@ -34,12 +34,9 @@ $routes->get('messages/trajet/(:num)/nouveaux', 'Messages::nouveaux/$1', ['filte
 $routes->get('profil', 'Profil::index', ['filter' => 'connecte']);
 $routes->post('profil/photo', 'Profil::modifierPhoto', ['filter' => 'connecte']);
 $routes->post('profil/preferences', 'Profil::preferences', ['filter' => 'connecte']);
-$routes->post('profil/anonyme', 'Profil::basculerAnonyme', ['filter' => 'connecte']);
 $routes->post('profil/email', 'Profil::modifierEmail', ['filter' => 'connecte']);
 $routes->post('profil/mot-de-passe', 'Profil::changerMotDePasse', ['filter' => 'connecte']);
-$routes->get('profil/vehicules', 'Profil::vehicules', ['filter' => 'connecte']);
-$routes->get('profil/vehicules/modifier/(:num)', 'Profil::modifierVehicule/$1', ['filter' => 'connecte']);
-$routes->get('profil/avis', 'Profil::avis', ['filter' => 'connecte']);
+$routes->post('profil/supprimer', 'Profil::supprimerCompte', ['filter' => 'connecte']);
 $routes->get('profil/public/(:num)', 'Profil::profilPublic/$1', ['filter' => 'connecte']);
 $routes->post('profil/vehicules/ajouter', 'Profil::ajouterVehicule', ['filter' => 'connecte']);
 $routes->post('profil/vehicules/supprimer/(:num)', 'Profil::supprimerVehicule/$1', ['filter' => 'connecte']);
